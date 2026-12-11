@@ -1,0 +1,446 @@
+/* Vida Divina · sitio de catálogo (solo vista, sin usuarios, sin guardar datos).
+   Todo el contenido sale de data/content.json */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root = document.documentElement;
+
+  /* ---------- Iconos ---------- */
+  const I = {
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.700 1 1-3.600-.2-.4A10 10 0 1 1 12 22zm5.500-7.500c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-.9 1.200-.3.200-.6.100a8.200 8.200 0 0 1-4.100-3.600c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.800 3.800 0 0 0-1.200 2.800 6.600 6.600 0 0 0 1.400 3.500c.2.200 2.400 3.700 5.800 5.100 2.100.9 2.900 1 3.900.8.600-.1 1.800-.7 2-1.400s.3-1.300.2-1.400-.3-.2-.6-.4z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.600" cy="6.400" r="1" fill="currentColor"/></svg>',
+    tt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.600 6.800a5.600 5.600 0 0 1-3.400-3.600V3h-3.300v12.700a2.700 2.700 0 1 1-2.700-2.700c.3 0 .5 0 .8.100V9.700a6 6 0 1 0 5.200 5.900V9.300a8.800 8.800 0 0 0 5.100 1.600V7.600a5.700 5.700 0 0 1-1.700-.8z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.500 22v-8.300h2.800l.5-3.300h-3.300V8.300c0-1 .4-1.700 1.800-1.700h1.600V3.700a20 20 0 0 0-2.500-.2c-2.500 0-4.200 1.500-4.200 4.300v2.600H7.400v3.300h2.800V22z"/></svg>',
+    sun: '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>',
+    moon: '<svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 13.500A9 9 0 0 1 10.500 3a9 9 0 1 0 10.500 10.500z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.200 6.500L21 11l-6.800 2.500L12 20l-2.200-6.500L3 11l6.800-2.500z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.400A8 8 0 1 1 21 12z"/></svg>'
+  };
+
+  /* ---------- Ilustración de producto (se usa si no hay foto) ---------- */
+  let uid = 0;
+  function art(p) {
+    const id = 'g' + (++uid), c1 = p.color1 || '#7a1230', c2 = p.color2 || '#e0708f', t = esc(p.etiqueta || p.nombre);
+    const defs = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#b8862b"/><stop offset=".5" stop-color="#f0d08a"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs>`;
+    const shadow = '<ellipse cx="100" cy="226" rx="64" ry="9" fill="rgba(0,0,0,.16)"/>';
+    const label = (y, h = 84) => `<rect x="56" y="${y}" width="88" height="${h}" rx="10" fill="#fbf6ee"/><text x="100" y="${y + h / 2 - 2}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="${c1}">${t}</text><text x="100" y="${y + h / 2 + 16}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="7" letter-spacing="2.500" fill="#b8862b">VIDA DIVINA</text>`;
+    const shine = (x, y, w, h, r = 14) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="rgba(255,255,255,.2)"/>`;
+    let body;
+    switch (p.tipo) {
+      case 'botella':
+        body = `${shadow}<rect x="84" y="14" width="32" height="22" rx="6" fill="url(#${id}g)"/><path d="M88 36h24v20c0 8 22 14 22 36v114a14 14 0 0 1-14 14H80a14 14 0 0 1-14-14V92c0-22 22-28 22-36z" fill="url(#${id})"/>${shine(72, 90, 22, 120, 11)}${label(110, 76)}`; break;
+      case 'taza':
+        body = `${shadow}<path d="M40 100h110v62a46 46 0 0 1-46 46h-18a46 46 0 0 1-46-46z" fill="url(#${id})"/><path d="M150 118h12a22 22 0 0 1 0 44h-16" fill="none" stroke="url(#${id})" stroke-width="12" stroke-linecap="round"/><ellipse cx="95" cy="100" rx="55" ry="10" fill="${c1}"/><ellipse cx="95" cy="100" rx="46" ry="6.500" fill="#2b1209"/>${shine(48, 112, 16, 70, 8)}<g fill="none" stroke="rgba(160,120,120,.55)" stroke-width="5" stroke-linecap="round"><path d="M76 82c-10-12 10-20 0-34"/><path d="M98 84c-10-12 10-20 0-38"/><path d="M120 82c-10-12 10-20 0-34"/></g><text x="95" y="170" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="20" fill="#fbf6ee">${t}</text>`; break;
+      case 'sobre':
+        body = `${shadow}<g transform="rotate(-8 100 120)"><rect x="54" y="26" width="92" height="188" rx="8" fill="url(#${id})"/><path d="M54 40h92M54 200h92" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-dasharray="4 4"/>${shine(60, 46, 18, 140, 9)}<rect x="62" y="76" width="76" height="86" rx="10" fill="#fbf6ee"/><text x="100" y="116" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="${c1}">${t}</text><text x="100" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="7" letter-spacing="2.500" fill="#b8862b">VIDA DIVINA</text></g>`; break;
+      case 'caja':
+        body = `${shadow}<path d="M36 70l64-26 64 26v132l-64 24-64-24z" fill="url(#${id})"/><path d="M36 70l64 24 64-24-64-26z" fill="rgba(255,255,255,.28)"/><path d="M100 94v132" stroke="rgba(0,0,0,.18)" stroke-width="2"/><rect x="52" y="120" width="96" height="70" rx="8" fill="#fbf6ee" transform="skewY(4)"/><text x="100" y="158" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="${c1}" transform="skewY(4)">${t}</text>`; break;
+      case 'gotero':
+        body = `${shadow}<path d="M84 24a16 16 0 0 1 32 0v36H84z" fill="#2b0f18"/><rect x="78" y="58" width="44" height="22" rx="5" fill="url(#${id}g)"/><path d="M70 80h60l8 22v100a22 22 0 0 1-22 22H84a22 22 0 0 1-22-22V102z" fill="url(#${id})"/>${shine(70, 100, 16, 100, 8)}${label(122, 66)}`; break;
+      default: // bote
+        body = `${shadow}<rect x="50" y="36" width="100" height="26" rx="8" fill="url(#${id}g)"/><rect x="42" y="58" width="116" height="158" rx="20" fill="url(#${id})"/>${shine(48, 70, 24, 134, 12)}${label(100, 90)}`;
+    }
+    return `<svg viewBox="0 0 200 240" role="img" aria-label="${esc(p.nombre)}">${defs}${body}</svg>`;
+  }
+
+  /* ---------- Utilidades de contenido ---------- */
+  let C, WA;
+  const waLink = (text) => `https://wa.me/${C.sitio.whatsapp}?text=${encodeURIComponent(text)}`;
+  const initial = (s) => (s || '?').trim().charAt(0).toUpperCase();
+  const stars = (n) => '★'.repeat(Math.max(0, Math.min(5, n | 0))) + '☆'.repeat(5 - Math.max(0, Math.min(5, n | 0)));
+
+  function embed(url) {
+    if (!url) return '';
+    const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+    if (yt) return `<div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe></div>`;
+    const tk = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
+    if (tk) return `<div class="m-video tall"><iframe src="https://www.tiktok.com/embed/v2/${tk[1]}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
+    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return `<div class="m-video"><video src="${esc(url)}" controls autoplay playsinline></video></div>`;
+    return `<div class="m-video"><iframe src="${esc(url)}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
+  }
+
+  /* ---------- Render ---------- */
+  function render() {
+    const s = C.sitio, h = C.hero;
+    document.title = s.titulo || document.title;
+    const dm = $('meta[name="description"]'); if (dm && s.descripcion) dm.content = s.descripcion;
+
+    const sections = [
+      ['inicio', 'Inicio'], ['productos', 'Productos'],
+      ['videos', 'Videos'], ['testimonios', 'Testimonios'], ['ayuda', 'Ayuda'], ['contacto', 'Contacto']
+    ];
+    const socials = (cls = '') => `<div class="socials ${cls}">
+      ${s.instagram ? `<a href="${esc(s.instagram)}" target="_blank" rel="noopener">${I.ig} Instagram</a>` : ''}
+      ${s.tiktok ? `<a href="${esc(s.tiktok)}" target="_blank" rel="noopener">${I.tt} TikTok</a>` : ''}
+      ${s.facebook ? `<a href="${esc(s.facebook)}" target="_blank" rel="noopener">${I.fb} Facebook</a>` : ''}
+    </div>`;
+
+    $('#nav').innerHTML = `<div class="wrap">
+      <a class="logo" href="#inicio" aria-label="${esc(s.marca)}"><span class="logo-mark"><span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}<small>${esc(s.marca)}</small></span></a>
+      <nav class="menu" aria-label="Principal">${sections.map(([id, t]) => `<a href="#${id}" data-spy="${id}">${t}</a>`).join('')}</nav>
+      <div class="nav-actions">
+        <button class="icon-btn install" id="installBtn" aria-label="Instalar app" title="Instalar app" hidden>${I.download}</button>
+        <button class="icon-btn theme-btn" id="themeBtn" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">${I.sun}${I.moon}</button>
+        <a class="btn btn-wa btn-sm" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escríbeme</a>
+        <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div></div>`;
+
+    $('#drawer').innerHTML = sections.map(([id, t], i) => `<a class="dl" style="--i:${i}" href="#${id}">${t}</a>`).join('') +
+      `<a class="btn btn-wa drawer-cta" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escribir por WhatsApp</a>${socials('drawer-cta')}`;
+
+    const wf = $('#waFloat'); wf.href = waLink(s.mensajeGeneral); wf.innerHTML = I.wa;
+    $('#toTop').innerHTML = I.up;
+
+    // HERO
+    const feat = C.productos.filter((p) => p.destacado).concat(C.productos.filter((p) => !p.destacado)).slice(0, 3);
+    const petals = Array.from({ length: 16 }, (_, i) => {
+      const sz = 10 + Math.random() * 16, left = Math.random() * 100, d = 12 + Math.random() * 14, dl = -Math.random() * 20, x = (Math.random() - .5) * 160;
+      const col = ['var(--rose)', 'var(--gold-2)', 'var(--wine)'][i % 3];
+      return `<i class="petal" style="--s:${sz}px;left:${left}%;--d:${d}s;--dl:${dl}s;--x:${x}px;--c:${col}"></i>`;
+    }).join('');
+    const productos = C.productos;
+    const statsHtml = h.stats.map((st) => `<div class="stat"><strong><span data-count="${st.valor}">0</span>${esc(st.sufijo)}</strong><span>${esc(st.texto)}</span></div>`).join('');
+
+    const cats = ['Todos', ...new Set(productos.map((p) => p.categoria).filter(Boolean))];
+    const sb = C.sobre, vd = C.videos, ts = C.testimonios, ps = C.pasos, fq = C.faq, ct = C.contacto;
+
+    $('#app').innerHTML = `
+    <section class="hero" id="inicio">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="petals">${petals}</div>
+      <div class="wrap">
+        <div>
+          <span class="eyebrow hero-eyebrow">${esc(h.etiqueta)}</span>
+          <h1><span class="line"><span>${esc(h.titulo)}</span></span><span class="line"><span><em class="grad-text">${esc(h.resaltado)}</em></span></span></h1>
+          <p class="hero-text">${esc(h.texto)} <strong class="rotator" aria-live="off"><span id="rot">${esc(h.palabras[0])}</span></strong></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-shine magnetic" href="#productos">${esc(h.botonPrincipal)}</a>
+            <a class="btn btn-wa magnetic" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}${esc(h.botonSecundario)}</a>
+          </div>
+          <div class="stats">${statsHtml}</div>
+        </div>
+        <div class="hero-art" id="heroArt" aria-hidden="true">
+          <div class="ring r2"></div><div class="ring"></div><div class="disc"></div>
+          ${feat.map((p, i) => `<div class="prod p${i + 1}">${art(p)}</div>`).join('')}
+          <span class="chip c1"><i></i>${esc(h.chips[0] || '')}</span>
+          <span class="chip c2"><i></i>${esc(h.chips[1] || '')}</span>
+        </div>
+      </div>
+      <span class="scroll-hint" aria-hidden="true"></span>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">${[...C.marquee, ...C.marquee, ...C.marquee, ...C.marquee].map((m) => `<span>${esc(m)}</span>`).join('')}</div></div>
+
+    <section class="about" id="conoce">
+      <div class="wrap">
+        <div class="about-visual rv l"><div class="outline"></div>
+          <div class="frame"><span class="mono">${initial(s.nombre)}</span></div>
+          <div class="badge"><small>Vida Divina</small><b>Con amor</b></div>
+        </div>
+        <div class="rv r">
+          <span class="eyebrow">${esc(sb.etiqueta)}</span>
+          <h2>${esc(sb.titulo)}</h2>
+          ${sb.textos.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}
+          <div class="points">${sb.puntos.map((pt, i) => `<div class="point rv" style="--d:${i}"><span class="ico">${I[pt.icono] || I.spark}</span><div><h3>${esc(pt.titulo)}</h3><p>${esc(pt.texto)}</p></div></div>`).join('')}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="productos">
+      <div class="wrap">
+        <div class="sec-head rv"><span class="eyebrow">Catálogo</span><h2>Nuestros productos</h2><p>Toca un producto para ver el detalle. Para pedirlo, te atiendo directo por WhatsApp.</p></div>
+        <div class="chips-row rv" id="filters" role="tablist">${cats.map((c, i) => `<button class="filter${i === 0 ? ' active' : ''}" data-cat="${esc(c)}" role="tab">${esc(c)}</button>`).join('')}</div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="steps-sec" id="como">
+      <div class="wrap">
+        <div class="sec-head center rv"><span class="eyebrow">${esc(ps.etiqueta)}</span><h2>${esc(ps.titulo)}</h2></div>
+        <div class="steps">${ps.lista.map((st, i) => `<div class="step rv" style="--d:${i}"><h3>${esc(st.titulo)}</h3><p>${esc(st.texto)}</p></div>`).join('')}</div>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="wrap">
+        <div class="sec-head rv"><span class="eyebrow">${esc(vd.etiqueta)}</span><h2>${esc(vd.titulo)}</h2>${vd.lista.length ? '' : `<p>Mira videos, novedades y resultados en mis redes sociales.</p>`}</div>
+        <div class="video-grid">
+          ${vd.lista.map((v, i) => `<button class="vcard rv z" style="--d:${i}" data-video="${esc(v.url)}" aria-label="Ver video ${esc(v.titulo)}">${v.portada ? `<img src="${esc(v.portada)}" alt="" loading="lazy">` : ''}<span class="play">${I.play}</span><h3>${esc(v.titulo)}</h3></button>`).join('')}
+          ${s.tiktok ? `<a class="vcard social-card rv z" href="${esc(s.tiktok)}" target="_blank" rel="noopener"><span class="gold-text" style="width:42px;height:42px;display:block;color:var(--wine)">${I.tt}</span><h3>Más videos en TikTok</h3><p>Productos en acción, tips y novedades cada semana.</p></a>` : ''}
+          ${s.instagram ? `<a class="vcard social-card rv z" style="--d:1" href="${esc(s.instagram)}" target="_blank" rel="noopener"><span style="width:42px;height:42px;display:block;color:var(--wine)">${I.ig}</span><h3>Síguenos en Instagram</h3><p>Fotos, historias y testimonios de la comunidad.</p></a>` : ''}
+        </div>
+      </div>
+    </section>
+
+    <section class="testi" id="testimonios">
+      <div class="wrap">
+        <div class="sec-head rv"><span class="eyebrow">${esc(ts.etiqueta)}</span><h2>${esc(ts.titulo)}</h2><p>${esc(ts.texto)}</p></div>
+        <div class="carousel rv">
+          <div class="track" id="track">${ts.lista.map((t) => `<article class="tcard">${t.ejemplo ? '<span class="demo-badge">Ejemplo</span>' : ''}<div class="stars" aria-label="${t.estrellas} de 5 estrellas">${stars(t.estrellas)}</div><q>${esc(t.texto)}</q><div class="who"><span class="avatar">${t.foto ? `<img src="${esc(t.foto)}" alt="" loading="lazy">` : initial(t.nombre)}</span><div><b>${esc(t.nombre)}</b><small>${esc(t.ciudad)}</small></div></div>${t.video ? `<button class="btn btn-ghost btn-sm" style="color:inherit;border-color:rgba(255,255,255,.4)" data-video="${esc(t.video)}">${I.play.replace('<svg', '<svg style="width:16px;height:16px"')}Ver video</button>` : ''}</article>`).join('')}</div>
+          <div class="car-ctrl"><div class="dots" id="dots"></div><div class="arrows"><button id="prev" aria-label="Anterior">${I.left}</button><button id="next" aria-label="Siguiente">${I.right}</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="ayuda">
+      <div class="wrap">
+        <div class="sec-head rv"><span class="eyebrow">${esc(fq.etiqueta)}</span><h2>${esc(fq.titulo)}</h2></div>
+        <div>${fq.lista.map((q, i) => `<div class="qa rv" style="--d:${i}"><button aria-expanded="false"><span>${esc(q.p)}</span><span class="plus">${I.plus}</span></button><div class="ans"><div><p>${esc(q.r)}</p></div></div></div>`).join('')}</div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="wrap"><div class="box rv z">
+        <span class="eyebrow">${esc(ct.etiqueta)}</span><h2>${esc(ct.titulo)}</h2><p>${esc(ct.texto)}</p>
+        <a class="btn btn-wa btn-shine magnetic" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escribir por WhatsApp</a>
+        <span class="wa-number">${esc(s.whatsappMostrar)}</span>
+        ${socials()}
+      </div></div>
+    </section>
+
+    <footer class="footer"><div class="wrap">
+      <a class="logo" href="#inicio"><span class="logo-mark"><span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}</span></a>
+      <p>${esc(s.aviso)}</p>
+      <p class="copy">© ${new Date().getFullYear()} ${esc(s.nombre)} · Esta página no pide registro ni guarda datos personales.</p>
+    </div></footer>`;
+
+    renderGrid('Todos');
+  }
+
+  function renderGrid(cat) {
+    const list = C.productos.filter((p) => cat === 'Todos' || p.categoria === cat);
+    $('#grid').innerHTML = list.map((p, i) => `<article class="card tilt" style="--i:${i}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}" data-id="${esc(p.id)}">
+      <div class="card-art"><span class="tag">${esc(p.categoria)}</span>${p.destacado ? '<span class="tag star">★ Favorito</span>' : ''}${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : art(p)}</div>
+      <div class="card-body"><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>
+        <span class="price${p.precio ? '' : ' ask'}">${p.precio ? esc(p.precio) : 'Precio por WhatsApp'}</span>
+        <div class="card-actions"><button class="btn btn-ghost btn-sm" data-open="${esc(p.id)}">Ver detalle</button>
+        <a class="btn btn-wa btn-sm" href="${waLink(`Hola Maribel, me interesa ${p.nombre}. ¿Me das más información?`)}" target="_blank" rel="noopener">${I.wa}Pedir</a></div></div>
+    </article>`).join('');
+  }
+
+  /* ---------- Modal ---------- */
+  const modal = () => $('#modal');
+  function openModal(html, cls = '') {
+    const m = modal(); m.className = 'modal ' + cls;
+    m.innerHTML = `<button class="icon-btn modal-x" aria-label="Cerrar" data-close>${I.x}</button>${html}`;
+    if (!m.open) m.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { const m = modal(); if (m.open) m.close(); }
+  function openProduct(id) {
+    const p = C.productos.find((x) => x.id === id); if (!p) return;
+    openModal(`<div class="m-body"><div class="m-art">${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}">` : art(p)}</div>
+      <div class="m-info"><span class="eyebrow">${esc(p.categoria)}</span><h2>${esc(p.nombre)}</h2>
+      <p class="desc">${esc(p.descripcion)}</p>
+      <ul>${(p.beneficios || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+      <div class="m-meta"><span>${esc(p.presentacion || '')}</span><span>${p.precio ? esc(p.precio) : 'Precio por WhatsApp'}</span></div>
+      ${p.video ? embed(p.video) : ''}
+      <a class="btn btn-wa btn-shine" href="${waLink(`Hola Maribel, me interesa ${p.nombre}. ¿Me das más información y el precio?`)}" target="_blank" rel="noopener">${I.wa}Pedir por WhatsApp</a></div></div>`);
+  }
+  function openVideo(url) { openModal(embed(url), 'vid'); }
+  function openInstallHelp() {
+    openModal(`<div class="ios-steps"><h2>Instala la app en tu iPhone</h2><ol>
+      <li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> (cuadro con flecha hacia arriba).</li>
+      <li>Elige <b>“Agregar a pantalla de inicio”</b>.</li><li>Toca <b>Agregar</b>. ¡Listo! Verás el ícono como cualquier app.</li></ol></div>`);
+  }
+
+  /* ---------- Tema (claro / oscuro) ---------- */
+  function setTheme(t, x, y) {
+    const apply = () => {
+      root.dataset.theme = t;
+      const m = $('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#1a0a10' : '#fbf6ee';
+      try { localStorage.setItem('vd-theme', t); } catch (e) { /* sin almacenamiento: no pasa nada */ }
+    };
+    if (document.startViewTransition && !reduce) {
+      root.style.setProperty('--tx', x + 'px'); root.style.setProperty('--ty', y + 'px');
+      document.startViewTransition(apply);
+    } else apply();
+  }
+
+  /* ---------- Interacciones ---------- */
+  function bind() {
+    // Splash
+    const hide = () => $('#splash').classList.add('hide');
+    setTimeout(hide, reduce ? 0 : 900);
+
+    // Tema
+    $('#themeBtn').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', r.left + r.width / 2, r.top + r.height / 2);
+    });
+
+    // Menú móvil
+    const burger = $('#burger'), drawer = $('#drawer');
+    const toggleDrawer = (open) => {
+      drawer.classList.toggle('open', open); burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open); drawer.setAttribute('aria-hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    burger.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
+    drawer.addEventListener('click', (e) => { if (e.target.closest('a')) toggleDrawer(false); });
+
+    // Scroll: barra, nav, volver arriba
+    const nav = $('#nav'), prog = $('#progress'), top = $('#toTop');
+    let ticking = false;
+    const onScroll = () => {
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      nav.classList.toggle('scrolled', y > 24);
+      top.classList.toggle('show', y > 700);
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+    top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+    // Scroll-spy
+    const links = $$('[data-spy]');
+    const spy = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) links.forEach((l) => l.classList.toggle('active', l.dataset.spy === en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    ['inicio', 'productos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+    // Reveal
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+    $$('.rv').forEach((el) => io.observe(el));
+
+    // Contadores
+    const cio = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return; cio.unobserve(en.target);
+      const end = +en.target.dataset.count; if (reduce) { en.target.textContent = end; return; }
+      const t0 = performance.now(), dur = 1400;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur); en.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    $$('[data-count]').forEach((el) => cio.observe(el));
+
+    // Palabra rotativa
+    const rot = $('#rot'), words = C.hero.palabras; let wi = 0;
+    if (rot && words.length > 1 && !reduce) setInterval(() => {
+      rot.classList.add('out');
+      setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 450);
+    }, 2400);
+
+    // Filtros
+    $('#filters').addEventListener('click', (e) => {
+      const b = e.target.closest('.filter'); if (!b) return;
+      $$('.filter').forEach((x) => x.classList.toggle('active', x === b));
+      renderGrid(b.dataset.cat); bindTilt();
+    });
+
+    // Productos / videos / modal (delegado)
+    document.addEventListener('click', (e) => {
+      const v = e.target.closest('[data-video]'); if (v) { e.preventDefault(); openVideo(v.dataset.video); return; }
+      if (e.target.closest('a')) { /* enlaces normales (WhatsApp) siguen su curso */ } else {
+        const op = e.target.closest('[data-open]'); const card = e.target.closest('.card');
+        if (op) { openProduct(op.dataset.open); return; }
+        if (card) { openProduct(card.dataset.id); return; }
+      }
+      if (e.target.closest('[data-close]') || e.target === modal()) closeModal();
+      // ripple
+      const b = e.target.closest('.btn');
+      if (b && !reduce) {
+        const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), sp = document.createElement('span');
+        sp.className = 'ripple'; sp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+        b.appendChild(sp); setTimeout(() => sp.remove(), 700);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card')) { e.preventDefault(); openProduct(e.target.dataset.id); }
+    });
+    modal().addEventListener('close', () => { modal().innerHTML = ''; document.body.style.overflow = ''; });
+
+    // FAQ
+    $$('.qa button').forEach((b) => b.addEventListener('click', () => {
+      const qa = b.parentElement, open = !qa.classList.contains('open');
+      $$('.qa').forEach((x) => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+      qa.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+    }));
+
+    // Carrusel
+    const track = $('#track'), dots = $('#dots'), cards = $$('.tcard', track);
+    dots.innerHTML = cards.map((_, i) => `<button aria-label="Testimonio ${i + 1}"></button>`).join('');
+    const setDots = () => {
+      const i = Math.round(track.scrollLeft / (cards[0].offsetWidth + 20)); $$('button', dots).forEach((d, k) => d.classList.toggle('on', k === Math.min(i, cards.length - 1)));
+    };
+    const go = (dir) => {
+      const w = cards[0].offsetWidth + 20, atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      if (dir > 0 && atEnd) track.scrollTo({ left: 0 }); else track.scrollBy({ left: dir * w });
+    };
+    track.addEventListener('scroll', setDots, { passive: true }); setDots();
+    $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+    $$('button', dots).forEach((d, i) => d.onclick = () => track.scrollTo({ left: i * (cards[0].offsetWidth + 20) }));
+    let auto; const startAuto = () => { if (!reduce) { clearInterval(auto); auto = setInterval(() => go(1), 5500); } };
+    ['pointerenter', 'touchstart', 'focusin'].forEach((ev) => track.addEventListener(ev, () => clearInterval(auto), { passive: true }));
+    ['pointerleave', 'touchend'].forEach((ev) => track.addEventListener(ev, startAuto, { passive: true }));
+    startAuto();
+
+    // Cursor glow + parallax del hero + botones magnéticos
+    if (finePointer && !reduce) {
+      const glow = $('#cursorGlow'), art = $('#heroArt');
+      addEventListener('pointermove', (e) => {
+        glow.style.opacity = 1; glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+        if (art) { art.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); art.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); }
+      }, { passive: true });
+      $$('.magnetic').forEach((m) => {
+        m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px,${(e.clientY - r.top - r.height / 2) * .25 - 3}px)`; });
+        m.addEventListener('pointerleave', () => { m.style.transform = ''; });
+      });
+    }
+    bindTilt();
+
+    // Instalar como app (PWA)
+    const ib = $('#installBtn'); let deferred;
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (!standalone) {
+      addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; ib.hidden = false; ib.style.display = 'grid'; });
+      if (isIOS) { ib.hidden = false; ib.style.display = 'grid'; }
+      ib.addEventListener('click', async () => {
+        if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; ib.hidden = true; ib.style.display = 'none'; } else openInstallHelp();
+      });
+    }
+  }
+
+  function bindTilt() {
+    if (!finePointer || reduce) return;
+    $$('.tilt').forEach((c) => {
+      if (c._t) return; c._t = 1;
+      c.addEventListener('pointermove', (e) => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg');
+        c.style.setProperty('--gx', (x * 100) + '%'); c.style.setProperty('--gy', (y * 100) + '%');
+      });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  /* ---------- Arranque ---------- */
+  async function init() {
+    try {
+      const r = await fetch('data/content.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      C = await r.json();
+    } catch (err) {
+      $('#splash').classList.add('hide');
+      $('#app').innerHTML = `<section style="padding:8rem 1.5rem;text-align:center"><h2>No se pudo cargar el contenido</h2><p style="margin-top:1rem;color:var(--ink-soft)">Revisa que <code>data/content.json</code> exista y no tenga errores de formato (comas, comillas).</p></section>`;
+      console.error('content.json:', err); return;
+    }
+    render(); bind();
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  }
+  init();
+})();

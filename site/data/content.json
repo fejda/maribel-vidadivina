@@ -1,0 +1,258 @@
+{
+  "sitio": {
+    "nombre": "Maribel Albarracín",
+    "marca": "Vida Divina",
+    "titulo": "Maribel Albarracín · Productos Vida Divina",
+    "descripcion": "Catálogo de productos Vida Divina, testimonios y atención directa por WhatsApp con Maribel Albarracín.",
+    "whatsapp": "573160726555",
+    "whatsappMostrar": "+57 316 072 6555",
+    "mensajeGeneral": "Hola Maribel, vi tu página y quiero información sobre los productos Vida Divina.",
+    "instagram": "https://www.instagram.com/maribelalbarracinoficial?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==",
+    "tiktok": "https://www.tiktok.com/@maribel.albarracin86?is_from_webapp=1&sender_device=pc",
+    "facebook": "",
+    "correo": "",
+    "aviso": "Sitio independiente de Maribel Albarracín. No es el sitio oficial de Vida Divina Worldwide Inc. Vida Divina®, TeDivina® y Café Divina® son marcas de sus respectivos propietarios. Los productos no son medicamentos ni sustituyen una alimentación equilibrada o el consejo médico."
+  },
+
+  "hero": {
+    "etiqueta": "Bienestar con propósito",
+    "titulo": "Tu mejor versión empieza",
+    "resaltado": "con un hábito divino",
+    "palabras": ["bienestar", "energía", "equilibrio", "confianza", "alegría"],
+    "texto": "Conoce los productos Vida Divina, mira los videos y las historias de otras personas, y escríbeme directo por WhatsApp para recibir asesoría personalizada.",
+    "botonPrincipal": "Ver productos",
+    "botonSecundario": "Hablar por WhatsApp",
+    "chips": ["Atención directa por WhatsApp", "Asesoría personalizada"],
+    "stats": [
+      { "valor": 8, "sufijo": "", "texto": "Líneas de productos" },
+      { "valor": 1, "sufijo": " chat", "texto": "Directo con Maribel" },
+      { "valor": 24, "sufijo": "/7", "texto": "Catálogo disponible" }
+    ]
+  },
+
+  "marquee": ["TeDivina®", "CaféDivina®", "Nutrition Divina", "Factor Divina", "Vida Lean", "Vida Essentials", "Vida Extracts", "Vida Enriched Drinks"],
+
+  "sobre": {
+    "etiqueta": "Conoce a Maribel",
+    "titulo": "Productos hechos en fábrica, marcas creadas desde el corazón",
+    "textos": [
+      "Soy Maribel Albarracín y me apasiona acompañar a las personas en su camino hacia una vida más sana, con más energía y más ánimo.",
+      "Aquí encontrarás los productos Vida Divina en un solo lugar: sus presentaciones, para qué sirven y cómo se usan. Si algo te llama la atención, me escribes por WhatsApp y te oriento personalmente."
+    ],
+    "puntos": [
+      { "icono": "heart", "titulo": "Trato cercano", "texto": "Respondo tus dudas una a una, sin presiones." },
+      { "icono": "spark", "titulo": "Asesoría a tu medida", "texto": "Te ayudo a elegir según lo que buscas." },
+      { "icono": "chat", "titulo": "Todo por WhatsApp", "texto": "Consulta, pide y coordina tu envío en un solo chat." }
+    ]
+  },
+
+  "productos": [
+    {
+      "id": "tedivina",
+      "nombre": "TeDivina®",
+      "categoria": "Bebidas",
+      "resumen": "Una infusión para acompañar tu rutina diaria de bienestar.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto en data/content.json. Aquí puedes contar sabores, ingredientes y en qué momento del día se disfruta.",
+      "beneficios": ["Fácil de preparar", "Para tu rutina diaria", "Escríbeme y te cuento los detalles"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "caja",
+      "color1": "#8e1b3d",
+      "color2": "#e0708f",
+      "etiqueta": "TeDivina",
+      "destacado": true
+    },
+    {
+      "id": "cafedivina",
+      "nombre": "CaféDivina®",
+      "categoria": "Bebidas",
+      "resumen": "Tu taza de café de cada mañana, con un toque diferente.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto. Cuenta qué lo hace especial, cómo prepararlo y con qué lo puedes combinar.",
+      "beneficios": ["Listo en minutos", "Ideal para empezar el día", "Pregúntame por las presentaciones"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "taza",
+      "color1": "#5a2a1c",
+      "color2": "#b9783f",
+      "etiqueta": "Café",
+      "destacado": true
+    },
+    {
+      "id": "enriched",
+      "nombre": "Vida Enriched Drinks",
+      "categoria": "Bebidas",
+      "resumen": "Bebidas pensadas para disfrutar a cualquier hora.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto y sus sabores disponibles.",
+      "beneficios": ["Práctica para llevar", "Varios sabores", "Consulta disponibilidad"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "botella",
+      "color1": "#c0396b",
+      "color2": "#f0a6bc",
+      "etiqueta": "Drinks",
+      "destacado": false
+    },
+    {
+      "id": "nutrition",
+      "nombre": "Nutrition Divina",
+      "categoria": "Nutrición",
+      "resumen": "Nutrición pensada para complementar tus metas personales.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto, cómo se consume y a quién va dirigido.",
+      "beneficios": ["Complemento de tu alimentación", "Fácil de incluir en tu día", "Te oriento por WhatsApp"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#7a1230",
+      "color2": "#d65f84",
+      "etiqueta": "Nutrition",
+      "destacado": true
+    },
+    {
+      "id": "factor",
+      "nombre": "Factor Divina",
+      "categoria": "Nutrición",
+      "resumen": "Un aliado práctico para tu rutina de cuidado personal.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto y su modo de uso.",
+      "beneficios": ["Formato práctico", "Modo de uso sencillo", "Pregunta por combos"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#b8862b",
+      "color2": "#f0d08a",
+      "etiqueta": "Factor",
+      "destacado": false
+    },
+    {
+      "id": "lean",
+      "nombre": "Vida Lean",
+      "categoria": "Nutrición",
+      "resumen": "Línea enfocada en acompañar tus hábitos saludables.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto. Evita promesas médicas; cuenta cómo se usa y con qué hábitos se combina.",
+      "beneficios": ["Acompaña tus hábitos", "Fácil de preparar", "Asesoría personalizada"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#a3274f",
+      "color2": "#f2b6c6",
+      "etiqueta": "Lean",
+      "destacado": false
+    },
+    {
+      "id": "essentials",
+      "nombre": "Vida Essentials",
+      "categoria": "Esenciales",
+      "resumen": "Los básicos que no pueden faltar en tu día a día.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto y su presentación.",
+      "beneficios": ["Esenciales de uso diario", "Calidad Vida Divina", "Consulta por WhatsApp"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "botella",
+      "color1": "#6b0f2a",
+      "color2": "#c9a24a",
+      "etiqueta": "Essentials",
+      "destacado": false
+    },
+    {
+      "id": "extracts",
+      "nombre": "Vida Extracts",
+      "categoria": "Esenciales",
+      "resumen": "Extractos concentrados para sumar a tu rutina.",
+      "descripcion": "Reemplaza este texto por la descripción real del producto, la dosis sugerida en la etiqueta y su presentación.",
+      "beneficios": ["Formato concentrado", "Se agrega a tu rutina", "Pregúntame cómo usarlo"],
+      "presentacion": "Presentación por confirmar",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "gotero",
+      "color1": "#8a5a12",
+      "color2": "#e8c36a",
+      "etiqueta": "Extracts",
+      "destacado": false
+    }
+  ],
+
+  "videos": {
+    "etiqueta": "Videos",
+    "titulo": "Mira cómo se usan",
+    "texto": "Videos explicativos de los productos. Para agregar uno, pega su enlace de YouTube, TikTok o un archivo .mp4 en la lista de abajo (data/content.json).",
+    "lista": []
+  },
+
+  "testimonios": {
+    "etiqueta": "Testimonios",
+    "titulo": "Historias que inspiran",
+    "texto": "Lo que cuentan las personas que ya viven la experiencia Vida Divina.",
+    "lista": [
+      {
+        "nombre": "Nombre de clienta",
+        "ciudad": "Ciudad",
+        "texto": "Aquí va el testimonio real de una persona que usó los productos. Reemplaza este ejemplo en data/content.json con sus palabras (y con su permiso).",
+        "estrellas": 5,
+        "foto": "",
+        "video": "",
+        "ejemplo": true
+      },
+      {
+        "nombre": "Nombre de cliente",
+        "ciudad": "Ciudad",
+        "texto": "Puedes agregar foto, video y calificación de cada testimonio. Cuando pongas uno real, borra la línea \"ejemplo\": true y desaparece la marca de ejemplo.",
+        "estrellas": 5,
+        "foto": "",
+        "video": "",
+        "ejemplo": true
+      },
+      {
+        "nombre": "Nombre de clienta",
+        "ciudad": "Ciudad",
+        "texto": "Tres o cuatro testimonios reales con foto generan mucha confianza en quien visita la página por primera vez.",
+        "estrellas": 5,
+        "foto": "",
+        "video": "",
+        "ejemplo": true
+      }
+    ]
+  },
+
+  "pasos": {
+    "etiqueta": "¿Cómo pedir?",
+    "titulo": "Fácil, rápido y sin complicaciones",
+    "lista": [
+      { "titulo": "Explora", "texto": "Mira el catálogo y elige lo que te interesa." },
+      { "titulo": "Escríbeme", "texto": "Toca el botón de WhatsApp: el mensaje ya va escrito con tu producto." },
+      { "titulo": "Confirma", "texto": "Te cuento precios, presentaciones, formas de pago y envío." },
+      { "titulo": "Recibe", "texto": "Coordinamos la entrega y te acompaño en tu proceso." }
+    ]
+  },
+
+  "faq": {
+    "etiqueta": "Ayuda",
+    "titulo": "Preguntas frecuentes",
+    "lista": [
+      { "p": "¿Puedo comprar directamente en la página?", "r": "No. Esta página es un catálogo. Para comprar, toca el botón de WhatsApp y Maribel te atiende personalmente." },
+      { "p": "¿Cuáles son los precios?", "r": "Los precios pueden variar según presentación y promociones, por eso te los confirmo por WhatsApp en el momento." },
+      { "p": "¿Hacen envíos?", "r": "Sí, coordinamos el envío por WhatsApp. Cuéntame tu ciudad y te digo cómo y cuándo llega." },
+      { "p": "¿Qué medios de pago hay?", "r": "Te explico las opciones disponibles por el chat al confirmar tu pedido." },
+      { "p": "¿Necesito crear una cuenta?", "r": "No. No pedimos registro ni guardamos tus datos en la página." }
+    ]
+  },
+
+  "contacto": {
+    "etiqueta": "Contacto",
+    "titulo": "Hablemos de tu bienestar",
+    "texto": "Escríbeme y resuelvo tus dudas. También puedes seguirme en redes para ver novedades, videos y testimonios."
+  }
+}

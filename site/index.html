@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maribel Albarracín · Vida Divina</title>
+  <meta name="description" content="Catálogo de productos Vida Divina, testimonios y atención directa por WhatsApp con Maribel Albarracín.">
+  <meta name="theme-color" content="#fbf6ee">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Vida Divina">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Maribel Albarracín · Vida Divina">
+  <meta property="og:description" content="Conoce los productos, mira testimonios y pide por WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Aplica el tema antes de pintar para evitar parpadeo
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('vd-theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === 'dark' ? '#1a0a10' : '#fbf6ee';
+    })();
+  </script>
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-mark"><span>V</span></div>
+    <p>Vida Divina</p>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav"></header>
+  <div class="drawer" id="drawer" aria-hidden="true"></div>
+
+  <main id="app">
+    <noscript><p style="padding:2rem;text-align:center">Activa JavaScript para ver el catálogo.</p></noscript>
+  </main>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"></a>
+  <button class="to-top" id="toTop" aria-label="Volver arriba"></button>
+
+  <dialog class="modal" id="modal" aria-label="Detalle"></dialog>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
