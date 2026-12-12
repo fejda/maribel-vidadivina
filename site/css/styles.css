@@ -501,3 +501,133 @@ section { position: relative; padding-block: clamp(4rem, 9vw, 7.5rem); }
   .rv { opacity: 1; transform: none; }
   .hero h1 .line > span, .hero-eyebrow, .hero-text, .hero-cta, .stats { opacity: 1; transform: none; }
 }
+
+/* =====================================================================
+   NAVIDAD  (se activa con la clase "xmas" en <html>; ver data/content.json)
+   ===================================================================== */
+:root {
+  --pine: #1f6b4a; --xred: #c8102e; --snow: #ffffff; --xgold: #f4c542;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160V10C150 30 130 30 120 10C110 -2 90 -2 80 12C70 30 50 30 40 12C30 -2 10 -2 0 10Z'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] { --pine: #3fa877; --snow: #efe6ea; }
+html:not(.xmas) .xmas-only { display: none !important; }
+
+.logo-mark { position: relative; }
+.hat { position: absolute; top: -16px; left: -9px; width: 34px; height: 26px; transform: rotate(-16deg); display: none; z-index: 2; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+html.xmas .hat { display: block; }
+.footer .logo-mark .hat { top: -16px; }
+
+.xmas-btn svg { width: 22px; height: 22px; color: var(--pine); }
+html.xmas .xmas-btn { background: linear-gradient(135deg, #1f6b4a, #2f9a6a); border-color: transparent; }
+html.xmas .xmas-btn svg { color: #fff; }
+
+/* Guirnalda */
+.garland { position: absolute; left: 0; right: 0; top: calc(var(--nav-h) - 6px); height: 62px; z-index: 30; overflow: hidden; pointer-events: none; }
+.garland svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.garland path { fill: none; stroke: #2f5a45; stroke-width: 2; }
+:root[data-theme="dark"] .garland path { stroke: #5b8f77; }
+.bulb { position: absolute; width: 12px; height: 18px; margin-left: -6px; padding: 0; border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%; background: var(--c); box-shadow: 0 0 12px 3px color-mix(in srgb, var(--c) 65%, transparent); pointer-events: auto; cursor: pointer; transform-origin: 50% 0; animation: twinkle 2.4s ease-in-out var(--d) infinite; transition: transform .3s var(--ease); }
+.bulb::before { content: ""; position: absolute; left: 50%; top: -5px; width: 6px; height: 6px; margin-left: -3px; background: #33423a; border-radius: 2px; }
+.bulb:hover { transform: scale(1.3); }
+.bulb.fast { animation-duration: .22s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; filter: brightness(1.2); } 50% { opacity: .4; filter: brightness(.8); } }
+
+/* Adornos colgantes */
+.ornaments { position: absolute; left: 0; right: 0; top: calc(var(--nav-h) - 2px); height: 0; z-index: 31; pointer-events: none; }
+.orn { position: absolute; top: 0; width: 44px; margin-left: -22px; padding: 0; background: none; pointer-events: auto; cursor: pointer; transform-origin: 50% 0; animation: sway 4.5s ease-in-out var(--dl, 0s) infinite alternate; }
+.orn .str { display: block; width: 1.5px; height: var(--len); margin: 0 auto; background: linear-gradient(#d9b45a, #a07c25); }
+.orn .cap { display: block; width: 14px; height: 9px; margin: 0 auto; border-radius: 3px 3px 1px 1px; background: var(--grad-gold); }
+.orn .ball { position: relative; display: block; width: 44px; height: 44px; margin-top: -2px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 7%, transparent 20%), radial-gradient(circle at 50% 50%, var(--c2), var(--c1) 72%); box-shadow: inset -6px -8px 12px rgba(0,0,0,.25), 0 10px 18px -8px rgba(0,0,0,.45); }
+.orn .ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(transparent 43%, rgba(244,197,66,.85) 43% 53%, transparent 53%); }
+.orn:hover .ball { filter: brightness(1.12); }
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.orn.swing { animation: swing 2.2s ease-out; }
+@keyframes swing { 0% { transform: rotate(0); } 15% { transform: rotate(28deg); } 35% { transform: rotate(-22deg); } 55% { transform: rotate(13deg); } 75% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
+
+html.xmas .hero { padding-top: calc(var(--nav-h) + 4rem); }
+html.xmas .blob.b2 { background: var(--pine); opacity: .3; }
+
+/* Cuenta regresiva */
+.xmas-pill { display: inline-flex; align-items: center; gap: .65rem; padding: .5rem .55rem .5rem .95rem; margin-bottom: 1.1rem; border-radius: 99px; background: linear-gradient(135deg, #1f6b4a, #2f9a6a); color: #fff; font-weight: 700; font-size: .84rem; box-shadow: 0 12px 26px -12px rgba(31,107,74,.85); opacity: 0; animation: fade 1s var(--ease) .3s forwards; transition: transform .35s var(--ease); }
+.xmas-pill:hover { transform: translateY(-3px) scale(1.02); }
+.xmas-pill .tree svg { width: 22px; height: 22px; display: block; color: #fff; }
+.cd { display: inline-flex; align-items: baseline; gap: .12rem; padding: .35rem .8rem; border-radius: 99px; background: rgba(0,0,0,.24); }
+.cd b { min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.cd small { opacity: .8; margin-right: .35rem; font-size: .7rem; }
+.xmas-pill.done { padding-right: 1.1rem; }
+
+/* El círculo del encabezado se vuelve una bola navideña */
+.xcap { position: absolute; z-index: 1; top: 3.4%; left: 50%; width: 11%; height: 5.4%; transform: translateX(-50%); border-radius: 30% 30% 12% 12%; background: var(--grad-gold); box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+.xcap::before { content: ""; position: absolute; left: 50%; top: -62%; width: 38%; height: 72%; margin-left: -19%; border: 3px solid #d9b45a; border-bottom: 0; border-radius: 99px 99px 0 0; }
+html.xmas .hero-art .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 28% 20%, rgba(255,255,255,.5), transparent 26%), linear-gradient(transparent 47%, rgba(244,197,66,.45) 47% 53%, transparent 53%); pointer-events: none; }
+
+/* Nieve en bordes y tarjetas */
+.snow-edge { position: absolute; left: 0; right: 0; top: -1px; height: 30px; z-index: 3; background: var(--snow); -webkit-mask: var(--wave) 0 0 / 160px 100% repeat-x; mask: var(--wave) 0 0 / 160px 100% repeat-x; pointer-events: none; }
+html.xmas .card-art::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 16px; z-index: 1; background: var(--snow); -webkit-mask: var(--wave) 0 0 / 80px 100% repeat-x; mask: var(--wave) 0 0 / 80px 100% repeat-x; pointer-events: none; }
+html.xmas .tag { top: 1.3rem; } html.xmas .tag.star { top: 1.3rem; }
+.snow { position: fixed; inset: 0; z-index: 95; pointer-events: none; display: none; }
+html.xmas .snow { display: block; }
+
+/* Chispas */
+.spark { position: fixed; left: 0; top: 0; z-index: 150; width: 9px; height: 9px; pointer-events: none; background: var(--c); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); transform: translate(var(--x), var(--y)); animation: spark .9s ease-out forwards; }
+.spark.trail { width: 10px; height: 10px; animation-duration: .9s; }
+@keyframes spark { from { transform: translate(var(--x), var(--y)) scale(1) rotate(0); opacity: 1; } to { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0) rotate(200deg); opacity: 0; } }
+
+/* Regalos */
+.gifts { background: linear-gradient(180deg, color-mix(in srgb, var(--pine) 12%, var(--bg)), var(--bg)); }
+.gift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.6rem 1.4rem; padding-top: 1.6rem; }
+.gift { position: relative; text-align: center; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); cursor: pointer; transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s; }
+.gift:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--gc); }
+.gift-lid { position: relative; z-index: 2; height: 70px; margin: -2px -8px 0; border-radius: 16px 16px 6px 6px; background: var(--gc); box-shadow: 0 10px 18px -10px rgba(0,0,0,.5); transform-origin: 0 100%; transition: transform .6s var(--ease); }
+.gift-lid .rib { position: absolute; top: 0; bottom: 0; left: 50%; width: 30px; margin-left: -15px; background: linear-gradient(90deg, #d9b45a, #f4e2a0, #d9b45a); }
+.gift .bow { position: absolute; left: 50%; top: -30px; width: 88px; margin-left: -44px; transition: transform .5s var(--ease); transform-origin: 50% 90%; }
+.gift:hover .bow { transform: rotate(-6deg) scale(1.07); }
+.gift.open .gift-lid { transform: translateY(-24px) rotate(-8deg); }
+.gift-body { position: relative; padding: 1.3rem 1.4rem 1.6rem; }
+.gift-body h3 { font-size: 1.8rem; }
+.gift-body p { color: var(--ink-soft); font-size: .95rem; margin-top: .3rem; }
+.gift-items { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.gift.open .gift-items { grid-template-rows: 1fr; }
+.gift-items > div { overflow: hidden; }
+.gift-items ul { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .45rem; text-align: left; }
+.gift-items li { display: flex; gap: .6rem; font-weight: 600; font-size: .93rem; }
+.gift-items li::before { content: "✦"; color: var(--gold); }
+.gift-hint { display: inline-block; margin-top: .9rem; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.gift.open .gift-hint { display: none; }
+
+/* Pie navideño */
+.xmas-greet { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-bottom: 1.2rem; font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--ink); }
+.xmas-greet svg { width: 26px; height: 26px; color: var(--pine); flex: none; }
+
+/* Testimonios con foto */
+.tcard { display: flex; flex-direction: column; flex-basis: min(360px, 85%); padding: 0; overflow: hidden; }
+.tphoto { aspect-ratio: 4 / 3; background: rgba(255,255,255,.1); overflow: hidden; }
+.tphoto img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.tcard:hover .tphoto img { transform: scale(1.07); }
+.tcard .tbody { padding: 1.3rem 1.5rem 1.6rem; }
+.tcard q { font-size: 1.25rem; }
+.demo-badge { z-index: 2; background: rgba(26,10,16,.55); backdrop-filter: blur(4px); }
+
+/* Filtros con muchas categorías en celular */
+@media (max-width: 700px) {
+  .chips-row { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding: 0 1rem .5rem; scrollbar-width: none; }
+  .chips-row::-webkit-scrollbar { display: none; }
+  .filter { flex: none; white-space: nowrap; }
+}
+@media (max-width: 1180px) {
+  .menu a { padding: .5rem .65rem; font-size: .88rem; }
+  .nav-actions .btn-wa { display: none; }
+}
+@media (max-width: 960px) {
+  html.xmas .hero { padding-top: calc(var(--nav-h) + 3.4rem); }
+  .ornaments .o2 { display: none; }
+  .xmas-pill { font-size: .78rem; }
+}
+@media (max-width: 560px) {
+  .xmas-pill .cd-label { display: none; }
+  .gift-grid { gap: 2.4rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb, .orn { animation: none !important; }
+  .snow { display: none !important; }
+}

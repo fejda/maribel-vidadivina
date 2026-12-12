@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Foto de referencia">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1230"/><stop offset="1" stop-color="#e0708f"/></linearGradient>
+    <radialGradient id="b" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#a)"/>
+  <rect width="400" height="300" fill="url(#b)"/>
+  <g fill="#fff7ef" opacity=".92"><circle cx="200" cy="124" r="44"/><path d="M108 300c0-56 41-88 92-88s92 32 92 88z"/></g>
+  <g fill="#f0d08a"><path d="M52 62l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="M340 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M350 210l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+  <text x="200" y="34" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#f0d08a">Foto de referencia</text>
+</svg>

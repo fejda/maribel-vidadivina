@@ -1,8 +1,8 @@
 /* Service worker: la app abre rápido y se actualiza sola.
    Cambia VERSION cuando modifiques css/js/html para forzar refresco. El contenido
    (data/content.json) siempre se pide primero a internet, así tus cambios se ven al instante. */
-const VERSION = 'vd-v1';
-const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
+const VERSION = 'vd-v2';
+const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'js/navidad.js', 'img/testimonio-referencia.svg', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

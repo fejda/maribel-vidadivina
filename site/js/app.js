@@ -26,8 +26,11 @@
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>',
     spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.200 6.500L21 11l-6.800 2.500L12 20l-2.200-6.500L3 11l6.800-2.500z"/></svg>',
-    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.400A8 8 0 1 1 21 12z"/></svg>'
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.400A8 8 0 1 1 21 12z"/></svg>',
+    tree: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l1.800 3.700 4 .6-2.900 2.800.7 4L12 10.200 8.400 12.100l.7-4L6.200 5.300l4-.6z" fill="#f4c542"/><path d="M12 8l5 6h-2.500l4 5H15l3 4H6l3-4H5.500l4-5H7z"/><rect x="10.500" y="20" width="3" height="3" rx=".6" fill="#8a5a2b"/></svg>'
   };
+  const HAT = '<svg class="hat" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 25Q7 6 25 3Q31 3 33 9Q35 17 36 25Z" fill="#d62839"/><rect x="1" y="22" width="38" height="8" rx="4" fill="#fff"/><circle cx="33" cy="7" r="4.600" fill="#fff"/></svg>';
+  const BOW = '<svg class="bow" viewBox="0 0 84 50" aria-hidden="true"><path d="M42 30C30 6 6 2 4 14c-2 14 22 18 38 16zM42 30C54 6 78 2 80 14c2 14-22 18-38 16z" fill="#f4c542" stroke="#b8862b" stroke-width="2"/><path d="M42 30L26 48M42 30l16 18" stroke="#f4c542" stroke-width="7" stroke-linecap="round"/><circle cx="42" cy="28" r="8" fill="#e8b52e" stroke="#b8862b" stroke-width="2"/></svg>';
 
   /* ---------- Ilustración de producto (se usa si no hay foto) ---------- */
   let uid = 0;
@@ -49,6 +52,12 @@
         body = `${shadow}<path d="M36 70l64-26 64 26v132l-64 24-64-24z" fill="url(#${id})"/><path d="M36 70l64 24 64-24-64-26z" fill="rgba(255,255,255,.28)"/><path d="M100 94v132" stroke="rgba(0,0,0,.18)" stroke-width="2"/><rect x="52" y="120" width="96" height="70" rx="8" fill="#fbf6ee" transform="skewY(4)"/><text x="100" y="158" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="${c1}" transform="skewY(4)">${t}</text>`; break;
       case 'gotero':
         body = `${shadow}<path d="M84 24a16 16 0 0 1 32 0v36H84z" fill="#2b0f18"/><rect x="78" y="58" width="44" height="22" rx="5" fill="url(#${id}g)"/><path d="M70 80h60l8 22v100a22 22 0 0 1-22 22H84a22 22 0 0 1-22-22V102z" fill="url(#${id})"/>${shine(70, 100, 16, 100, 8)}${label(122, 66)}`; break;
+      case 'crema':
+        body = `${shadow}<rect x="36" y="112" width="128" height="30" rx="11" fill="url(#${id}g)"/><rect x="30" y="138" width="140" height="78" rx="18" fill="url(#${id})"/>${shine(36, 146, 20, 62, 10)}<rect x="52" y="160" width="96" height="40" rx="8" fill="#fbf6ee"/><text x="100" y="185" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="${c1}">${t}</text>`; break;
+      case 'jabon':
+        body = `${shadow}<rect x="36" y="104" width="128" height="104" rx="30" fill="url(#${id})" transform="rotate(-6 100 156)"/><rect x="48" y="116" width="104" height="80" rx="22" fill="rgba(255,255,255,.18)" transform="rotate(-6 100 156)"/><text x="100" y="162" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="21" fill="#fbf6ee" transform="rotate(-6 100 156)">${t}</text>`; break;
+      case 'tubo':
+        body = `${shadow}<rect x="78" y="16" width="44" height="30" rx="8" fill="url(#${id}g)"/><path d="M70 44h60l10 150H60z" fill="url(#${id})"/><rect x="56" y="190" width="88" height="14" rx="3" fill="rgba(0,0,0,.25)"/>${shine(74, 56, 14, 120, 7)}<rect x="74" y="96" width="52" height="64" rx="8" fill="#fbf6ee"/><text x="100" y="132" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="13" fill="${c1}">${t}</text>`; break;
       default: // bote
         body = `${shadow}<rect x="50" y="36" width="100" height="26" rx="8" fill="url(#${id}g)"/><rect x="42" y="58" width="116" height="158" rx="20" fill="url(#${id})"/>${shine(48, 70, 24, 134, 12)}${label(100, 90)}`;
     }
@@ -78,7 +87,7 @@
     const dm = $('meta[name="description"]'); if (dm && s.descripcion) dm.content = s.descripcion;
 
     const sections = [
-      ['inicio', 'Inicio'], ['productos', 'Productos'],
+      ['inicio', 'Inicio'], ['productos', 'Productos'], ...(C.regalos ? [['regalos', 'Regalos']] : []),
       ['videos', 'Videos'], ['testimonios', 'Testimonios'], ['ayuda', 'Ayuda'], ['contacto', 'Contacto']
     ];
     const socials = (cls = '') => `<div class="socials ${cls}">
@@ -88,10 +97,11 @@
     </div>`;
 
     $('#nav').innerHTML = `<div class="wrap">
-      <a class="logo" href="#inicio" aria-label="${esc(s.marca)}"><span class="logo-mark"><span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}<small>${esc(s.marca)}</small></span></a>
+      <a class="logo" href="#inicio" aria-label="${esc(s.marca)}"><span class="logo-mark">${HAT}<span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}<small>${esc(s.marca)}</small></span></a>
       <nav class="menu" aria-label="Principal">${sections.map(([id, t]) => `<a href="#${id}" data-spy="${id}">${t}</a>`).join('')}</nav>
       <div class="nav-actions">
         <button class="icon-btn install" id="installBtn" aria-label="Instalar app" title="Instalar app" hidden>${I.download}</button>
+        ${C.navidad && C.navidad.activo ? `<button class="icon-btn xmas-btn" id="xmasBtn" aria-pressed="true" aria-label="Activar o quitar efectos navideños" title="Efectos navideños">${I.tree}</button>` : ''}
         <button class="icon-btn theme-btn" id="themeBtn" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">${I.sun}${I.moon}</button>
         <a class="btn btn-wa btn-sm" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escríbeme</a>
         <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -119,8 +129,11 @@
     $('#app').innerHTML = `
     <section class="hero" id="inicio">
       <div class="blob b1"></div><div class="blob b2"></div><div class="petals">${petals}</div>
+      <div class="garland xmas-only" id="garland" aria-hidden="true"></div>
+      <div class="ornaments xmas-only">${[['3%',74,'#c8102e','#ff6b81','-1s'],['49%',52,'#1f6b4a','#5fd39a','-2.500s'],['94%',96,'#b8862b','#f4d98a','-.5s']].map((o,i)=>`<button class="orn o${i + 1}" style="left:${o[0]};--len:${o[1]}px;--c1:${o[2]};--c2:${o[3]};--dl:${o[4]}" aria-label="Adorno navideño"><i class="str"></i><i class="cap"></i><i class="ball"></i></button>`).join('')}</div>
       <div class="wrap">
         <div>
+          <a class="xmas-pill xmas-only" id="countdown" href="${waLink(s.mensajeNavidad || s.mensajeGeneral)}" target="_blank" rel="noopener"><span class="tree">${I.tree}</span><span class="cd-label">Faltan para Navidad</span><span class="cd"><b data-u="d">00</b><small>d</small><b data-u="h">00</b><small>h</small><b data-u="m">00</b><small>m</small><b data-u="s">00</b><small>s</small></span></a>
           <span class="eyebrow hero-eyebrow">${esc(h.etiqueta)}</span>
           <h1><span class="line"><span>${esc(h.titulo)}</span></span><span class="line"><span><em class="grad-text">${esc(h.resaltado)}</em></span></span></h1>
           <p class="hero-text">${esc(h.texto)} <strong class="rotator" aria-live="off"><span id="rot">${esc(h.palabras[0])}</span></strong></p>
@@ -131,7 +144,7 @@
           <div class="stats">${statsHtml}</div>
         </div>
         <div class="hero-art" id="heroArt" aria-hidden="true">
-          <div class="ring r2"></div><div class="ring"></div><div class="disc"></div>
+          <div class="ring r2"></div><div class="ring"></div><div class="disc"></div><span class="xcap xmas-only"></span>
           ${feat.map((p, i) => `<div class="prod p${i + 1}">${art(p)}</div>`).join('')}
           <span class="chip c1"><i></i>${esc(h.chips[0] || '')}</span>
           <span class="chip c2"><i></i>${esc(h.chips[1] || '')}</span>
@@ -158,12 +171,22 @@
     </section>
 
     <section class="products" id="productos">
+      <div class="snow-edge xmas-only"></div>
       <div class="wrap">
         <div class="sec-head rv"><span class="eyebrow">Catálogo</span><h2>Nuestros productos</h2><p>Toca un producto para ver el detalle. Para pedirlo, te atiendo directo por WhatsApp.</p></div>
         <div class="chips-row rv" id="filters" role="tablist">${cats.map((c, i) => `<button class="filter${i === 0 ? ' active' : ''}" data-cat="${esc(c)}" role="tab">${esc(c)}</button>`).join('')}</div>
         <div class="grid" id="grid"></div>
       </div>
     </section>
+
+    ${C.regalos ? `<section class="gifts" id="regalos"><div class="wrap">
+      <div class="sec-head center rv"><span class="eyebrow">${esc(C.regalos.etiqueta)}</span><h2>${esc(C.regalos.titulo)}</h2><p>${esc(C.regalos.texto)}</p></div>
+      <div class="gift-grid">${C.regalos.lista.map((g, i) => `<article class="gift rv" style="--d:${i};--gc:${esc(g.color || '#c8102e')}" tabindex="0" role="button" aria-expanded="false" aria-label="Abrir regalo ${esc(g.titulo)}">
+        <div class="gift-lid"><span class="rib"></span>${BOW}</div>
+        <div class="gift-body"><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p>
+          <div class="gift-items"><div><ul>${g.items.map((it) => `<li>${esc(it)}</li>`).join('')}</ul><a class="btn btn-wa btn-sm" href="${waLink(g.mensaje)}" target="_blank" rel="noopener">${I.wa}Pedir este regalo</a></div></div>
+          <span class="gift-hint">Toca para abrir</span></div></article>`).join('')}</div>
+    </div></section>` : ''}
 
     <section class="steps-sec" id="como">
       <div class="wrap">
@@ -184,10 +207,11 @@
     </section>
 
     <section class="testi" id="testimonios">
+      <div class="snow-edge xmas-only"></div>
       <div class="wrap">
         <div class="sec-head rv"><span class="eyebrow">${esc(ts.etiqueta)}</span><h2>${esc(ts.titulo)}</h2><p>${esc(ts.texto)}</p></div>
         <div class="carousel rv">
-          <div class="track" id="track">${ts.lista.map((t) => `<article class="tcard">${t.ejemplo ? '<span class="demo-badge">Ejemplo</span>' : ''}<div class="stars" aria-label="${t.estrellas} de 5 estrellas">${stars(t.estrellas)}</div><q>${esc(t.texto)}</q><div class="who"><span class="avatar">${t.foto ? `<img src="${esc(t.foto)}" alt="" loading="lazy">` : initial(t.nombre)}</span><div><b>${esc(t.nombre)}</b><small>${esc(t.ciudad)}</small></div></div>${t.video ? `<button class="btn btn-ghost btn-sm" style="color:inherit;border-color:rgba(255,255,255,.4)" data-video="${esc(t.video)}">${I.play.replace('<svg', '<svg style="width:16px;height:16px"')}Ver video</button>` : ''}</article>`).join('')}</div>
+          <div class="track" id="track">${ts.lista.map((t) => `<article class="tcard">${t.ejemplo ? '<span class="demo-badge">Ejemplo</span>' : ''}<div class="tphoto">${t.imagen ? `<img src="${esc(t.imagen)}" alt="Foto de ${esc(t.nombre)}" loading="lazy">` : ''}</div><div class="tbody"><div class="stars" aria-label="${t.estrellas} de 5 estrellas">${stars(t.estrellas)}</div><q>${esc(t.texto)}</q><div class="who"><span class="avatar">${t.foto ? `<img src="${esc(t.foto)}" alt="" loading="lazy">` : initial(t.nombre)}</span><div><b>${esc(t.nombre)}</b><small>${esc(t.ciudad)}</small></div></div>${t.video ? `<button class="btn btn-ghost btn-sm" style="color:inherit;border-color:rgba(255,255,255,.4)" data-video="${esc(t.video)}">${I.play.replace('<svg', '<svg style="width:16px;height:16px"')}Ver video</button>` : ''}</div></article>`).join('')}</div>
           <div class="car-ctrl"><div class="dots" id="dots"></div><div class="arrows"><button id="prev" aria-label="Anterior">${I.left}</button><button id="next" aria-label="Siguiente">${I.right}</button></div></div>
         </div>
       </div>
@@ -210,7 +234,8 @@
     </section>
 
     <footer class="footer"><div class="wrap">
-      <a class="logo" href="#inicio"><span class="logo-mark"><span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}</span></a>
+      <p class="xmas-greet xmas-only">${I.tree}<span>${esc((C.navidad && C.navidad.mensajeFinal) || '')}</span></p>
+      <a class="logo" href="#inicio"><span class="logo-mark">${HAT}<span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}</span></a>
       <p>${esc(s.aviso)}</p>
       <p class="copy">© ${new Date().getFullYear()} ${esc(s.nombre)} · Esta página no pide registro ni guarda datos personales.</p>
     </div></footer>`;
@@ -220,7 +245,7 @@
 
   function renderGrid(cat) {
     const list = C.productos.filter((p) => cat === 'Todos' || p.categoria === cat);
-    $('#grid').innerHTML = list.map((p, i) => `<article class="card tilt" style="--i:${i}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}" data-id="${esc(p.id)}">
+    $('#grid').innerHTML = list.map((p, i) => `<article class="card tilt" style="--i:${Math.min(i, 10)}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}" data-id="${esc(p.id)}">
       <div class="card-art"><span class="tag">${esc(p.categoria)}</span>${p.destacado ? '<span class="tag star">★ Favorito</span>' : ''}${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : art(p)}</div>
       <div class="card-body"><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>
         <span class="price${p.precio ? '' : ' ask'}">${p.precio ? esc(p.precio) : 'Precio por WhatsApp'}</span>
@@ -244,7 +269,8 @@
       <div class="m-info"><span class="eyebrow">${esc(p.categoria)}</span><h2>${esc(p.nombre)}</h2>
       <p class="desc">${esc(p.descripcion)}</p>
       <ul>${(p.beneficios || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-      <div class="m-meta"><span>${esc(p.presentacion || '')}</span><span>${p.precio ? esc(p.precio) : 'Precio por WhatsApp'}</span></div>
+      ${p.uso ? `<p class="desc"><b>Modo de uso:</b> ${esc(p.uso)}</p>` : ''}
+      <div class="m-meta">${p.presentacion ? `<span>${esc(p.presentacion)}</span>` : ''}<span>${p.precio ? esc(p.precio) : 'Precio por WhatsApp'}</span></div>
       ${p.video ? embed(p.video) : ''}
       <a class="btn btn-wa btn-shine" href="${waLink(`Hola Maribel, me interesa ${p.nombre}. ¿Me das más información y el precio?`)}" target="_blank" rel="noopener">${I.wa}Pedir por WhatsApp</a></div></div>`);
   }
@@ -309,7 +335,7 @@
     const spy = new IntersectionObserver((es) => es.forEach((en) => {
       if (en.isIntersecting) links.forEach((l) => l.classList.toggle('active', l.dataset.spy === en.target.id));
     }), { rootMargin: '-45% 0px -50% 0px' });
-    ['inicio', 'productos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    ['inicio', 'productos', 'regalos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
     // Reveal
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
@@ -438,6 +464,7 @@
       console.error('content.json:', err); return;
     }
     render(); bind();
+    if (window.VDXmas) window.VDXmas.init(C);
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }

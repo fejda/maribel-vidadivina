@@ -11,27 +11,56 @@
     "tiktok": "https://www.tiktok.com/@maribel.albarracin86?is_from_webapp=1&sender_device=pc",
     "facebook": "",
     "correo": "",
-    "aviso": "Sitio independiente de Maribel Albarracín. No es el sitio oficial de Vida Divina Worldwide Inc. Vida Divina®, TeDivina® y Café Divina® son marcas de sus respectivos propietarios. Los productos no son medicamentos ni sustituyen una alimentación equilibrada o el consejo médico."
+    "aviso": "Sitio independiente de Maribel Albarracín. No es el sitio oficial de Vida Divina Worldwide Inc. Vida Divina®, TeDivina® y Café Divina® son marcas de sus respectivos propietarios. Los productos no son medicamentos ni sustituyen una alimentación equilibrada o el consejo médico.",
+    "mensajeNavidad": "Hola Maribel, quiero ideas de regalos navideños con productos Vida Divina."
   },
-
   "hero": {
-    "etiqueta": "Bienestar con propósito",
-    "titulo": "Tu mejor versión empieza",
-    "resaltado": "con un hábito divino",
-    "palabras": ["bienestar", "energía", "equilibrio", "confianza", "alegría"],
-    "texto": "Conoce los productos Vida Divina, mira los videos y las historias de otras personas, y escríbeme directo por WhatsApp para recibir asesoría personalizada.",
+    "etiqueta": "Navidad con bienestar",
+    "titulo": "Esta Navidad regala",
+    "resaltado": "salud y alegría",
+    "palabras": [
+      "amor",
+      "salud",
+      "unión",
+      "alegría",
+      "paz"
+    ],
+    "texto": "Descubre los productos Vida Divina, mira las historias de otras personas y escríbeme por WhatsApp: te ayudo a elegir el regalo perfecto con mucho",
     "botonPrincipal": "Ver productos",
-    "botonSecundario": "Hablar por WhatsApp",
-    "chips": ["Atención directa por WhatsApp", "Asesoría personalizada"],
+    "botonSecundario": "Pedir por WhatsApp",
+    "chips": [
+      "Atención directa por WhatsApp",
+      "Ideas para regalar"
+    ],
     "stats": [
-      { "valor": 8, "sufijo": "", "texto": "Líneas de productos" },
-      { "valor": 1, "sufijo": " chat", "texto": "Directo con Maribel" },
-      { "valor": 24, "sufijo": "/7", "texto": "Catálogo disponible" }
+      {
+        "valor": 31,
+        "sufijo": "",
+        "texto": "Productos"
+      },
+      {
+        "valor": 6,
+        "sufijo": "",
+        "texto": "Líneas Vida Divina"
+      },
+      {
+        "valor": 24,
+        "sufijo": "/7",
+        "texto": "Catálogo disponible"
+      }
     ]
   },
-
-  "marquee": ["TeDivina®", "CaféDivina®", "Nutrition Divina", "Factor Divina", "Vida Lean", "Vida Essentials", "Vida Extracts", "Vida Enriched Drinks"],
-
+  "marquee": [
+    "TeDivina®",
+    "Café Divina®",
+    "Factor Divina",
+    "Orange Genius",
+    "Nutrition Divina",
+    "Radien",
+    "Liquid Gold",
+    "Reishi",
+    "Feliz Navidad"
+  ],
   "sobre": {
     "etiqueta": "Conoce a Maribel",
     "titulo": "Productos hechos en fábrica, marcas creadas desde el corazón",
@@ -40,21 +69,38 @@
       "Aquí encontrarás los productos Vida Divina en un solo lugar: sus presentaciones, para qué sirven y cómo se usan. Si algo te llama la atención, me escribes por WhatsApp y te oriento personalmente."
     ],
     "puntos": [
-      { "icono": "heart", "titulo": "Trato cercano", "texto": "Respondo tus dudas una a una, sin presiones." },
-      { "icono": "spark", "titulo": "Asesoría a tu medida", "texto": "Te ayudo a elegir según lo que buscas." },
-      { "icono": "chat", "titulo": "Todo por WhatsApp", "texto": "Consulta, pide y coordina tu envío en un solo chat." }
+      {
+        "icono": "heart",
+        "titulo": "Trato cercano",
+        "texto": "Respondo tus dudas una a una, sin presiones."
+      },
+      {
+        "icono": "spark",
+        "titulo": "Asesoría a tu medida",
+        "texto": "Te ayudo a elegir según lo que buscas."
+      },
+      {
+        "icono": "chat",
+        "titulo": "Todo por WhatsApp",
+        "texto": "Consulta, pide y coordina tu envío en un solo chat."
+      }
     ]
   },
-
   "productos": [
     {
       "id": "tedivina",
-      "nombre": "TeDivina®",
-      "categoria": "Bebidas",
-      "resumen": "Una infusión para acompañar tu rutina diaria de bienestar.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto en data/content.json. Aquí puedes contar sabores, ingredientes y en qué momento del día se disfruta.",
-      "beneficios": ["Fácil de preparar", "Para tu rutina diaria", "Escríbeme y te cuento los detalles"],
-      "presentacion": "Presentación por confirmar",
+      "nombre": "TeDivina® Original",
+      "categoria": "TeDivina®",
+      "resumen": "La fórmula original de té de Vida Divina, de color ámbar intenso.",
+      "descripcion": "La fórmula original de TeDivina®: una mezcla de 12 hierbas con infusión de Reishi, elaborada con ingredientes naturales y de inconfundible color ámbar. Sin cafeína. Un sobre rinde para una semana de TeDivina.",
+      "beneficios": [
+        "Mezcla de 12 hierbas",
+        "Infusión de Reishi",
+        "Sin cafeína",
+        "Hecho con ingredientes naturales"
+      ],
+      "presentacion": "Caja de 6 sobres (1 sobre = 1 semana)",
+      "uso": "8 oz con el desayuno, 8 oz con el almuerzo y 4 oz con la cena. No superar 20 oz en 24 horas salvo indicación de un profesional de la salud. Guardar en lugar fresco y seco; refrigerar después de prepararlo.",
       "precio": "",
       "imagen": "",
       "video": "",
@@ -65,194 +111,818 @@
       "destacado": true
     },
     {
-      "id": "cafedivina",
-      "nombre": "CaféDivina®",
-      "categoria": "Bebidas",
-      "resumen": "Tu taza de café de cada mañana, con un toque diferente.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto. Cuenta qué lo hace especial, cómo prepararlo y con qué lo puedes combinar.",
-      "beneficios": ["Listo en minutos", "Ideal para empezar el día", "Pregúntame por las presentaciones"],
-      "presentacion": "Presentación por confirmar",
+      "id": "cd-te-negro",
+      "nombre": "Té Negro con Reishi",
+      "categoria": "Café Divina®",
+      "resumen": "Té negro formulado con Reishi para tomar cada día.",
+      "descripcion": "Un té negro formulado con Reishi, pensado como bebida diaria para acompañar tu rutina de bienestar.",
+      "beneficios": [
+        "Con Reishi",
+        "Para tomar a diario",
+        "Práctico y rico"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "caja",
+      "color1": "#2d1b12",
+      "color2": "#8a5a3a",
+      "etiqueta": "Té negro",
+      "destacado": false
+    },
+    {
+      "id": "cd-chocolate",
+      "nombre": "Chocolate Caliente",
+      "categoria": "Café Divina®",
+      "resumen": "Chocolate caliente premium con el sabor de antes.",
+      "descripcion": "Un chocolate caliente premium con el sabor tradicional de siempre, ideal para compartir en familia en estas fechas.",
+      "beneficios": [
+        "Sabor tradicional",
+        "Premium",
+        "Para toda la familia"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#4a2517",
+      "color2": "#a0643c",
+      "etiqueta": "Chocolate",
+      "destacado": false
+    },
+    {
+      "id": "cd-cereal",
+      "nombre": "Divine Cereal",
+      "categoria": "Café Divina®",
+      "resumen": "Cereal integral para empezar el día sin culpas.",
+      "descripcion": "Un cereal de grano entero para comenzar la mañana de forma deliciosa y sin culpas.",
+      "beneficios": [
+        "Grano entero",
+        "Para el desayuno",
+        "Fácil de preparar"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "caja",
+      "color1": "#b8862b",
+      "color2": "#f0d08a",
+      "etiqueta": "Cereal",
+      "destacado": false
+    },
+    {
+      "id": "cd-negro",
+      "nombre": "Café Negro Instantáneo",
+      "categoria": "Café Divina®",
+      "resumen": "Café negro instantáneo premium.",
+      "descripcion": "Un café negro instantáneo premium, práctico para cualquier momento del día.",
+      "beneficios": [
+        "Instantáneo",
+        "Sabor premium",
+        "Listo en segundos"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#2b1209",
+      "color2": "#7a4a2a",
+      "etiqueta": "Café negro",
+      "destacado": false
+    },
+    {
+      "id": "cd-capuchino",
+      "nombre": "Capuchino",
+      "categoria": "Café Divina®",
+      "resumen": "Capuchino instantáneo de textura cremosa.",
+      "descripcion": "Un capuchino instantáneo de textura cremosa, preparado con crema no láctea.",
+      "beneficios": [
+        "Textura cremosa",
+        "Instantáneo",
+        "Con crema no láctea"
+      ],
+      "presentacion": "",
+      "uso": "",
       "precio": "",
       "imagen": "",
       "video": "",
       "tipo": "taza",
       "color1": "#5a2a1c",
       "color2": "#b9783f",
-      "etiqueta": "Café",
+      "etiqueta": "Capuchino",
       "destacado": true
     },
     {
-      "id": "enriched",
-      "nombre": "Vida Enriched Drinks",
-      "categoria": "Bebidas",
-      "resumen": "Bebidas pensadas para disfrutar a cualquier hora.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto y sus sabores disponibles.",
-      "beneficios": ["Práctica para llevar", "Varios sabores", "Consulta disponibilidad"],
-      "presentacion": "Presentación por confirmar",
+      "id": "cd-avellana",
+      "nombre": "Latte de Avellana",
+      "categoria": "Café Divina®",
+      "resumen": "Café instantáneo con sabor a avellana.",
+      "descripcion": "Un café instantáneo con delicado sabor a avellana para darte un gusto.",
+      "beneficios": [
+        "Sabor avellana",
+        "Instantáneo",
+        "Suave y aromático"
+      ],
+      "presentacion": "",
+      "uso": "",
       "precio": "",
       "imagen": "",
       "video": "",
-      "tipo": "botella",
-      "color1": "#c0396b",
-      "color2": "#f0a6bc",
-      "etiqueta": "Drinks",
+      "tipo": "taza",
+      "color1": "#6b3d22",
+      "color2": "#d29a62",
+      "etiqueta": "Avellana",
       "destacado": false
     },
     {
-      "id": "nutrition",
-      "nombre": "Nutrition Divina",
-      "categoria": "Nutrición",
-      "resumen": "Nutrición pensada para complementar tus metas personales.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto, cómo se consume y a quién va dirigido.",
-      "beneficios": ["Complemento de tu alimentación", "Fácil de incluir en tu día", "Te oriento por WhatsApp"],
-      "presentacion": "Presentación por confirmar",
+      "id": "cd-latte",
+      "nombre": "Latte con Reishi",
+      "categoria": "Café Divina®",
+      "resumen": "Latte instantáneo con café arábica y Reishi.",
+      "descripcion": "Un latte instantáneo elaborado con granos de café arábica y Reishi.",
+      "beneficios": [
+        "Café arábica",
+        "Con Reishi",
+        "Instantáneo"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "taza",
+      "color1": "#7a4a2a",
+      "color2": "#e0b98a",
+      "etiqueta": "Latte",
+      "destacado": false
+    },
+    {
+      "id": "cd-moca",
+      "nombre": "Moca",
+      "categoria": "Café Divina®",
+      "resumen": "Café instantáneo mezclado con chocolate.",
+      "descripcion": "Una mezcla de café arábica con chocolate, en versión instantánea.",
+      "beneficios": [
+        "Café y chocolate",
+        "Café arábica",
+        "Instantáneo"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "taza",
+      "color1": "#3d1d12",
+      "color2": "#a8693f",
+      "etiqueta": "Moca",
+      "destacado": false
+    },
+    {
+      "id": "cd-tongkat",
+      "nombre": "Café con Tongkat Ali",
+      "categoria": "Café Divina®",
+      "resumen": "Café arábica con Reishi, Tongkat Ali y ginseng.",
+      "descripcion": "Café de grano arábica con Reishi, Tongkat Ali y ginseng. Una opción diferente para tu taza diaria.",
+      "beneficios": [
+        "Café arábica",
+        "Reishi, Tongkat Ali y ginseng",
+        "Para cada día"
+      ],
+      "presentacion": "",
+      "uso": "",
       "precio": "",
       "imagen": "",
       "video": "",
       "tipo": "bote",
-      "color1": "#7a1230",
-      "color2": "#d65f84",
-      "etiqueta": "Nutrition",
-      "destacado": true
+      "color1": "#4b2e1a",
+      "color2": "#b98a4d",
+      "etiqueta": "Tongkat Ali",
+      "destacado": false
+    },
+    {
+      "id": "cd-sculpt",
+      "nombre": "Sculpt Black",
+      "categoria": "Café Divina®",
+      "resumen": "Café arábica con Reishi y Garcinia Cambogia, para cualquier hora.",
+      "descripcion": "Café arábica con Reishi y Garcinia Cambogia, parte de la línea de control de peso de Vida Divina. Se puede tomar a cualquier hora del día.",
+      "beneficios": [
+        "Línea de control de peso",
+        "Café arábica con Reishi",
+        "Para cualquier hora"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#1f1f1f",
+      "color2": "#8a6a3a",
+      "etiqueta": "Sculpt",
+      "destacado": false
     },
     {
       "id": "factor",
       "nombre": "Factor Divina",
-      "categoria": "Nutrición",
-      "resumen": "Un aliado práctico para tu rutina de cuidado personal.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto y su modo de uso.",
-      "beneficios": ["Formato práctico", "Modo de uso sencillo", "Pregunta por combos"],
-      "presentacion": "Presentación por confirmar",
+      "categoria": "Bebidas funcionales",
+      "resumen": "Bebida a base de frutas y verduras para tu rutina diaria.",
+      "descripcion": "Una bebida a base de frutas y verduras que será parte de tu rutina diaria de bienestar. Contiene más de 22 ingredientes saludables, hongos medicinales y antioxidantes, y no tiene cafeína.",
+      "beneficios": [
+        "Frutas y verduras",
+        "Más de 22 ingredientes",
+        "Hongos medicinales y antioxidantes",
+        "Sin cafeína"
+      ],
+      "presentacion": "Botella de 25.36 oz · rinde 25 días",
+      "uso": "Tomar de 1 a 2 oz fría cada día. También puedes mezclar 1 oz con 8 oz de un batido Lean o de jugo.",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "botella",
+      "color1": "#2f7d4a",
+      "color2": "#9fd8a8",
+      "etiqueta": "Factor",
+      "destacado": true
+    },
+    {
+      "id": "orange-genius",
+      "nombre": "Orange Genius",
+      "categoria": "Bebidas funcionales",
+      "resumen": "Mezcla en polvo rica en antioxidantes para energía y enfoque.",
+      "descripcion": "Una mezcla para preparar bebida, rica en antioxidantes, pensada para darte energía y ayudarte a mantener el enfoque mental.",
+      "beneficios": [
+        "Rica en antioxidantes",
+        "Energía",
+        "Enfoque mental"
+      ],
+      "presentacion": "",
+      "uso": "",
       "precio": "",
       "imagen": "",
       "video": "",
       "tipo": "sobre",
-      "color1": "#b8862b",
-      "color2": "#f0d08a",
-      "etiqueta": "Factor",
+      "color1": "#e07a1f",
+      "color2": "#ffc371",
+      "etiqueta": "Orange",
       "destacado": false
     },
     {
-      "id": "lean",
-      "nombre": "Vida Lean",
+      "id": "flora",
+      "nombre": "Flora",
       "categoria": "Nutrición",
-      "resumen": "Línea enfocada en acompañar tus hábitos saludables.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto. Evita promesas médicas; cuenta cómo se usa y con qué hábitos se combina.",
-      "beneficios": ["Acompaña tus hábitos", "Fácil de preparar", "Asesoría personalizada"],
-      "presentacion": "Presentación por confirmar",
+      "resumen": "Suplemento diario en polvo para mujeres con arándano y postbióticos.",
+      "descripcion": "Flora es un suplemento dietario diario en polvo para mujeres, elaborado con arándano rojo y postbióticos.",
+      "beneficios": [
+        "Para mujeres",
+        "Con arándano y postbióticos",
+        "Uso diario"
+      ],
+      "presentacion": "",
+      "uso": "",
       "precio": "",
       "imagen": "",
       "video": "",
       "tipo": "bote",
       "color1": "#a3274f",
       "color2": "#f2b6c6",
-      "etiqueta": "Lean",
+      "etiqueta": "Flora",
       "destacado": false
     },
     {
-      "id": "essentials",
-      "nombre": "Vida Essentials",
-      "categoria": "Esenciales",
-      "resumen": "Los básicos que no pueden faltar en tu día a día.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto y su presentación.",
-      "beneficios": ["Esenciales de uso diario", "Calidad Vida Divina", "Consulta por WhatsApp"],
-      "presentacion": "Presentación por confirmar",
+      "id": "nad",
+      "nombre": "NAD+",
+      "categoria": "Nutrición",
+      "resumen": "Apoyo al metabolismo celular y al envejecimiento saludable.",
+      "descripcion": "El NAD+ tiene un papel clave en el metabolismo celular y acompaña el envejecimiento saludable.",
+      "beneficios": [
+        "Metabolismo celular",
+        "Envejecimiento saludable",
+        "Nuevo en la línea"
+      ],
+      "presentacion": "",
+      "uso": "",
       "precio": "",
       "imagen": "",
       "video": "",
-      "tipo": "botella",
-      "color1": "#6b0f2a",
-      "color2": "#c9a24a",
-      "etiqueta": "Essentials",
+      "tipo": "caja",
+      "color1": "#1b3a5c",
+      "color2": "#7fb2e5",
+      "etiqueta": "NAD+",
       "destacado": false
     },
     {
-      "id": "extracts",
-      "nombre": "Vida Extracts",
-      "categoria": "Esenciales",
-      "resumen": "Extractos concentrados para sumar a tu rutina.",
-      "descripcion": "Reemplaza este texto por la descripción real del producto, la dosis sugerida en la etiqueta y su presentación.",
-      "beneficios": ["Formato concentrado", "Se agrega a tu rutina", "Pregúntame cómo usarlo"],
-      "presentacion": "Presentación por confirmar",
+      "id": "reishi-aceite",
+      "nombre": "Aceite de Esporas de Reishi",
+      "categoria": "Nutrición",
+      "resumen": "Producto elaborado a partir de hongos Reishi.",
+      "descripcion": "Un producto elaborado a partir de esporas de hongo Reishi, base de la historia de Vida Divina.",
+      "beneficios": [
+        "Hecho con Reishi",
+        "Formato concentrado",
+        "Línea Nutrition Divina"
+      ],
+      "presentacion": "",
+      "uso": "",
       "precio": "",
       "imagen": "",
       "video": "",
       "tipo": "gotero",
-      "color1": "#8a5a12",
-      "color2": "#e8c36a",
-      "etiqueta": "Extracts",
+      "color1": "#3b1a2e",
+      "color2": "#a6527a",
+      "etiqueta": "Reishi",
+      "destacado": false
+    },
+    {
+      "id": "chaga",
+      "nombre": "Chaga en Cápsulas",
+      "categoria": "Nutrición",
+      "resumen": "El producto estrella: Chaga en cápsulas.",
+      "descripcion": "Nuestro producto estrella: el hongo Chaga en presentación de cápsulas.",
+      "beneficios": [
+        "Producto estrella",
+        "Hongo Chaga",
+        "Cápsulas"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#2a1a12",
+      "color2": "#9a6b3f",
+      "etiqueta": "Chaga",
+      "destacado": true
+    },
+    {
+      "id": "reishi-caps",
+      "nombre": "Reishi (Gano) en Cápsulas",
+      "categoria": "Nutrición",
+      "resumen": "Reishi, la base de la existencia de Vida Divina.",
+      "descripcion": "El Reishi (Ganoderma) es la base sobre la que nació Vida Divina. Presentación en cápsulas.",
+      "beneficios": [
+        "Base de Vida Divina",
+        "Hongo Reishi",
+        "Cápsulas"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#7a1230",
+      "color2": "#d65f84",
+      "etiqueta": "Reishi",
+      "destacado": false
+    },
+    {
+      "id": "sculpt-max",
+      "nombre": "Sculpt Max",
+      "categoria": "Nutrición",
+      "resumen": "Nuestro producto más nuevo para el control de peso saludable.",
+      "descripcion": "Sculpt Max es el producto más reciente de la línea de control de peso saludable de Vida Divina.",
+      "beneficios": [
+        "Control de peso saludable",
+        "Lo más nuevo",
+        "Línea Sculpt"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#8e1b3d",
+      "color2": "#f0a6bc",
+      "etiqueta": "Sculpt Max",
+      "destacado": false
+    },
+    {
+      "id": "brain",
+      "nombre": "Brain",
+      "categoria": "Nutrición",
+      "resumen": "Suplemento para apoyar la función cerebral saludable.",
+      "descripcion": "Uno de los suplementos más completos de la línea para apoyar una función cerebral saludable.",
+      "beneficios": [
+        "Función cerebral saludable",
+        "Línea Nutrition Divina",
+        "Uso diario"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#4a2a7a",
+      "color2": "#b79be0",
+      "etiqueta": "Brain",
+      "destacado": false
+    },
+    {
+      "id": "radien-mask",
+      "nombre": "Radien Mascarilla Facial Revitalizante",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Mascarilla con fórmula de colágeno + PDRN.",
+      "descripcion": "La mascarilla facial Radien Ultimate Revitalizing, con fórmula de colágeno y PDRN, para una piel fresca e hidratada.",
+      "beneficios": [
+        "Colágeno + PDRN",
+        "Piel fresca e hidratada",
+        "Línea Radien"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#c0396b",
+      "color2": "#f6c1d1",
+      "etiqueta": "Mascarilla",
+      "destacado": true
+    },
+    {
+      "id": "lumina",
+      "nombre": "Lumina Barrier Glow",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Shot líquido de PDRN: belleza desde adentro.",
+      "descripcion": "Un shot líquido de PDRN, pensado como producto de belleza desde adentro que nutre la piel a nivel celular.",
+      "beneficios": [
+        "Shot líquido de PDRN",
+        "Belleza desde adentro",
+        "Línea Radien"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "botella",
+      "color1": "#d96b9a",
+      "color2": "#fbd3e0",
+      "etiqueta": "Lumina",
+      "destacado": false
+    },
+    {
+      "id": "collagen-elixir",
+      "nombre": "Radien Collagen Elixir",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Bebida diaria de hidratación con colágeno marino.",
+      "descripcion": "Una bebida diaria de hidratación. Cada botella contiene 5,000 mg de colágeno marino líquido de origen sostenible.",
+      "beneficios": [
+        "Colágeno marino líquido",
+        "5,000 mg por botella",
+        "Hidratación diaria"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "botella",
+      "color1": "#b02a58",
+      "color2": "#f0a0bb",
+      "etiqueta": "Collagen",
+      "destacado": false
+    },
+    {
+      "id": "limpiador",
+      "nombre": "Advanced Renewal Limpiador",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Limpiador suave y exfoliante ligero.",
+      "descripcion": "Un limpiador suave con exfoliación leve que retira las impurezas de la piel.",
+      "beneficios": [
+        "Limpieza suave",
+        "Exfoliante ligero",
+        "Línea Advanced Renewal"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "tubo",
+      "color1": "#d98aa6",
+      "color2": "#fbe0ea",
+      "etiqueta": "Limpiador",
+      "destacado": false
+    },
+    {
+      "id": "toner",
+      "nombre": "Advanced Renewal Tónico",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Prepara la piel para el tratamiento y cierra los poros.",
+      "descripcion": "Un tónico que prepara la piel para el resto del tratamiento, retirando impurezas y ayudando a cerrar los poros.",
+      "beneficios": [
+        "Prepara la piel",
+        "Retira impurezas",
+        "Cierra los poros"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "botella",
+      "color1": "#c9a24a",
+      "color2": "#f3dfa4",
+      "etiqueta": "Tónico",
+      "destacado": false
+    },
+    {
+      "id": "serum-ojos",
+      "nombre": "Advanced Renewal Sérum de Ojos",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Sérum ligero e hidratante para el contorno de ojos.",
+      "descripcion": "Un sérum ligero y ultra hidratante para el contorno de ojos, pensado para devolver un aspecto juvenil.",
+      "beneficios": [
+        "Ligero",
+        "Ultra hidratante",
+        "Contorno de ojos"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "gotero",
+      "color1": "#7a4a8a",
+      "color2": "#d6b0e3",
+      "etiqueta": "Sérum",
+      "destacado": false
+    },
+    {
+      "id": "crema-dia",
+      "nombre": "Advanced Renewal Crema de Día",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Crema suave y ultra hidratante para el día.",
+      "descripcion": "Una crema de día suave y ultra hidratante, pensada para restaurar y renovar la piel.",
+      "beneficios": [
+        "Ultra hidratante",
+        "Textura suave",
+        "Para el día"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "crema",
+      "color1": "#e9b6c6",
+      "color2": "#fff1f4",
+      "etiqueta": "Día",
+      "destacado": false
+    },
+    {
+      "id": "crema-noche",
+      "nombre": "Advanced Renewal Crema de Noche",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Crema de noche para renovar el aspecto juvenil de la piel.",
+      "descripcion": "Una crema de noche pensada para restaurar y renovar el aspecto juvenil de tu piel mientras descansas.",
+      "beneficios": [
+        "Para la noche",
+        "Restaura y renueva",
+        "Línea Advanced Renewal"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "crema",
+      "color1": "#4a2a6a",
+      "color2": "#a98ad0",
+      "etiqueta": "Noche",
+      "destacado": false
+    },
+    {
+      "id": "qxp-hombre",
+      "nombre": "QXP para Hombre",
+      "categoria": "Cuidado de la piel",
+      "resumen": "Tratamiento antiedad y humectante todo en uno para hombre.",
+      "descripcion": "Un tratamiento antiedad y crema humectante todo en uno, creado especialmente para el hombre.",
+      "beneficios": [
+        "Todo en uno",
+        "Antiedad",
+        "Para hombre"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "crema",
+      "color1": "#1b3a5c",
+      "color2": "#8fb7de",
+      "etiqueta": "QXP",
+      "destacado": false
+    },
+    {
+      "id": "liquid-gold",
+      "nombre": "Liquid Gold",
+      "categoria": "Esenciales",
+      "resumen": "Mezcla de aceites naturales y orgánicos para la piel.",
+      "descripcion": "Una mezcla de aceites naturales y orgánicos para mejorar tu piel. Nueva imagen, misma fórmula de confianza.",
+      "beneficios": [
+        "Aceites naturales y orgánicos",
+        "Cuidado de la piel",
+        "Nueva imagen, misma fórmula"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "gotero",
+      "color1": "#b8862b",
+      "color2": "#f0d08a",
+      "etiqueta": "Liquid Gold",
+      "destacado": true
+    },
+    {
+      "id": "reishi-jabon",
+      "nombre": "Jabón de Reishi",
+      "categoria": "Esenciales",
+      "resumen": "Jabón con extracto herbal que limpia, hidrata y embellece.",
+      "descripcion": "Un jabón con extracto herbal de Reishi que limpia, humecta y embellece la piel.",
+      "beneficios": [
+        "Extracto herbal de Reishi",
+        "Limpia e hidrata",
+        "Uso diario"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "",
+      "video": "",
+      "tipo": "jabon",
+      "color1": "#6b4f3a",
+      "color2": "#c9a07a",
+      "etiqueta": "Reishi",
       "destacado": false
     }
   ],
-
   "videos": {
     "etiqueta": "Videos",
     "titulo": "Mira cómo se usan",
     "texto": "Videos explicativos de los productos. Para agregar uno, pega su enlace de YouTube, TikTok o un archivo .mp4 en la lista de abajo (data/content.json).",
     "lista": []
   },
-
   "testimonios": {
     "etiqueta": "Testimonios",
     "titulo": "Historias que inspiran",
     "texto": "Lo que cuentan las personas que ya viven la experiencia Vida Divina.",
     "lista": [
       {
-        "nombre": "Nombre de clienta",
+        "nombre": "Nombre de la clienta",
         "ciudad": "Ciudad",
-        "texto": "Aquí va el testimonio real de una persona que usó los productos. Reemplaza este ejemplo en data/content.json con sus palabras (y con su permiso).",
+        "texto": "Aquí va el testimonio real de una persona que usó los productos. Cuéntanos cómo se sintió, cuánto tiempo lleva y qué fue lo que más le gustó.",
         "estrellas": 5,
+        "imagen": "img/testimonio-referencia.svg",
         "foto": "",
         "video": "",
         "ejemplo": true
       },
       {
-        "nombre": "Nombre de cliente",
+        "nombre": "Nombre del cliente",
         "ciudad": "Ciudad",
-        "texto": "Puedes agregar foto, video y calificación de cada testimonio. Cuando pongas uno real, borra la línea \"ejemplo\": true y desaparece la marca de ejemplo.",
+        "texto": "Puedes cambiar la foto, el nombre, la ciudad y la descripción en data/content.json. Pide siempre permiso antes de publicar la foto de una persona.",
         "estrellas": 5,
+        "imagen": "img/testimonio-referencia.svg",
         "foto": "",
         "video": "",
         "ejemplo": true
       },
       {
-        "nombre": "Nombre de clienta",
+        "nombre": "Nombre de la clienta",
         "ciudad": "Ciudad",
-        "texto": "Tres o cuatro testimonios reales con foto generan mucha confianza en quien visita la página por primera vez.",
+        "texto": "Una foto real junto a una historia sincera genera mucha confianza en quien visita la página por primera vez.",
         "estrellas": 5,
+        "imagen": "img/testimonio-referencia.svg",
+        "foto": "",
+        "video": "",
+        "ejemplo": true
+      },
+      {
+        "nombre": "Nombre del cliente",
+        "ciudad": "Ciudad",
+        "texto": "Cuando agregues un testimonio real, borra la línea \"ejemplo\": true y desaparece la marca de ejemplo.",
+        "estrellas": 5,
+        "imagen": "img/testimonio-referencia.svg",
         "foto": "",
         "video": "",
         "ejemplo": true
       }
     ]
   },
-
   "pasos": {
     "etiqueta": "¿Cómo pedir?",
     "titulo": "Fácil, rápido y sin complicaciones",
     "lista": [
-      { "titulo": "Explora", "texto": "Mira el catálogo y elige lo que te interesa." },
-      { "titulo": "Escríbeme", "texto": "Toca el botón de WhatsApp: el mensaje ya va escrito con tu producto." },
-      { "titulo": "Confirma", "texto": "Te cuento precios, presentaciones, formas de pago y envío." },
-      { "titulo": "Recibe", "texto": "Coordinamos la entrega y te acompaño en tu proceso." }
+      {
+        "titulo": "Explora",
+        "texto": "Mira el catálogo y elige lo que te interesa."
+      },
+      {
+        "titulo": "Escríbeme",
+        "texto": "Toca el botón de WhatsApp: el mensaje ya va escrito con tu producto."
+      },
+      {
+        "titulo": "Confirma",
+        "texto": "Te cuento precios, presentaciones, formas de pago y envío."
+      },
+      {
+        "titulo": "Recibe",
+        "texto": "Coordinamos la entrega y te acompaño en tu proceso."
+      }
     ]
   },
-
   "faq": {
     "etiqueta": "Ayuda",
     "titulo": "Preguntas frecuentes",
     "lista": [
-      { "p": "¿Puedo comprar directamente en la página?", "r": "No. Esta página es un catálogo. Para comprar, toca el botón de WhatsApp y Maribel te atiende personalmente." },
-      { "p": "¿Cuáles son los precios?", "r": "Los precios pueden variar según presentación y promociones, por eso te los confirmo por WhatsApp en el momento." },
-      { "p": "¿Hacen envíos?", "r": "Sí, coordinamos el envío por WhatsApp. Cuéntame tu ciudad y te digo cómo y cuándo llega." },
-      { "p": "¿Qué medios de pago hay?", "r": "Te explico las opciones disponibles por el chat al confirmar tu pedido." },
-      { "p": "¿Necesito crear una cuenta?", "r": "No. No pedimos registro ni guardamos tus datos en la página." }
+      {
+        "p": "¿Puedo comprar directamente en la página?",
+        "r": "No. Esta página es un catálogo. Para comprar, toca el botón de WhatsApp y Maribel te atiende personalmente."
+      },
+      {
+        "p": "¿Cuáles son los precios?",
+        "r": "Los precios pueden variar según presentación y promociones, por eso te los confirmo por WhatsApp en el momento."
+      },
+      {
+        "p": "¿Hacen envíos?",
+        "r": "Sí, coordinamos el envío por WhatsApp. Cuéntame tu ciudad y te digo cómo y cuándo llega."
+      },
+      {
+        "p": "¿Qué medios de pago hay?",
+        "r": "Te explico las opciones disponibles por el chat al confirmar tu pedido."
+      },
+      {
+        "p": "¿Necesito crear una cuenta?",
+        "r": "No. No pedimos registro ni guardamos tus datos en la página."
+      }
     ]
   },
-
   "contacto": {
     "etiqueta": "Contacto",
     "titulo": "Hablemos de tu bienestar",
     "texto": "Escríbeme y resuelvo tus dudas. También puedes seguirme en redes para ver novedades, videos y testimonios."
+  },
+  "navidad": {
+    "activo": true,
+    "fechaNavidad": "2026-12-25",
+    "ocultarDespues": "2027-01-07",
+    "saludo": "¡Feliz Navidad!",
+    "mensajeFinal": "Que esta Navidad llegue llena de salud, amor y alegría para ti y tu familia."
+  },
+  "regalos": {
+    "etiqueta": "Regalos",
+    "titulo": "Ideas para regalar esta Navidad",
+    "texto": "Toca un regalo para abrirlo y ver qué incluye. Escríbeme y lo armamos a tu medida.",
+    "lista": [
+      {
+        "titulo": "Para empezar el día",
+        "texto": "Una mañana especial para quien más quieres.",
+        "color": "#c8102e",
+        "items": [
+          "TeDivina® Original",
+          "Capuchino",
+          "Chocolate Caliente"
+        ],
+        "mensaje": "Hola Maribel, me interesa el regalo \"Para empezar el día\" (TeDivina, capuchino y chocolate caliente). ¿Me das información?"
+      },
+      {
+        "titulo": "Cuidado y brillo",
+        "texto": "Un detalle para consentir la piel.",
+        "color": "#1f6b4a",
+        "items": [
+          "Radien Mascarilla Facial",
+          "Lumina Barrier Glow",
+          "Liquid Gold"
+        ],
+        "mensaje": "Hola Maribel, me interesa el regalo \"Cuidado y brillo\" (Radien, Lumina y Liquid Gold). ¿Me das información?"
+      },
+      {
+        "titulo": "Bienestar en familia",
+        "texto": "Para compartir y cuidarse juntos.",
+        "color": "#b8862b",
+        "items": [
+          "Factor Divina",
+          "Divine Cereal",
+          "Chocolate Caliente"
+        ],
+        "mensaje": "Hola Maribel, me interesa el regalo \"Bienestar en familia\" (Factor Divina, cereal y chocolate caliente). ¿Me das información?"
+      }
+    ]
   }
 }
