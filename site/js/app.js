@@ -562,7 +562,7 @@
       console.error('content.json:', err); return;
     }
     render(); bind();
-    if (window.VDXmas) window.VDXmas.init(C);
+    if (window.VDXmas) window.VDXmas.init(C); if (window.VDMusic) window.VDMusic.init();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }

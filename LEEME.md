@@ -92,3 +92,6 @@ Todo se controla en `data/content.json`, bloque `"navidad"`:
 1. Guarda cada foto en `site/img/productos/` con el nombre del `id` del producto (lista en `site/img/productos/LEEME.txt`). Lo ideal: PNG/WebP con fondo transparente, de material oficial de Vida Divina.
 2. Ejecuta `python herramientas/vincular_imagenes.py` y haz commit y push.
 Los productos sin foto siguen mostrando su ilustración.
+
+## 11. Música de ambiente
+`site/js/musica.js` genera la música (Noche de paz y Jingle Bells, sonido de caja de música) en el navegador: no hay archivos de audio. Se activa con el botón 🎵 del menú (solo visible en modo Navidad). Los navegadores no permiten sonido automático, por eso empieza cuando el visitante lo toca.

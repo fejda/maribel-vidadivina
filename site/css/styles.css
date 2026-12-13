@@ -790,3 +790,19 @@ html.xmas .t-te { box-shadow: 0 0 0 2px #c8102e40, var(--shadow-sm); }
 :root[data-theme="dark"] .cat-count { background: color-mix(in srgb, var(--c2) 16%, transparent); }
 :root[data-theme="dark"] .cat .card-art .tag { background: color-mix(in srgb, var(--c2) 18%, #1b0c13); }
 :root[data-theme="dark"] .car-btn:hover:not(:disabled) { color: #1b0c13; background: var(--c2); }
+
+/* Botón de música de ambiente */
+html:not(.xmas) .music-btn { display: none; }
+.music-btn { position: relative; color: var(--ink); }
+.music-btn svg { width: 20px; height: 20px; }
+.music-btn .slash { position: absolute; width: 26px; height: 2.500px; background: currentColor; border-radius: 2px; transform: rotate(-45deg); box-shadow: 0 0 0 2px var(--surface); transition: opacity .3s, transform .4s var(--ease); }
+.music-btn.on .slash { opacity: 0; transform: rotate(-45deg) scaleX(0); }
+.music-btn .eq { position: absolute; right: 5px; bottom: 6px; display: none; gap: 1.500px; align-items: flex-end; height: 10px; }
+.music-btn .eq b { width: 2.500px; background: var(--rose, #b02a58); border-radius: 2px; animation: eq 1s ease-in-out infinite; height: 100%; transform-origin: bottom; }
+.music-btn .eq b:nth-child(2) { animation-delay: .25s; } .music-btn .eq b:nth-child(3) { animation-delay: .5s; }
+.music-btn.on .eq { display: flex; } .music-btn.on { color: #fff; background: var(--grad); }
+.music-btn.on .eq b { background: #fff; }
+@keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.music-btn.hint::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--gold-2); animation: hintring 1.800s ease-out infinite; }
+@keyframes hintring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .music-btn .eq b, .music-btn.hint::after { animation: none; } }
