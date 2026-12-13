@@ -839,3 +839,36 @@ html:not(.xmas) .music-btn { display: none; }
 @keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.6); } }
 .to-top { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 76px + 116px); right: max(1.3rem, env(safe-area-inset-right)); }
 @media (hover: none) { .fab::after { display: none; } }
+
+/* =====================================================================
+   SANTA, TRINEO, RENOS Y REGALOS
+   ===================================================================== */
+.santa { position: fixed; left: 0; top: 0; z-index: 88; aspect-ratio: 560/190; cursor: pointer; will-change: transform; filter: drop-shadow(0 14px 14px rgba(0,0,0,.28)); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.santa[hidden] { display: none; }
+.santa svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.santa .leg { transform-box: fill-box; transform-origin: 50% 0; animation: gallop .38s ease-in-out infinite alternate; }
+.santa .lf1, .santa .lb2 { animation-direction: alternate-reverse; }
+@keyframes gallop { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+.santa .nose { animation: noseglow 1s ease-in-out infinite alternate; filter: drop-shadow(0 0 7px #ff2a3d); }
+@keyframes noseglow { from { opacity: .75; } to { opacity: 1; filter: drop-shadow(0 0 14px #ff6b7a); } }
+.santa .arm { transform-box: fill-box; transform-origin: 0 100%; animation: wave 0.7s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+.santa .sleigh { animation: bobsl 0.9s ease-in-out infinite alternate; transform-box: fill-box; }
+@keyframes bobsl { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+.santa:hover .nose { filter: drop-shadow(0 0 18px #fff); }
+.santa-say { position: fixed; left: 0; top: 0; z-index: 91; padding: .45rem .9rem; border-radius: 18px; font-weight: 800; font-size: .95rem; color: #7a1230; background: #fff7ef; box-shadow: 0 10px 22px -8px rgba(0,0,0,.5); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.santa-say::after { content: ""; position: absolute; left: 36px; bottom: -7px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); }
+.santa-say.on { opacity: 1; }
+.sgift { position: fixed; left: 0; top: 0; z-index: 87; width: 34px; height: 34px; border-radius: 6px; background: var(--g1); box-shadow: inset 0 -5px 0 rgba(0,0,0,.18), 0 6px 12px -4px rgba(0,0,0,.45); cursor: pointer; will-change: transform; }
+.sgift::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 7px; margin-left: -3.500px; background: var(--g2); }
+.sgift::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 7px; margin-top: -3.500px; background: var(--g2); }
+.sgift:hover { filter: brightness(1.15); }
+.spark { position: fixed; z-index: 92; width: 9px; height: 9px; margin: -4.500px; border-radius: 50%; background: var(--c); pointer-events: none; animation: spark .85s ease-out forwards; box-shadow: 0 0 10px var(--c); }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+.santa-count { position: fixed; z-index: 92; left: 50%; bottom: 22px; transform: translate(-50%, 20px); padding: .55rem 1.1rem; border-radius: 99px; font-weight: 800; color: #fff7ef; background: linear-gradient(135deg, #c8102e, #7a1230); box-shadow: 0 12px 26px -8px rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: all .4s var(--ease); }
+.santa-count.on { opacity: 1; transform: translate(-50%, 0); }
+html:not(.xmas) .santa, html:not(.xmas) .sgift, html:not(.xmas) .santa-call, html:not(.xmas) .santa-say, html:not(.xmas) .santa-count { display: none !important; }
+.fab.santa-call { background: linear-gradient(135deg, #c8102e, #8e0d22); border: 2px solid #f0d08a; animation-delay: 0s; }
+.fab.santa-call svg { width: 24px; height: 24px; }
+html.xmas .to-top { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 76px + 116px + 56px); }
+@media (prefers-reduced-motion: reduce) { .santa .leg, .santa .arm, .santa .sleigh, .santa .nose { animation: none; } }
