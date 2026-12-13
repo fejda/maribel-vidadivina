@@ -848,3 +848,13 @@ html:not(.xmas) .music-btn { display: none; }
 .m-info > .btn-wa { position: sticky; bottom: 0; margin: .4rem 0 0; box-shadow: 0 -14px 16px -6px var(--surface), 0 10px 22px -8px rgba(37,211,102,.7); }
 .m-info::after { content: ""; flex: none; height: 1.2rem; }
 @media (max-width: 960px) { .m-info { padding: 1.4rem 1.4rem 0; } .m-info > .btn-wa { position: static; box-shadow: none; } }
+
+/* Un solo testimonio (en video): tarjeta centrada y sin controles de carrusel */
+.carousel.solo .car-ctrl { display: none; }
+.carousel.solo #track { justify-content: center; overflow: visible; }
+.carousel.solo .tcard { flex-basis: min(560px, 100%); }
+.tphoto.vid { position: relative; display: block; width: 100%; padding: 0; cursor: pointer; }
+.tphoto.vid .play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: #7a1230; background: rgba(255,247,239,.95); box-shadow: 0 14px 34px -8px rgba(0,0,0,.6); transition: transform .4s var(--ease); }
+.tphoto.vid .play svg { width: 30px; height: 30px; margin-left: 4px; }
+.tphoto.vid:hover .play { transform: scale(1.12); }
+.tphoto.vid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,10,16,.45), transparent 55%); pointer-events: none; }

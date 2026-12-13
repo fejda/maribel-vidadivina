@@ -1519,44 +1519,13 @@
     "texto": "Lo que cuentan las personas que ya viven la experiencia Vida Divina.",
     "lista": [
       {
-        "nombre": "Nombre de la clienta",
-        "ciudad": "Ciudad",
-        "texto": "Aquí va el testimonio real de una persona que usó los productos. Cuéntanos cómo se sintió, cuánto tiempo lleva y qué fue lo que más le gustó.",
-        "estrellas": 5,
-        "imagen": "img/testimonio-referencia.svg",
+        "nombre": "Clienta Vida Divina",
+        "ciudad": "",
+        "texto": "Testimonio en video de una clienta de Vida Divina.",
+        "estrellas": 0,
+        "imagen": "img/testimonios/testimonio-1.jpg",
         "foto": "",
-        "video": "",
-        "ejemplo": true
-      },
-      {
-        "nombre": "Nombre del cliente",
-        "ciudad": "Ciudad",
-        "texto": "Puedes cambiar la foto, el nombre, la ciudad y la descripción en data/content.json. Pide siempre permiso antes de publicar la foto de una persona.",
-        "estrellas": 5,
-        "imagen": "img/testimonio-referencia.svg",
-        "foto": "",
-        "video": "",
-        "ejemplo": true
-      },
-      {
-        "nombre": "Nombre de la clienta",
-        "ciudad": "Ciudad",
-        "texto": "Una foto real junto a una historia sincera genera mucha confianza en quien visita la página por primera vez.",
-        "estrellas": 5,
-        "imagen": "img/testimonio-referencia.svg",
-        "foto": "",
-        "video": "",
-        "ejemplo": true
-      },
-      {
-        "nombre": "Nombre del cliente",
-        "ciudad": "Ciudad",
-        "texto": "Cuando agregues un testimonio real, borra la línea \"ejemplo\": true y desaparece la marca de ejemplo.",
-        "estrellas": 5,
-        "imagen": "img/testimonio-referencia.svg",
-        "foto": "",
-        "video": "",
-        "ejemplo": true
+        "video": "video/testimonio-1.mp4"
       }
     ]
   },
