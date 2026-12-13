@@ -95,3 +95,7 @@ Los productos sin foto siguen mostrando su ilustración.
 
 ## 11. Música de ambiente
 `site/js/musica.js` genera la música (Noche de paz y Jingle Bells, sonido de caja de música) en el navegador: no hay archivos de audio. Se activa con el botón 🎵 del menú (solo visible en modo Navidad). Los navegadores no permiten sonido automático, por eso empieza cuando el visitante lo toca.
+
+## 12. Protección de imágenes e instalación
+- `site/js/proteger.js` bloquea clic derecho, arrastrar, mantener presionado, Ctrl+S/U/P e impresión de imágenes/videos. Es una barrera básica: nada publicado en internet es 100 % imposible de copiar (una captura de pantalla siempre es posible).
+- Se quitó el botón de "Instalar app" y el `manifest`, así que el navegador ya no ofrece instalar/descargar la página.

@@ -78,7 +78,7 @@
     if (tk) return `<div class="m-video tall"><iframe src="https://www.tiktok.com/embed/v2/${tk[1]}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
     const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/);
     if (ig) return `<div class="m-video tall ig"><iframe src="https://www.instagram.com/reel/${ig[1]}/embed" allow="autoplay; encrypted-media" allowfullscreen scrolling="no" title="Reel de Instagram"></iframe></div>`;
-    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return `<div class="m-video"><video src="${esc(url)}" controls autoplay playsinline></video></div>`;
+    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return `<div class="m-video"><video src="${esc(url)}" controls controlsList="nodownload noremoteplayback" disablePictureInPicture autoplay playsinline></video></div>`;
     return `<div class="m-video"><iframe src="${esc(url)}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
   }
 
@@ -102,7 +102,6 @@
       <a class="logo" href="#inicio" aria-label="${esc(s.marca)}"><span class="logo-mark">${HAT}<span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}<small>${esc(s.marca)}</small></span></a>
       <nav class="menu" aria-label="Principal">${sections.map(([id, t]) => `<a href="#${id}" data-spy="${id}">${t}</a>`).join('')}</nav>
       <div class="nav-actions">
-        <button class="icon-btn install" id="installBtn" aria-label="Instalar app" title="Instalar app" hidden>${I.download}</button>
         ${C.navidad && C.navidad.activo ? `<button class="icon-btn xmas-btn" id="xmasBtn" aria-pressed="true" aria-label="Activar o quitar efectos navideños" title="Efectos navideños">${I.tree}</button>` : ''}
         <button class="icon-btn theme-btn" id="themeBtn" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">${I.sun}${I.moon}</button>
         <a class="btn btn-wa btn-sm" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escríbeme</a>
@@ -389,12 +388,6 @@
     const m = modal();
     if (m.open && m.classList.contains('lightbox')) { m.querySelector('.lb').outerHTML = html; } else openModal(html, 'lightbox');
   }
-  function openInstallHelp() {
-    openModal(`<div class="ios-steps"><h2>Instala la app en tu iPhone</h2><ol>
-      <li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> (cuadro con flecha hacia arriba).</li>
-      <li>Elige <b>“Agregar a pantalla de inicio”</b>.</li><li>Toca <b>Agregar</b>. ¡Listo! Verás el ícono como cualquier app.</li></ol></div>`);
-  }
-
   /* ---------- Tema (claro / oscuro) ---------- */
   function setTheme(t, x, y) {
     const apply = () => {
@@ -559,18 +552,6 @@
       });
     }
     bindTilt();
-
-    // Instalar como app (PWA)
-    const ib = $('#installBtn'); let deferred;
-    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (!standalone) {
-      addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; ib.hidden = false; ib.style.display = 'grid'; });
-      if (isIOS) { ib.hidden = false; ib.style.display = 'grid'; }
-      ib.addEventListener('click', async () => {
-        if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; ib.hidden = true; ib.style.display = 'none'; } else openInstallHelp();
-      });
-    }
   }
 
   function bindTilt() {
