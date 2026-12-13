@@ -1,0 +1,35 @@
+Pon aquí las fotos de producto con el nombre exacto del id (extensión .png, .webp o .jpg).
+Luego ejecuta:  python herramientas/vincular_imagenes.py
+
+Nombres esperados:
+  tedivina.png
+  cd-te-negro.png
+  cd-chocolate.png
+  cd-cereal.png
+  cd-negro.png
+  cd-capuchino.png
+  cd-avellana.png
+  cd-latte.png
+  cd-moca.png
+  cd-tongkat.png
+  cd-sculpt.png
+  factor.png
+  orange-genius.png
+  flora.png
+  nad.png
+  reishi-aceite.png
+  chaga.png
+  reishi-caps.png
+  sculpt-max.png
+  brain.png
+  radien-mask.png
+  lumina.png
+  collagen-elixir.png
+  limpiador.png
+  toner.png
+  serum-ojos.png
+  crema-dia.png
+  crema-noche.png
+  qxp-hombre.png
+  liquid-gold.png
+  reishi-jabon.png

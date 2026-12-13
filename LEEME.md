@@ -83,3 +83,12 @@ Todo se controla en `data/content.json`, bloque `"navidad"`:
 - Los 31 productos salen del catálogo de la página de referencia, con descripciones en español. Cada uno acepta `imagen` (ruta a tu foto), `video`, `precio`, `presentacion` y `uso`.
 - Testimonios: `imagen` es la foto de la tarjeta (ahora todas usan `img/testimonio-referencia.svg`, una imagen de referencia). Pon tu foto en `img/` y cambia la ruta. Pide permiso a cada persona.
 - El service worker (`sw.js`) pide siempre primero la versión nueva, así que los cambios se ven al recargar. Solo sube el número de `VERSION` si cambias la lista `SHELL`.
+
+## 9. Fotos de Maribel y galería
+- Fotos en `site/img/maribel/` (ya optimizadas, sin datos de ubicación). Se editan en `site/data/content.json`, bloques `maribel` y `galeria` (título, texto y posición de cada foto).
+- `og.jpg` es la imagen que se ve al compartir el enlace por WhatsApp/redes.
+
+## 10. Fotos de productos
+1. Guarda cada foto en `site/img/productos/` con el nombre del `id` del producto (lista en `site/img/productos/LEEME.txt`). Lo ideal: PNG/WebP con fondo transparente, de material oficial de Vida Divina.
+2. Ejecuta `python herramientas/vincular_imagenes.py` y haz commit y push.
+Los productos sin foto siguen mostrando su ilustración.

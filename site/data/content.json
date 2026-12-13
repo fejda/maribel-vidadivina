@@ -924,5 +924,52 @@
         "mensaje": "Hola Maribel, me interesa el regalo \"Bienestar en familia\" (Factor Divina, cereal y chocolate caliente). ¿Me das información?"
       }
     ]
+  },
+  "maribel": {
+    "foto": "img/maribel/maribel-retrato.jpg",
+    "alt": "Maribel Albarracín sonriendo en un sofá",
+    "posicion": "50% 22%"
+  },
+  "galeria": {
+    "etiqueta": "Galería",
+    "titulo": "Momentos Vida Divina",
+    "texto": "Un vistazo a los encuentros, los productos y la energía con la que Maribel acompaña a su comunidad. Toca una foto para verla grande.",
+    "fotos": [
+      {
+        "src": "img/maribel/productos-mesa.jpg",
+        "alt": "Maribel mostrando productos Vida Divina sobre una mesa",
+        "titulo": "Conoce los productos",
+        "texto": "Algunos de los productos Vida Divina que encontrarás en el catálogo.",
+        "pos": "50% 40%"
+      },
+      {
+        "src": "img/maribel/evento-vida-divina.jpg",
+        "alt": "Maribel frente al fondo de un evento Vida Divina",
+        "titulo": "En un evento Vida Divina",
+        "texto": "Junto a las marcas Factor Divina, TeDivina y Café Divina.",
+        "pos": "50% 36%"
+      },
+      {
+        "src": "img/maribel/maribel-hotel.jpg",
+        "alt": "Maribel de pie en un hotel, vestida de blanco",
+        "titulo": "Compartiendo bienestar",
+        "texto": "En cada encuentro, aprendiendo y creciendo en comunidad.",
+        "pos": "50% 30%"
+      },
+      {
+        "src": "img/maribel/maribel-sofa.jpg",
+        "alt": "Maribel sentada en un sofá",
+        "titulo": "Siempre con una sonrisa",
+        "texto": "Trato cercano y asesoría a tu medida.",
+        "pos": "50% 24%"
+      },
+      {
+        "src": "img/maribel/maribel-salon.jpg",
+        "alt": "Maribel de pie en un salón de eventos",
+        "titulo": "Lista para atenderte",
+        "texto": "Escríbeme por WhatsApp y resolvemos tus dudas.",
+        "pos": "50% 20%"
+      }
+    ]
   }
 }

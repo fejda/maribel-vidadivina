@@ -87,7 +87,7 @@
     const dm = $('meta[name="description"]'); if (dm && s.descripcion) dm.content = s.descripcion;
 
     const sections = [
-      ['inicio', 'Inicio'], ['productos', 'Productos'], ...(C.regalos ? [['regalos', 'Regalos']] : []),
+      ['inicio', 'Inicio'], ['conoce', 'Maribel'], ['productos', 'Productos'], ...(C.regalos ? [['regalos', 'Regalos']] : []),
       ['videos', 'Videos'], ['testimonios', 'Testimonios'], ['ayuda', 'Ayuda'], ['contacto', 'Contacto']
     ];
     const socials = (cls = '') => `<div class="socials ${cls}">
@@ -158,7 +158,7 @@
     <section class="about" id="conoce">
       <div class="wrap">
         <div class="about-visual rv l"><div class="outline"></div>
-          <div class="frame"><span class="mono">${initial(s.nombre)}</span></div>
+          <div class="frame">${C.maribel && C.maribel.foto ? `<img src="${esc(C.maribel.foto)}" alt="${esc(C.maribel.alt || s.nombre)}" style="object-position:${esc(C.maribel.posicion || '50% 22%')}" loading="eager" decoding="async">` : `<span class="mono">${initial(s.nombre)}</span>`}</div>
           <div class="badge"><small>Vida Divina</small><b>Con amor</b></div>
         </div>
         <div class="rv r">
@@ -169,6 +169,11 @@
         </div>
       </div>
     </section>
+
+    ${C.galeria && C.galeria.fotos && C.galeria.fotos.length ? `<section class="gallery" id="galeria"><div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">${esc(C.galeria.etiqueta)}</span><h2>${esc(C.galeria.titulo)}</h2><p>${esc(C.galeria.texto)}</p></div>
+      <div class="bento">${C.galeria.fotos.slice(0, 5).map((f, i) => `<button class="shot s${i + 1} rv z" style="--d:${i};--pos:${esc(f.pos || '50% 30%')}" data-photo="${i}" aria-label="Ver foto: ${esc(f.titulo)}"><img src="${esc(f.src)}" alt="${esc(f.alt || f.titulo)}" loading="lazy" decoding="async"><span class="cap"><b>${esc(f.titulo)}</b><small>${esc(f.texto)}</small></span></button>`).join('')}</div>
+    </div></section>` : ''}
 
     <section class="products" id="productos">
       <div class="snow-edge xmas-only"></div>
@@ -226,6 +231,7 @@
 
     <section class="contact" id="contacto">
       <div class="wrap"><div class="box rv z">
+        ${C.maribel && C.maribel.foto ? `<img class="avatar-xl" src="${esc(C.maribel.foto)}" alt="${esc(s.nombre)}" style="object-position:${esc(C.maribel.posicion || '50% 22%')}" loading="lazy">` : ''}
         <span class="eyebrow">${esc(ct.etiqueta)}</span><h2>${esc(ct.titulo)}</h2><p>${esc(ct.texto)}</p>
         <a class="btn btn-wa btn-shine magnetic" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escribir por WhatsApp</a>
         <span class="wa-number">${esc(s.whatsappMostrar)}</span>
@@ -275,6 +281,14 @@
       <a class="btn btn-wa btn-shine" href="${waLink(`Hola Maribel, me interesa ${p.nombre}. ¿Me das más información y el precio?`)}" target="_blank" rel="noopener">${I.wa}Pedir por WhatsApp</a></div></div>`);
   }
   function openVideo(url) { openModal(embed(url), 'vid'); }
+  function openPhoto(i) {
+    const fs = (C.galeria && C.galeria.fotos ? C.galeria.fotos : []).slice(0, 5); if (!fs.length) return;
+    const n = (i + fs.length) % fs.length, f = fs[n];
+    const html = `<figure class="lb"><img src="${esc(f.src)}" alt="${esc(f.alt || f.titulo)}"><figcaption><b>${esc(f.titulo)}</b><span>${esc(f.texto)}</span></figcaption>
+      <button class="lb-nav prev" data-lb="${n - 1}" aria-label="Foto anterior">${I.left}</button><button class="lb-nav next" data-lb="${n + 1}" aria-label="Foto siguiente">${I.right}</button></figure>`;
+    const m = modal();
+    if (m.open && m.classList.contains('lightbox')) { m.querySelector('.lb').outerHTML = html; } else openModal(html, 'lightbox');
+  }
   function openInstallHelp() {
     openModal(`<div class="ios-steps"><h2>Instala la app en tu iPhone</h2><ol>
       <li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> (cuadro con flecha hacia arriba).</li>
@@ -333,9 +347,9 @@
     // Scroll-spy
     const links = $$('[data-spy]');
     const spy = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) links.forEach((l) => l.classList.toggle('active', l.dataset.spy === en.target.id));
+      if (en.isIntersecting) { const key = en.target.id === 'galeria' ? 'conoce' : en.target.id; links.forEach((l) => l.classList.toggle('active', l.dataset.spy === key)); }
     }), { rootMargin: '-45% 0px -50% 0px' });
-    ['inicio', 'productos', 'regalos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    ['inicio', 'conoce', 'galeria', 'productos', 'regalos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
     // Reveal
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
@@ -368,6 +382,8 @@
     // Productos / videos / modal (delegado)
     document.addEventListener('click', (e) => {
       const v = e.target.closest('[data-video]'); if (v) { e.preventDefault(); openVideo(v.dataset.video); return; }
+      const ph = e.target.closest('[data-photo]'); if (ph) { openPhoto(+ph.dataset.photo); return; }
+      const nav = e.target.closest('[data-lb]'); if (nav) { openPhoto(+nav.dataset.lb); return; }
       if (e.target.closest('a')) { /* enlaces normales (WhatsApp) siguen su curso */ } else {
         const op = e.target.closest('[data-open]'); const card = e.target.closest('.card');
         if (op) { openProduct(op.dataset.open); return; }
