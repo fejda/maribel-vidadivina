@@ -815,3 +815,14 @@ html:not(.xmas) .music-btn { display: none; }
 .modal.vid .m-video.ig { background: #fff; }
 .vid-out { display: block; text-align: center; margin: .8rem auto .2rem; color: #fff7ef; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 700px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* Héroe: fotos reales de los productos */
+.hero-art .prod img { display: block; width: 100%; height: auto; }
+.hero-art .p1 { width: 40%; top: 12%; left: 30%; }
+.hero-art .p2 { width: 34%; left: 5%; top: 36%; }
+.hero-art .p3 { width: 34%; right: 5%; top: 36%; }
+.hero-art .p3.tall { width: 15%; right: 12%; top: 30%; }
+.hero-art .p1 { width: 33%; top: 20%; left: 33.500%; }
+.hero-art .p2 { width: 29%; left: 9%; top: 40%; }
+.hero-art .p3 { width: 29%; right: 9%; top: 40%; }
+.hero-art .p3.tall { width: 13%; right: 17%; top: 33%; }

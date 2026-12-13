@@ -147,7 +147,7 @@
         </div>
         <div class="hero-art" id="heroArt" aria-hidden="true">
           <div class="ring r2"></div><div class="ring"></div><div class="disc"></div><span class="xcap xmas-only"></span>
-          ${feat.map((p, i) => `<div class="prod p${i + 1}">${art(p)}</div>`).join('')}
+          ${feat.map((p, i) => `<div class="prod p${i + 1}${p.id === 'factor' ? ' tall' : ''}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" decoding="async">` : art(p)}</div>`).join('')}
           <span class="chip c1"><i></i>${esc(h.chips[0] || '')}</span>
           <span class="chip c2"><i></i>${esc(h.chips[1] || '')}</span>
         </div>
