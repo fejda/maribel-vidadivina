@@ -90,7 +90,7 @@
 
     const sections = [
       ['inicio', 'Inicio'], ['conoce', 'Maribel'], ['productos', 'Productos'], ...(C.regalos ? [['regalos', 'Regalos']] : []),
-      ['videos', 'Videos'], ['testimonios', 'Testimonios'], ['ayuda', 'Ayuda'], ['contacto', 'Contacto']
+      ['videos', 'Videos'], ['testimonios', 'Testimonios'], ['como', 'Ayuda'], ['contacto', 'Contacto']
     ];
     const socials = (cls = '') => `<div class="socials ${cls}">
       ${s.instagram ? `<a href="${esc(s.instagram)}" target="_blank" rel="noopener">${I.ig} Instagram</a>` : ''}
@@ -205,13 +205,6 @@
           <span class="gift-hint">Toca para abrir</span></div></article>`).join('')}</div>
     </div></section>` : ''}
 
-    <section class="steps-sec" id="como">
-      <div class="wrap">
-        <div class="sec-head center rv"><span class="eyebrow">${esc(ps.etiqueta)}</span><h2>${esc(ps.titulo)}</h2></div>
-        <div class="steps">${ps.lista.map((st, i) => `<div class="step rv" style="--d:${i}"><h3>${esc(st.titulo)}</h3><p>${esc(st.texto)}</p></div>`).join('')}</div>
-      </div>
-    </section>
-
     <section id="videos">
       <div class="wrap">
         <div class="sec-head rv"><span class="eyebrow">${esc(vd.etiqueta)}</span><h2>${esc(vd.titulo)}</h2>${vd.lista.length ? '' : `<p>Mira videos, novedades y resultados en mis redes sociales.</p>`}</div>
@@ -231,6 +224,13 @@
           <div class="track" id="track">${ts.lista.map((t) => `<article class="tcard">${t.ejemplo ? '<span class="demo-badge">Ejemplo</span>' : ''}<div class="tphoto">${t.imagen ? `<img src="${esc(t.imagen)}" alt="Foto de ${esc(t.nombre)}" loading="lazy">` : ''}</div><div class="tbody"><div class="stars" aria-label="${t.estrellas} de 5 estrellas">${stars(t.estrellas)}</div><q>${esc(t.texto)}</q><div class="who"><span class="avatar">${t.foto ? `<img src="${esc(t.foto)}" alt="" loading="lazy">` : initial(t.nombre)}</span><div><b>${esc(t.nombre)}</b><small>${esc(t.ciudad)}</small></div></div>${t.video ? `<button class="btn btn-ghost btn-sm" style="color:inherit;border-color:rgba(255,255,255,.4)" data-video="${esc(t.video)}">${I.play.replace('<svg', '<svg style="width:16px;height:16px"')}Ver video</button>` : ''}</div></article>`).join('')}</div>
           <div class="car-ctrl"><div class="dots" id="dots"></div><div class="arrows"><button id="prev" aria-label="Anterior">${I.left}</button><button id="next" aria-label="Siguiente">${I.right}</button></div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="steps-sec" id="como">
+      <div class="wrap">
+        <div class="sec-head center rv"><span class="eyebrow">${esc(ps.etiqueta)}</span><h2>${esc(ps.titulo)}</h2></div>
+        <div class="steps">${ps.lista.map((st, i) => `<div class="step rv" style="--d:${i}"><h3>${esc(st.titulo)}</h3><p>${esc(st.texto)}</p></div>`).join('')}</div>
       </div>
     </section>
 
@@ -439,12 +439,22 @@
     onScroll();
     top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
-    // Scroll-spy
+    // Scroll-spy: resalta la sección que está en pantalla (por posición, siempre coincide con el orden de la página)
     const links = $$('[data-spy]');
-    const spy = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) { const key = ({ galeria: 'conoce', brindis: 'productos' })[en.target.id] || en.target.id; links.forEach((l) => l.classList.toggle('active', l.dataset.spy === key)); }
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    ['inicio', 'conoce', 'galeria', 'brindis', 'productos', 'regalos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    const spyIds = ['inicio', 'conoce', 'galeria', 'brindis', 'productos', 'regalos', 'videos', 'testimonios', 'como', 'ayuda', 'contacto'];
+    const spyMap = { galeria: 'conoce', brindis: 'productos', ayuda: 'como' };
+    let spyTick = false;
+    const spyUpdate = () => {
+      spyTick = false;
+      const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 76) + innerHeight * .22;
+      let cur = 'inicio';
+      spyIds.forEach((id) => { const el = document.getElementById(id); if (el && el.offsetParent !== null && el.getBoundingClientRect().top <= line) cur = id; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = 'contacto';
+      const key = spyMap[cur] || cur;
+      links.forEach((l) => { const on = l.dataset.spy === key; l.classList.toggle('active', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(spyUpdate); } }, { passive: true });
+    addEventListener('resize', spyUpdate); spyUpdate();
 
     // Reveal
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });

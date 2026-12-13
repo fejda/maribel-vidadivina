@@ -839,3 +839,12 @@ html:not(.xmas) .music-btn { display: none; }
 @keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.6); } }
 .to-top { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 76px + 116px); right: max(1.3rem, env(safe-area-inset-right)); }
 @media (hover: none) { .fab::after { display: none; } }
+
+/* Ventana de producto: la foto centrada, con aire alrededor y sin recortes */
+.m-art img { padding: 2rem 1.6rem; filter: drop-shadow(0 22px 22px rgba(0,0,0,.3)); }
+.modal { max-height: min(92svh, 780px); }
+@media (max-width: 960px) { .m-art img { position: static; height: auto; max-height: 300px; width: auto; max-width: 78%; padding: 0; } }
+.m-info { padding: 1.7rem 1.8rem 0; gap: .8rem; } .m-info h2 { font-size: 2.2rem; }
+.m-info > .btn-wa { position: sticky; bottom: 0; margin: .4rem 0 0; box-shadow: 0 -14px 16px -6px var(--surface), 0 10px 22px -8px rgba(37,211,102,.7); }
+.m-info::after { content: ""; flex: none; height: 1.2rem; }
+@media (max-width: 960px) { .m-info { padding: 1.4rem 1.4rem 0; } .m-info > .btn-wa { position: static; box-shadow: none; } }
