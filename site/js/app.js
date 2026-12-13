@@ -251,7 +251,7 @@
         <div class="qr-card">
           <img src="img/qr/qr-maribel-vidadivina.png" alt="Código QR para abrir esta página" width="132" height="132" loading="lazy">
           <div class="qr-txt"><b>Escanea y comparte</b><small>Abre el catálogo desde el celular apuntando la cámara al código.</small>
-            <div class="qr-btns"><a class="btn btn-sm btn-light" href="img/qr/qr-maribel-vidadivina.png" download="QR-Maribel-Vida-Divina.png">Descargar QR</a><button class="btn btn-sm btn-light" type="button" data-share>Compartir enlace</button></div></div>
+            <div class="qr-btns"><a class="btn btn-sm btn-light" href="img/qr/qr-poster-maribel.jpg" download="QR-Vida-Divina-Maribel-Albarracin.jpg">Descargar QR</a><button class="btn btn-sm btn-light" type="button" data-share>Compartir enlace</button></div></div>
         </div>
       </div></div>
     </section>
