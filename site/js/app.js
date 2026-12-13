@@ -114,6 +114,13 @@
 
     const wf = $('#waFloat'); wf.href = waLink(s.mensajeGeneral); wf.innerHTML = I.wa;
     $('#toTop').innerHTML = I.up;
+    document.getElementById('socialFab')?.remove();
+    if (s.instagram || s.tiktok) {
+      const fab = document.createElement('div'); fab.className = 'fab-social'; fab.id = 'socialFab';
+      fab.innerHTML = (s.tiktok ? `<a class="fab tt" href="${esc(s.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok de Maribel" data-tip="TikTok">${I.tt}</a>` : '') +
+        (s.instagram ? `<a class="fab ig" href="${esc(s.instagram)}" target="_blank" rel="noopener" aria-label="Instagram de Maribel" data-tip="Instagram">${I.ig}</a>` : '');
+      document.body.appendChild(fab);
+    }
 
     // HERO
     const feat = C.productos.filter((p) => p.destacado).concat(C.productos.filter((p) => !p.destacado)).slice(0, 3);

@@ -826,3 +826,16 @@ html:not(.xmas) .music-btn { display: none; }
 .hero-art .p2 { width: 29%; left: 9%; top: 40%; }
 .hero-art .p3 { width: 29%; right: 9%; top: 40%; }
 .hero-art .p3.tall { width: 13%; right: 17%; top: 33%; }
+
+/* Redes flotantes (Instagram y TikTok) junto al botón de WhatsApp */
+.fab-social { position: fixed; z-index: 89; right: max(1.1rem, env(safe-area-inset-right)); bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 76px); display: flex; flex-direction: column; gap: .6rem; align-items: center; }
+.fab { position: relative; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 10px 22px -8px rgba(0,0,0,.55); transition: transform .35s var(--ease); animation: fab-in .7s var(--ease) both; }
+.fab svg { width: 24px; height: 24px; }
+.fab.ig { background: radial-gradient(circle at 30% 108%, #fdf497 0 6%, #fd5949 38%, #d6249f 62%, #285aeb 95%); animation-delay: .15s; }
+.fab.tt { background: #0e0e12; box-shadow: 0 10px 22px -8px rgba(0,0,0,.55), -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55; }
+.fab:hover { transform: translateY(-4px) scale(1.12); }
+.fab::after { content: attr(data-tip); position: absolute; right: 58px; padding: .3rem .7rem; border-radius: 99px; font-size: .78rem; font-weight: 700; white-space: nowrap; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-sm); opacity: 0; transform: translateX(8px); pointer-events: none; transition: all .3s var(--ease); }
+.fab:hover::after, .fab:focus-visible::after { opacity: 1; transform: none; }
+@keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.6); } }
+.to-top { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 76px + 116px); right: max(1.3rem, env(safe-area-inset-right)); }
+@media (hover: none) { .fab::after { display: none; } }
