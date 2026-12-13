@@ -95,6 +95,3 @@ Los productos sin foto siguen mostrando su ilustración.
 
 ## 11. Música de ambiente
 `site/js/musica.js` genera la música (Noche de paz y Jingle Bells, sonido de caja de música) en el navegador: no hay archivos de audio. Se activa con el botón 🎵 del menú (solo visible en modo Navidad). Los navegadores no permiten sonido automático, por eso empieza cuando el visitante lo toca.
-
-## 12. Santa y su trineo
-`site/js/santa.js`: Santa vuela solo cada 18–32 s con recorridos distintos (olas, zigzag, rizo, picada), suelta regalos que se pueden tocar, y se puede llamar con el botón rojo junto a WhatsApp. Solo en modo Navidad.
