@@ -46,7 +46,6 @@ Es una página estática, no necesita servidor. Opciones gratuitas: **Netlify**,
 
 Cada vez que publicas, el sitio nuevo se cambia por el anterior de golpe. **No hay tiempo caído.**
 - Cambia solo `data/content.json` (o agrega fotos) y vuelve a subir/arrastrar la carpeta.
-- Si cambias `css`, `js` o `index.html`, sube el número de `VERSION` en `sw.js` (por ejemplo `vd-v2`) para que los teléfonos tomen la versión nueva.
 - El contenido (`content.json`) siempre se pide en vivo: tus cambios de textos y precios se ven sin hacer nada más.
 - Guarda una copia de la carpeta antes de cada cambio grande.
 
@@ -70,3 +69,17 @@ Abre http://localhost:8000 (no abras index.html con doble clic: el navegador blo
 - Testimonios reales (con foto o video y permiso).
 - Enlace de Facebook y tu logo (la página usa una "V" elegante como logo temporal; para cambiarla, reemplaza `icons/icon.svg` y los PNG de `icons/`).
 - Política de tratamiento de datos (Ley 1581): como la página no recoge datos no hace falta formulario, pero si algún día agregas uno, necesitarás una.
+
+## 7. Navidad (efectos y regalos)
+Todo se controla en `data/content.json`, bloque `"navidad"`:
+- `"activo": true` enciende nieve, luces, adornos, cuenta regresiva y la sección "Regalos". Ponlo en `false` para quitarlo todo.
+- `"ocultarDespues": "2027-01-07"`: pasada esa fecha, los efectos se apagan solos.
+- `"fechaNavidad"`, `"saludo"` y `"mensajeFinal"`: fecha de la cuenta regresiva y textos.
+- Cada visitante puede apagar los efectos con el botón del arbolito (arriba, junto al sol/luna).
+- Los regalos se editan en `"regalos"`: título, texto, color, productos incluidos y mensaje de WhatsApp. Son ideas de combinación, ajústalas a lo que realmente ofrece Maribel.
+- Si borras el bloque `"regalos"`, la sección desaparece.
+
+## 8. Productos y testimonios
+- Los 31 productos salen del catálogo de la página de referencia, con descripciones en español. Cada uno acepta `imagen` (ruta a tu foto), `video`, `precio`, `presentacion` y `uso`.
+- Testimonios: `imagen` es la foto de la tarjeta (ahora todas usan `img/testimonio-referencia.svg`, una imagen de referencia). Pon tu foto en `img/` y cambia la ruta. Pide permiso a cada persona.
+- El service worker (`sw.js`) pide siempre primero la versión nueva, así que los cambios se ven al recargar. Solo sube el número de `VERSION` si cambias la lista `SHELL`.

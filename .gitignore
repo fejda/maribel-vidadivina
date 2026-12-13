@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Carpeta sobrante generada por error
+${project.build.directory}/
