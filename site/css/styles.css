@@ -806,3 +806,12 @@ html:not(.xmas) .music-btn { display: none; }
 .music-btn.hint::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--gold-2); animation: hintring 1.800s ease-out infinite; }
 @keyframes hintring { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .music-btn .eq b, .music-btn.hint::after { animation: none; } }
+
+/* Tarjetas de video por plataforma */
+.vcard.p-tt { background: radial-gradient(circle at 80% 20%, #25f4ee55, transparent 45%), radial-gradient(circle at 15% 85%, #fe2c5588, transparent 50%), #0e0e12; }
+.vcard.p-ig { background: radial-gradient(circle at 30% 105%, #fdf497 0 8%, #fd5949 40%, #d6249f 62%, #285aeb 95%); }
+.vcard .plat-logo { position: absolute; top: 1.1rem; left: 1.2rem; width: 40px; height: 40px; opacity: .95; } .vcard .plat-logo svg { width: 100%; height: 100%; }
+.vcard small { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .74rem; opacity: .85; margin-top: .2rem; }
+.modal.vid .m-video.ig { background: #fff; }
+.vid-out { display: block; text-align: center; margin: .8rem auto .2rem; color: #fff7ef; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 700px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }

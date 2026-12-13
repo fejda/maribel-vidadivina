@@ -76,6 +76,8 @@
     if (yt) return `<div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe></div>`;
     const tk = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
     if (tk) return `<div class="m-video tall"><iframe src="https://www.tiktok.com/embed/v2/${tk[1]}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
+    const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/);
+    if (ig) return `<div class="m-video tall ig"><iframe src="https://www.instagram.com/reel/${ig[1]}/embed" allow="autoplay; encrypted-media" allowfullscreen scrolling="no" title="Reel de Instagram"></iframe></div>`;
     if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return `<div class="m-video"><video src="${esc(url)}" controls autoplay playsinline></video></div>`;
     return `<div class="m-video"><iframe src="${esc(url)}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
   }
@@ -206,7 +208,7 @@
       <div class="wrap">
         <div class="sec-head rv"><span class="eyebrow">${esc(vd.etiqueta)}</span><h2>${esc(vd.titulo)}</h2>${vd.lista.length ? '' : `<p>Mira videos, novedades y resultados en mis redes sociales.</p>`}</div>
         <div class="video-grid">
-          ${vd.lista.map((v, i) => `<button class="vcard rv z" style="--d:${i}" data-video="${esc(v.url)}" aria-label="Ver video ${esc(v.titulo)}">${v.portada ? `<img src="${esc(v.portada)}" alt="" loading="lazy">` : ''}<span class="play">${I.play}</span><h3>${esc(v.titulo)}</h3></button>`).join('')}
+          ${vd.lista.map((v, i) => `<button class="vcard p-${platOf(v.url)} rv z" style="--d:${i}" data-video="${esc(v.url)}" aria-label="Ver video ${esc(v.titulo)}">${v.portada ? `<img src="${esc(v.portada)}" alt="" loading="lazy">` : ''}<span class="plat-logo">${platOf(v.url) === 'tt' ? I.tt : platOf(v.url) === 'ig' ? I.ig : ''}</span><span class="play">${I.play}</span><h3>${esc(v.titulo)}</h3><small>${platOf(v.url) === 'tt' ? 'TikTok' : platOf(v.url) === 'ig' ? 'Instagram' : 'Video'}</small></button>`).join('')}
           ${s.tiktok ? `<a class="vcard social-card rv z" href="${esc(s.tiktok)}" target="_blank" rel="noopener"><span class="gold-text" style="width:42px;height:42px;display:block;color:var(--wine)">${I.tt}</span><h3>Más videos en TikTok</h3><p>Productos en acción, tips y novedades cada semana.</p></a>` : ''}
           ${s.instagram ? `<a class="vcard social-card rv z" style="--d:1" href="${esc(s.instagram)}" target="_blank" rel="noopener"><span style="width:42px;height:42px;display:block;color:var(--wine)">${I.ig}</span><h3>Síguenos en Instagram</h3><p>Fotos, historias y testimonios de la comunidad.</p></a>` : ''}
         </div>
@@ -361,7 +363,11 @@
       ${p.video ? embed(p.video) : ''}
       <a class="btn btn-wa btn-shine" href="${waLink(`Hola Maribel, me interesa ${p.nombre}. ¿Me das más información y el precio?`)}" target="_blank" rel="noopener">${I.wa}Pedir por WhatsApp</a></div></div>`);
   }
-  function openVideo(url) { openModal(embed(url), 'vid'); }
+  function openVideo(url) {
+    const plat = /tiktok\.com/.test(url) ? 'TikTok' : /instagram\.com/.test(url) ? 'Instagram' : '';
+    openModal(embed(url) + (plat ? `<a class="vid-out" href="${esc(url)}" target="_blank" rel="noopener">Abrir en ${plat}</a>` : ''), 'vid');
+  }
+  const platOf = (u) => (/tiktok\.com/.test(u) ? 'tt' : /instagram\.com/.test(u) ? 'ig' : 'yt');
   function openPhoto(i) {
     const fs = (C.galeria && C.galeria.fotos ? C.galeria.fotos : []).slice(0, 5); if (!fs.length) return;
     const n = (i + fs.length) % fs.length, f = fs[n];

@@ -1499,8 +1499,17 @@
   "videos": {
     "etiqueta": "Videos",
     "titulo": "Mira cómo se usan",
-    "texto": "Videos explicativos de los productos. Para agregar uno, pega su enlace de YouTube, TikTok o un archivo .mp4 en la lista de abajo (data/content.json).",
-    "lista": []
+    "texto": "Mira mis videos en TikTok e Instagram. Toca uno para verlo aquí mismo.",
+    "lista": [
+      {
+        "titulo": "Mi video en TikTok",
+        "url": "https://www.tiktok.com/@maribel.albarracin86/video/7701063400390020373"
+      },
+      {
+        "titulo": "Mi reel en Instagram",
+        "url": "https://www.instagram.com/reels/DdrttdtBW_X/"
+      }
+    ]
   },
   "testimonios": {
     "etiqueta": "Testimonios",
