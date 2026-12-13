@@ -34,14 +34,16 @@
     ],
     "stats": [
       {
-        "valor": 31,
+        "valor": 66,
         "sufijo": "",
-        "texto": "Productos"
+        "texto": "Productos",
+        "auto": "productos"
       },
       {
-        "valor": 6,
+        "valor": 7,
         "sufijo": "",
-        "texto": "Líneas Vida Divina"
+        "texto": "Líneas Vida Divina",
+        "auto": "categorias"
       },
       {
         "valor": 24,

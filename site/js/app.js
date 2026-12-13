@@ -123,7 +123,8 @@
       return `<i class="petal" style="--s:${sz}px;left:${left}%;--d:${d}s;--dl:${dl}s;--x:${x}px;--c:${col}"></i>`;
     }).join('');
     const productos = C.productos;
-    const statsHtml = h.stats.map((st) => `<div class="stat"><strong><span data-count="${st.valor}">0</span>${esc(st.sufijo)}</strong><span>${esc(st.texto)}</span></div>`).join('');
+    const statVal = (st) => (st.auto === 'productos' ? C.productos.length : st.auto === 'categorias' ? (C.categorias || []).length : st.valor);
+    const statsHtml = h.stats.map((st) => `<div class="stat"><strong><span data-count="${statVal(st)}">0</span>${esc(st.sufijo)}</strong><span>${esc(st.texto)}</span></div>`).join('');
 
     CATS = (C.categorias && C.categorias.length ? C.categorias : [...new Set(productos.map((p) => p.categoria).filter(Boolean))].map((n) => ({ nombre: n, titulo: n, texto: '', tema: 'esencial', emoji: 'star' })));
     const sb = C.sobre, vd = C.videos, ts = C.testimonios, ps = C.pasos, fq = C.faq, ct = C.contacto;
