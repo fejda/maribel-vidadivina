@@ -843,7 +843,7 @@ html:not(.xmas) .music-btn { display: none; }
 /* =====================================================================
    SANTA, TRINEO, RENOS Y REGALOS
    ===================================================================== */
-.santa { position: fixed; left: 0; top: 0; z-index: 88; aspect-ratio: 560/190; cursor: pointer; will-change: transform; filter: drop-shadow(0 14px 14px rgba(0,0,0,.28)); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.santa { position: fixed; left: 0; top: 0; z-index: 88; aspect-ratio: 620/250; cursor: pointer; will-change: transform; filter: drop-shadow(0 14px 14px rgba(0,0,0,.28)); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .santa[hidden] { display: none; }
 .santa svg { width: 100%; height: 100%; overflow: visible; display: block; }
 .santa .leg { transform-box: fill-box; transform-origin: 50% 0; animation: gallop .38s ease-in-out infinite alternate; }
