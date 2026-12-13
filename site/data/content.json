@@ -111,25 +111,47 @@
       "destacado": true
     },
     {
-      "id": "cd-te-negro",
-      "nombre": "Té Negro con Reishi",
+      "id": "cd-capuchino",
+      "nombre": "Capuchino",
       "categoria": "Café Divina®",
-      "resumen": "Té negro formulado con Reishi para tomar cada día.",
-      "descripcion": "Un té negro formulado con Reishi, pensado como bebida diaria para acompañar tu rutina de bienestar.",
+      "resumen": "Capuchino instantáneo de textura cremosa.",
+      "descripcion": "Un capuchino instantáneo de textura cremosa, preparado con crema no láctea.",
       "beneficios": [
-        "Con Reishi",
-        "Para tomar a diario",
-        "Práctico y rico"
+        "Textura cremosa",
+        "Instantáneo",
+        "Con crema no láctea"
       ],
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/cd-te-negro.webp",
+      "imagen": "img/productos/cd-capuchino.webp",
       "video": "",
-      "tipo": "caja",
-      "color1": "#2d1b12",
-      "color2": "#8a5a3a",
-      "etiqueta": "Té negro",
+      "tipo": "taza",
+      "color1": "#5a2a1c",
+      "color2": "#b9783f",
+      "etiqueta": "Capuchino",
+      "destacado": true
+    },
+    {
+      "id": "cd-latte",
+      "nombre": "Latte con Reishi",
+      "categoria": "Café Divina®",
+      "resumen": "Latte instantáneo con café arábica y Reishi.",
+      "descripcion": "Un latte instantáneo elaborado con granos de café arábica y Reishi.",
+      "beneficios": [
+        "Café arábica",
+        "Con Reishi",
+        "Instantáneo"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/cd-latte.webp",
+      "video": "",
+      "tipo": "taza",
+      "color1": "#7a4a2a",
+      "color2": "#e0b98a",
+      "etiqueta": "Latte",
       "destacado": false
     },
     {
@@ -152,6 +174,28 @@
       "color1": "#4a2517",
       "color2": "#a0643c",
       "etiqueta": "Chocolate",
+      "destacado": false
+    },
+    {
+      "id": "cd-te-negro",
+      "nombre": "Té Negro con Reishi",
+      "categoria": "Café Divina®",
+      "resumen": "Té negro formulado con Reishi para tomar cada día.",
+      "descripcion": "Un té negro formulado con Reishi, pensado como bebida diaria para acompañar tu rutina de bienestar.",
+      "beneficios": [
+        "Con Reishi",
+        "Para tomar a diario",
+        "Práctico y rico"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/cd-te-negro.webp",
+      "video": "",
+      "tipo": "caja",
+      "color1": "#2d1b12",
+      "color2": "#8a5a3a",
+      "etiqueta": "Té negro",
       "destacado": false
     },
     {
@@ -199,28 +243,6 @@
       "destacado": false
     },
     {
-      "id": "cd-capuchino",
-      "nombre": "Capuchino",
-      "categoria": "Café Divina®",
-      "resumen": "Capuchino instantáneo de textura cremosa.",
-      "descripcion": "Un capuchino instantáneo de textura cremosa, preparado con crema no láctea.",
-      "beneficios": [
-        "Textura cremosa",
-        "Instantáneo",
-        "Con crema no láctea"
-      ],
-      "presentacion": "",
-      "uso": "",
-      "precio": "",
-      "imagen": "img/productos/cd-capuchino.webp",
-      "video": "",
-      "tipo": "taza",
-      "color1": "#5a2a1c",
-      "color2": "#b9783f",
-      "etiqueta": "Capuchino",
-      "destacado": true
-    },
-    {
       "id": "cd-avellana",
       "nombre": "Latte de Avellana",
       "categoria": "Café Divina®",
@@ -240,28 +262,6 @@
       "color1": "#6b3d22",
       "color2": "#d29a62",
       "etiqueta": "Avellana",
-      "destacado": false
-    },
-    {
-      "id": "cd-latte",
-      "nombre": "Latte con Reishi",
-      "categoria": "Café Divina®",
-      "resumen": "Latte instantáneo con café arábica y Reishi.",
-      "descripcion": "Un latte instantáneo elaborado con granos de café arábica y Reishi.",
-      "beneficios": [
-        "Café arábica",
-        "Con Reishi",
-        "Instantáneo"
-      ],
-      "presentacion": "",
-      "uso": "",
-      "precio": "",
-      "imagen": "img/productos/cd-latte.webp",
-      "video": "",
-      "tipo": "taza",
-      "color1": "#7a4a2a",
-      "color2": "#e0b98a",
-      "etiqueta": "Latte",
       "destacado": false
     },
     {
@@ -399,7 +399,7 @@
     {
       "id": "factor",
       "nombre": "Factor Divina",
-      "categoria": "Bebidas funcionales",
+      "categoria": "Bebidas y batidos",
       "resumen": "Bebida a base de frutas y verduras para tu rutina diaria.",
       "descripcion": "Una bebida a base de frutas y verduras que será parte de tu rutina diaria de bienestar. Contiene más de 22 ingredientes saludables, hongos medicinales y antioxidantes, y no tiene cafeína.",
       "beneficios": [
@@ -422,7 +422,7 @@
     {
       "id": "orange-genius",
       "nombre": "Orange Genius",
-      "categoria": "Bebidas funcionales",
+      "categoria": "Bebidas y batidos",
       "resumen": "Mezcla en polvo rica en antioxidantes para energía y enfoque.",
       "descripcion": "Una mezcla para preparar bebida, rica en antioxidantes, pensada para darte energía y ayudarte a mantener el enfoque mental.",
       "beneficios": [
@@ -444,7 +444,7 @@
     {
       "id": "mundo-omega",
       "nombre": "Mundo Omega",
-      "categoria": "Nutrición",
+      "categoria": "Bebidas y batidos",
       "resumen": "Mezcla de superalimentos Mundo Omega.",
       "descripcion": "Mezcla de superalimentos de la línea Mundo de Vida Divina.",
       "beneficios": [
@@ -465,7 +465,7 @@
     {
       "id": "mundo-rojo",
       "nombre": "Mundo Rojo",
-      "categoria": "Nutrición",
+      "categoria": "Bebidas y batidos",
       "resumen": "Mezcla de superalimentos Mundo Rojo.",
       "descripcion": "Mezcla de superalimentos de la línea Mundo de Vida Divina.",
       "beneficios": [
@@ -486,7 +486,7 @@
     {
       "id": "mundo-azul",
       "nombre": "Mundo Azul",
-      "categoria": "Nutrición",
+      "categoria": "Bebidas y batidos",
       "resumen": "Suplemento en sobres individuales de la línea Mundo.",
       "descripcion": "Suplemento dietario en sobres individuales de la línea Mundo de Vida Divina.",
       "beneficios": [
@@ -507,7 +507,7 @@
     {
       "id": "mundo-verde",
       "nombre": "Mundo Verde",
-      "categoria": "Nutrición",
+      "categoria": "Bebidas y batidos",
       "resumen": "Mezcla de superalimentos Mundo Verde.",
       "descripcion": "Mezcla de superalimentos de la línea Mundo de Vida Divina.",
       "beneficios": [
@@ -528,7 +528,7 @@
     {
       "id": "vida-pure",
       "nombre": "Vida Pure · Chocolate Creme",
-      "categoria": "Nutrición",
+      "categoria": "Bebidas y batidos",
       "resumen": "Proteína 100% vegetal sabor chocolate.",
       "descripcion": "Proteína 100% de origen vegetal, sabor Chocolate Creme.",
       "beneficios": [
@@ -547,53 +547,115 @@
       "destacado": false
     },
     {
-      "id": "flora",
-      "nombre": "Flora",
-      "categoria": "Nutrición",
-      "resumen": "Suplemento diario en polvo para mujeres con arándano y postbióticos.",
-      "descripcion": "Flora es un suplemento dietario diario en polvo para mujeres, elaborado con arándano rojo y postbióticos.",
+      "id": "vida-fuel-chocolate",
+      "nombre": "Vida Fuel · Chocolate",
+      "categoria": "Bebidas y batidos",
+      "resumen": "Batido sustituto de comida con proteína de suero, sabor chocolate.",
+      "descripcion": "Batido sustituto de comida de la línea Vida Fuel, con fórmula de proteína de suero (whey), sabor chocolate.",
       "beneficios": [
-        "Para mujeres",
-        "Con arándano y postbióticos",
-        "Uso diario"
+        "Fórmula de proteína de suero",
+        "Sabor chocolate"
       ],
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/flora.webp",
+      "imagen": "img/productos/vida-fuel-chocolate.webp",
       "video": "",
       "tipo": "bote",
-      "color1": "#a3274f",
-      "color2": "#f2b6c6",
-      "etiqueta": "Flora",
+      "color1": "#8f1b24",
+      "color2": "#5a3320",
+      "etiqueta": "Fuel",
       "destacado": false
     },
     {
-      "id": "nad",
-      "nombre": "NAD+",
-      "categoria": "Nutrición",
-      "resumen": "Apoyo al metabolismo celular y al envejecimiento saludable.",
-      "descripcion": "El NAD+ tiene un papel clave en el metabolismo celular y acompaña el envejecimiento saludable.",
+      "id": "vida-fuel-galleta",
+      "nombre": "Vida Fuel · Cookies 'n Cream",
+      "categoria": "Bebidas y batidos",
+      "resumen": "Batido sustituto de comida con proteína de suero, sabor cookies 'n cream.",
+      "descripcion": "Batido sustituto de comida de la línea Vida Fuel, con fórmula de proteína de suero (whey), sabor cookies 'n cream.",
       "beneficios": [
-        "Metabolismo celular",
-        "Envejecimiento saludable",
-        "Nuevo en la línea"
+        "Fórmula de proteína de suero",
+        "Sabor cookies 'n cream"
       ],
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/nad.webp",
+      "imagen": "img/productos/vida-fuel-galleta.webp",
       "video": "",
-      "tipo": "caja",
-      "color1": "#1b3a5c",
-      "color2": "#7fb2e5",
-      "etiqueta": "NAD+",
+      "tipo": "bote",
+      "color1": "#8f1b24",
+      "color2": "#d8c8a0",
+      "etiqueta": "Fuel",
+      "destacado": false
+    },
+    {
+      "id": "vida-fuel-vainilla",
+      "nombre": "Vida Fuel · Vainilla",
+      "categoria": "Bebidas y batidos",
+      "resumen": "Batido sustituto de comida con proteína de suero, sabor vainilla.",
+      "descripcion": "Batido sustituto de comida de la línea Vida Fuel, con fórmula de proteína de suero (whey), sabor vainilla.",
+      "beneficios": [
+        "Fórmula de proteína de suero",
+        "Sabor vainilla"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/vida-fuel-vainilla.webp",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#8f1b24",
+      "color2": "#e8dcc0",
+      "etiqueta": "Fuel",
+      "destacado": false
+    },
+    {
+      "id": "reishi-caps",
+      "nombre": "Reishi (Gano) en Cápsulas",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Reishi, la base de la existencia de Vida Divina.",
+      "descripcion": "El Reishi (Ganoderma) es la base sobre la que nació Vida Divina. Presentación en cápsulas.",
+      "beneficios": [
+        "Base de Vida Divina",
+        "Hongo Reishi",
+        "Cápsulas"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/reishi-caps.webp",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#7a1230",
+      "color2": "#d65f84",
+      "etiqueta": "Reishi",
+      "destacado": false
+    },
+    {
+      "id": "ext-reishi",
+      "nombre": "Reishi · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Reishi (Ganoderma lucidum).",
+      "descripcion": "Extracto puro de Reishi (Ganoderma lucidum) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-reishi.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Reishi",
       "destacado": false
     },
     {
       "id": "reishi-aceite",
       "nombre": "Aceite de Esporas de Reishi",
-      "categoria": "Nutrición",
+      "categoria": "Hongos y Reishi",
       "resumen": "Producto elaborado a partir de hongos Reishi.",
       "descripcion": "Un producto elaborado a partir de esporas de hongo Reishi, base de la historia de Vida Divina.",
       "beneficios": [
@@ -615,7 +677,7 @@
     {
       "id": "chaga",
       "nombre": "Chaga en Cápsulas",
-      "categoria": "Nutrición",
+      "categoria": "Hongos y Reishi",
       "resumen": "El producto estrella: Chaga en cápsulas.",
       "descripcion": "Nuestro producto estrella: el hongo Chaga en presentación de cápsulas.",
       "beneficios": [
@@ -635,53 +697,198 @@
       "destacado": true
     },
     {
-      "id": "reishi-caps",
-      "nombre": "Reishi (Gano) en Cápsulas",
-      "categoria": "Nutrición",
-      "resumen": "Reishi, la base de la existencia de Vida Divina.",
-      "descripcion": "El Reishi (Ganoderma) es la base sobre la que nació Vida Divina. Presentación en cápsulas.",
+      "id": "cordy-cs4",
+      "nombre": "Cordy CS-4",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Cordyceps sinensis CS-4 en cápsulas vegetales.",
+      "descripcion": "Cordyceps sinensis CS-4 en cápsulas vegetales. Suplemento dietario.",
       "beneficios": [
-        "Base de Vida Divina",
-        "Hongo Reishi",
-        "Cápsulas"
+        "Cordyceps sinensis CS-4",
+        "Cápsulas vegetales"
       ],
-      "presentacion": "",
+      "presentacion": "90 cápsulas vegetales",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/reishi-caps.webp",
+      "imagen": "img/productos/cordy-cs4.webp",
       "video": "",
-      "tipo": "bote",
-      "color1": "#7a1230",
-      "color2": "#d65f84",
-      "etiqueta": "Reishi",
+      "tipo": "sobre",
+      "color1": "#6b1520",
+      "color2": "#e8892b",
+      "etiqueta": "Cordyceps",
       "destacado": false
     },
     {
-      "id": "sculpt-max",
-      "nombre": "Sculpt Max",
-      "categoria": "Nutrición",
-      "resumen": "Nuestro producto más nuevo para el control de peso saludable.",
-      "descripcion": "Sculpt Max es el producto más reciente de la línea de control de peso saludable de Vida Divina.",
+      "id": "ext-agaricus",
+      "nombre": "Agaricus Blazei · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Agaricus Blazei (Agaricus subrufescens).",
+      "descripcion": "Extracto puro de Agaricus Blazei (Agaricus subrufescens) de Vida Divina. Suplemento dietario.",
       "beneficios": [
-        "Control de peso saludable",
-        "Lo más nuevo",
-        "Línea Sculpt"
+        "Extracto puro",
+        "100 g"
       ],
-      "presentacion": "",
+      "presentacion": "100 g · 3,5 oz",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/sculpt-max.webp",
+      "imagen": "img/productos/ext-agaricus.webp",
       "video": "",
-      "tipo": "bote",
-      "color1": "#8e1b3d",
-      "color2": "#f0a6bc",
-      "etiqueta": "Sculpt Max",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Agaricus Blazei",
+      "destacado": false
+    },
+    {
+      "id": "ext-chaga",
+      "nombre": "Chaga · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Chaga (Inonotus obliquus).",
+      "descripcion": "Extracto puro de Chaga (Inonotus obliquus) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-chaga.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Chaga",
+      "destacado": false
+    },
+    {
+      "id": "ext-cordy",
+      "nombre": "Cordy CS-4 · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Cordy CS-4 (Cordyceps sinensis CS-4, en polvo).",
+      "descripcion": "Extracto puro de Cordy CS-4 (Cordyceps sinensis CS-4, en polvo) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-cordy.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Cordy CS-4",
+      "destacado": false
+    },
+    {
+      "id": "ext-melena",
+      "nombre": "Melena de León · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Melena de León (Hericium erinaceus).",
+      "descripcion": "Extracto puro de Melena de León (Hericium erinaceus) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-melena.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Melena de León",
+      "destacado": false
+    },
+    {
+      "id": "ext-maitake",
+      "nombre": "Maitake · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Maitake (Grifola frondosa).",
+      "descripcion": "Extracto puro de Maitake (Grifola frondosa) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-maitake.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Maitake",
+      "destacado": false
+    },
+    {
+      "id": "ext-shiitake",
+      "nombre": "Shiitake · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Shiitake (Lentinula edodes).",
+      "descripcion": "Extracto puro de Shiitake (Lentinula edodes) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-shiitake.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Shiitake",
+      "destacado": false
+    },
+    {
+      "id": "ext-tremella",
+      "nombre": "Tremella · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Tremella (Tremella fuciformis).",
+      "descripcion": "Extracto puro de Tremella (Tremella fuciformis) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-tremella.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Tremella",
+      "destacado": false
+    },
+    {
+      "id": "ext-cola-pavo",
+      "nombre": "Cola de Pavo · Extracto puro",
+      "categoria": "Hongos y Reishi",
+      "resumen": "Extracto puro de Cola de Pavo (Coriolus versicolor).",
+      "descripcion": "Extracto puro de Cola de Pavo (Coriolus versicolor) de Vida Divina. Suplemento dietario.",
+      "beneficios": [
+        "Extracto puro",
+        "100 g"
+      ],
+      "presentacion": "100 g · 3,5 oz",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/ext-cola-pavo.webp",
+      "video": "",
+      "tipo": "sobre",
+      "color1": "#3a1418",
+      "color2": "#c9a24a",
+      "etiqueta": "Cola de Pavo",
       "destacado": false
     },
     {
       "id": "brain",
       "nombre": "Brain",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Suplemento para apoyar la función cerebral saludable.",
       "descripcion": "Uno de los suplementos más completos de la línea para apoyar una función cerebral saludable.",
       "beneficios": [
@@ -701,9 +908,75 @@
       "destacado": false
     },
     {
+      "id": "nad",
+      "nombre": "NAD+",
+      "categoria": "Fórmulas y cápsulas",
+      "resumen": "Apoyo al metabolismo celular y al envejecimiento saludable.",
+      "descripcion": "El NAD+ tiene un papel clave en el metabolismo celular y acompaña el envejecimiento saludable.",
+      "beneficios": [
+        "Metabolismo celular",
+        "Envejecimiento saludable",
+        "Nuevo en la línea"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/nad.webp",
+      "video": "",
+      "tipo": "caja",
+      "color1": "#1b3a5c",
+      "color2": "#7fb2e5",
+      "etiqueta": "NAD+",
+      "destacado": false
+    },
+    {
+      "id": "flora",
+      "nombre": "Flora",
+      "categoria": "Fórmulas y cápsulas",
+      "resumen": "Suplemento diario en polvo para mujeres con arándano y postbióticos.",
+      "descripcion": "Flora es un suplemento dietario diario en polvo para mujeres, elaborado con arándano rojo y postbióticos.",
+      "beneficios": [
+        "Para mujeres",
+        "Con arándano y postbióticos",
+        "Uso diario"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/flora.webp",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#a3274f",
+      "color2": "#f2b6c6",
+      "etiqueta": "Flora",
+      "destacado": false
+    },
+    {
+      "id": "sculpt-max",
+      "nombre": "Sculpt Max",
+      "categoria": "Fórmulas y cápsulas",
+      "resumen": "Nuestro producto más nuevo para el control de peso saludable.",
+      "descripcion": "Sculpt Max es el producto más reciente de la línea de control de peso saludable de Vida Divina.",
+      "beneficios": [
+        "Control de peso saludable",
+        "Lo más nuevo",
+        "Línea Sculpt"
+      ],
+      "presentacion": "",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/sculpt-max.webp",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#8e1b3d",
+      "color2": "#f0a6bc",
+      "etiqueta": "Sculpt Max",
+      "destacado": false
+    },
+    {
       "id": "atom",
       "nombre": "Atom",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Atom, suplemento dietario de Vida Divina en cápsulas.",
       "descripcion": "Atom, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
@@ -723,7 +996,7 @@
     {
       "id": "cheat",
       "nombre": "Cheat",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Cheat, suplemento dietario de Vida Divina en cápsulas.",
       "descripcion": "Cheat, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
@@ -743,7 +1016,7 @@
     {
       "id": "eterno",
       "nombre": "Eterno",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Eterno, suplemento dietario de Vida Divina en cápsulas.",
       "descripcion": "Eterno, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
@@ -763,7 +1036,7 @@
     {
       "id": "ignite",
       "nombre": "Ignite",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Ignite, suplemento dietario de Vida Divina en cápsulas.",
       "descripcion": "Ignite, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
@@ -783,7 +1056,7 @@
     {
       "id": "life",
       "nombre": "Life",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Life, suplemento dietario de Vida Divina en cápsulas.",
       "descripcion": "Life, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
@@ -803,7 +1076,7 @@
     {
       "id": "mars",
       "nombre": "Mars",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Mars, suplemento dietario de Vida Divina en cápsulas.",
       "descripcion": "Mars, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
@@ -823,7 +1096,7 @@
     {
       "id": "inflam-x",
       "nombre": "Inflam-X",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "Inflam-X, suplemento dietario de Vida Divina en cápsulas.",
       "descripcion": "Inflam-X, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
@@ -841,30 +1114,9 @@
       "destacado": false
     },
     {
-      "id": "cordy-cs4",
-      "nombre": "Cordy CS-4",
-      "categoria": "Nutrición",
-      "resumen": "Cordyceps sinensis CS-4 en cápsulas vegetales.",
-      "descripcion": "Cordyceps sinensis CS-4 en cápsulas vegetales. Suplemento dietario.",
-      "beneficios": [
-        "Cordyceps sinensis CS-4",
-        "Cápsulas vegetales"
-      ],
-      "presentacion": "90 cápsulas vegetales",
-      "uso": "",
-      "precio": "",
-      "imagen": "img/productos/cordy-cs4.webp",
-      "video": "",
-      "tipo": "sobre",
-      "color1": "#6b1520",
-      "color2": "#e8892b",
-      "etiqueta": "Cordyceps",
-      "destacado": false
-    },
-    {
       "id": "cx90",
       "nombre": "CX/90",
-      "categoria": "Nutrición",
+      "categoria": "Fórmulas y cápsulas",
       "resumen": "CX/90, suplemento dietario de Vida Divina.",
       "descripcion": "CX/90, suplemento dietario de Vida Divina.",
       "beneficios": [],
@@ -880,66 +1132,83 @@
       "destacado": false
     },
     {
-      "id": "vida-fuel-chocolate",
-      "nombre": "Vida Fuel · Chocolate",
-      "categoria": "Nutrición",
-      "resumen": "Batido sustituto de comida con proteína de suero, sabor chocolate.",
-      "descripcion": "Batido sustituto de comida de la línea Vida Fuel, con fórmula de proteína de suero (whey), sabor chocolate.",
+      "id": "sleep-n-lose",
+      "nombre": "Sleep N' Lose",
+      "categoria": "Fórmulas y cápsulas",
+      "resumen": "Sleep N' Lose, suplemento dietario de Vida Divina en cápsulas.",
+      "descripcion": "Sleep N' Lose, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
-        "Fórmula de proteína de suero",
-        "Sabor chocolate"
+        "60 cápsulas"
       ],
-      "presentacion": "",
+      "presentacion": "60 cápsulas",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/vida-fuel-chocolate.webp",
+      "imagen": "img/productos/sleep-n-lose.webp",
       "video": "",
       "tipo": "bote",
-      "color1": "#8f1b24",
-      "color2": "#5a3320",
-      "etiqueta": "Fuel",
+      "color1": "#1d2326",
+      "color2": "#2f55c9",
+      "etiqueta": "Sleep N' Lose",
       "destacado": false
     },
     {
-      "id": "vida-fuel-galleta",
-      "nombre": "Vida Fuel · Cookies 'n Cream",
-      "categoria": "Nutrición",
-      "resumen": "Batido sustituto de comida con proteína de suero, sabor cookies 'n cream.",
-      "descripcion": "Batido sustituto de comida de la línea Vida Fuel, con fórmula de proteína de suero (whey), sabor cookies 'n cream.",
+      "id": "time",
+      "nombre": "Time",
+      "categoria": "Fórmulas y cápsulas",
+      "resumen": "Time, suplemento dietario de Vida Divina en cápsulas.",
+      "descripcion": "Time, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
-        "Fórmula de proteína de suero",
-        "Sabor cookies 'n cream"
+        "60 cápsulas"
       ],
-      "presentacion": "",
+      "presentacion": "60 cápsulas",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/vida-fuel-galleta.webp",
+      "imagen": "img/productos/time.webp",
       "video": "",
       "tipo": "bote",
-      "color1": "#8f1b24",
-      "color2": "#d8c8a0",
-      "etiqueta": "Fuel",
+      "color1": "#1d2326",
+      "color2": "#2d8fd0",
+      "etiqueta": "Time",
       "destacado": false
     },
     {
-      "id": "vida-fuel-vainilla",
-      "nombre": "Vida Fuel · Vainilla",
-      "categoria": "Nutrición",
-      "resumen": "Batido sustituto de comida con proteína de suero, sabor vainilla.",
-      "descripcion": "Batido sustituto de comida de la línea Vida Fuel, con fórmula de proteína de suero (whey), sabor vainilla.",
+      "id": "venus",
+      "nombre": "Venus",
+      "categoria": "Fórmulas y cápsulas",
+      "resumen": "Venus, suplemento dietario de Vida Divina en cápsulas.",
+      "descripcion": "Venus, suplemento dietario de Vida Divina en cápsulas.",
       "beneficios": [
-        "Fórmula de proteína de suero",
-        "Sabor vainilla"
+        "30 cápsulas"
       ],
-      "presentacion": "",
+      "presentacion": "30 cápsulas",
       "uso": "",
       "precio": "",
-      "imagen": "img/productos/vida-fuel-vainilla.webp",
+      "imagen": "img/productos/venus.webp",
       "video": "",
       "tipo": "bote",
-      "color1": "#8f1b24",
-      "color2": "#e8dcc0",
-      "etiqueta": "Fuel",
+      "color1": "#1d2326",
+      "color2": "#b58a2f",
+      "etiqueta": "Venus",
+      "destacado": false
+    },
+    {
+      "id": "youth",
+      "nombre": "Youth",
+      "categoria": "Fórmulas y cápsulas",
+      "resumen": "Youth, suplemento dietario de Vida Divina en cápsulas.",
+      "descripcion": "Youth, suplemento dietario de Vida Divina en cápsulas.",
+      "beneficios": [
+        "60 cápsulas"
+      ],
+      "presentacion": "60 cápsulas",
+      "uso": "",
+      "precio": "",
+      "imagen": "img/productos/youth.webp",
+      "video": "",
+      "tipo": "bote",
+      "color1": "#1d2326",
+      "color2": "#2aa6c9",
+      "etiqueta": "Youth",
       "destacado": false
     },
     {
@@ -956,7 +1225,7 @@
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "",
+      "imagen": "img/productos/radien-mask.webp",
       "video": "",
       "tipo": "sobre",
       "color1": "#c0396b",
@@ -978,7 +1247,7 @@
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "",
+      "imagen": "img/productos/lumina.webp",
       "video": "",
       "tipo": "botella",
       "color1": "#d96b9a",
@@ -1000,7 +1269,7 @@
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "",
+      "imagen": "img/productos/collagen-elixir.webp",
       "video": "",
       "tipo": "botella",
       "color1": "#b02a58",
@@ -1022,7 +1291,7 @@
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "",
+      "imagen": "img/productos/limpiador.webp",
       "video": "",
       "tipo": "tubo",
       "color1": "#d98aa6",
@@ -1044,7 +1313,7 @@
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "",
+      "imagen": "img/productos/toner.webp",
       "video": "",
       "tipo": "botella",
       "color1": "#c9a24a",
@@ -1066,7 +1335,7 @@
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "",
+      "imagen": "img/productos/serum-ojos.webp",
       "video": "",
       "tipo": "gotero",
       "color1": "#7a4a8a",
@@ -1088,7 +1357,7 @@
       "presentacion": "",
       "uso": "",
       "precio": "",
-      "imagen": "",
+      "imagen": "img/productos/crema-dia.webp",
       "video": "",
       "tipo": "crema",
       "color1": "#e9b6c6",
@@ -1384,5 +1653,70 @@
         "pos": "50% 20%"
       }
     ]
+  },
+  "categorias": [
+    {
+      "nombre": "TeDivina®",
+      "tema": "te",
+      "titulo": "TeDivina®",
+      "texto": "El té de Vida Divina, listo para compartir en familia.",
+      "emoji": "leaf"
+    },
+    {
+      "nombre": "Café Divina®",
+      "tema": "cafe",
+      "titulo": "Café Divina®",
+      "texto": "Cafés, lattes, chocolate y cereal para empezar el día con sabor.",
+      "emoji": "cup"
+    },
+    {
+      "nombre": "Bebidas y batidos",
+      "tema": "bebida",
+      "titulo": "Bebidas y batidos",
+      "texto": "Mezclas, shots y batidos para tomar a cualquier hora.",
+      "emoji": "drop"
+    },
+    {
+      "nombre": "Hongos y Reishi",
+      "tema": "hongo",
+      "titulo": "Hongos y Reishi",
+      "texto": "Reishi, Chaga, Cordyceps y más: en cápsulas y extractos puros.",
+      "emoji": "mush"
+    },
+    {
+      "nombre": "Fórmulas y cápsulas",
+      "tema": "capsula",
+      "titulo": "Fórmulas y cápsulas",
+      "texto": "Suplementos dietarios de Vida Divina en cápsulas y presentaciones especiales.",
+      "emoji": "hex"
+    },
+    {
+      "nombre": "Cuidado de la piel",
+      "tema": "piel",
+      "titulo": "Cuidado de la piel",
+      "texto": "La línea Radien: limpiar, tonificar e hidratar tu rutina.",
+      "emoji": "spark"
+    },
+    {
+      "nombre": "Esenciales",
+      "tema": "esencial",
+      "titulo": "Esenciales",
+      "texto": "Básicos para el día a día.",
+      "emoji": "star"
+    }
+  ],
+  "brindis": {
+    "etiqueta": "Navidad con TeDivina®",
+    "titulo": "Un brindis de bienestar para toda tu familia",
+    "texto": "Una taza caliente reúne a la familia. Esta Navidad regala (y regálate) un momento de calma con TeDivina®, el té de Vida Divina.",
+    "puntos": [
+      "Té caliente para compartir",
+      "Un detalle para cuidar a los tuyos",
+      "Salud, calma y buena compañía"
+    ],
+    "productoId": "tedivina",
+    "boton": "Pedir TeDivina® por WhatsApp",
+    "mensaje": "Hola Maribel, quiero TeDivina® para esta Navidad. ¿Me das información?",
+    "saludo": "Que esta Navidad llegue llena de salud, amor y alegría."
   }
 }

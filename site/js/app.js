@@ -123,7 +123,7 @@
     const productos = C.productos;
     const statsHtml = h.stats.map((st) => `<div class="stat"><strong><span data-count="${st.valor}">0</span>${esc(st.sufijo)}</strong><span>${esc(st.texto)}</span></div>`).join('');
 
-    const cats = ['Todos', ...new Set(productos.map((p) => p.categoria).filter(Boolean))];
+    CATS = (C.categorias && C.categorias.length ? C.categorias : [...new Set(productos.map((p) => p.categoria).filter(Boolean))].map((n) => ({ nombre: n, titulo: n, texto: '', tema: 'esencial', emoji: 'star' })));
     const sb = C.sobre, vd = C.videos, ts = C.testimonios, ps = C.pasos, fq = C.faq, ct = C.contacto;
 
     $('#app').innerHTML = `
@@ -175,12 +175,14 @@
       <div class="bento">${C.galeria.fotos.slice(0, 5).map((f, i) => `<button class="shot s${i + 1} rv z" style="--d:${i};--pos:${esc(f.pos || '50% 30%')}" data-photo="${i}" aria-label="Ver foto: ${esc(f.titulo)}"><img src="${esc(f.src)}" alt="${esc(f.alt || f.titulo)}" loading="lazy" decoding="async"><span class="cap"><b>${esc(f.titulo)}</b><small>${esc(f.texto)}</small></span></button>`).join('')}</div>
     </div></section>` : ''}
 
+    ${brindisHtml()}
+
     <section class="products" id="productos">
       <div class="snow-edge xmas-only"></div>
       <div class="wrap">
-        <div class="sec-head rv"><span class="eyebrow">Catálogo</span><h2>Nuestros productos</h2><p>Toca un producto para ver el detalle. Para pedirlo, te atiendo directo por WhatsApp.</p></div>
-        <div class="chips-row rv" id="filters" role="tablist">${cats.map((c, i) => `<button class="filter${i === 0 ? ' active' : ''}" data-cat="${esc(c)}" role="tab">${esc(c)}</button>`).join('')}</div>
-        <div class="grid" id="grid"></div>
+        <div class="sec-head rv"><span class="eyebrow">Catálogo</span><h2>Nuestros productos</h2><p>Desliza cada categoría para ver más, o toca «Ver todos». Para pedir, te atiendo directo por WhatsApp.</p></div>
+        <div class="chips-row rv" id="filters" role="navigation" aria-label="Categorías">${CATS.map((c) => `<button class="filter" data-jump="${esc(c.nombre)}"><span class="fi">${catIcon(c.emoji)}</span>${esc(c.nombre)}</button>`).join('')}</div>
+        <div id="cats"></div>
       </div>
     </section>
 
@@ -246,18 +248,97 @@
       <p class="copy">© ${new Date().getFullYear()} ${esc(s.nombre)} · Esta página no pide registro ni guarda datos personales.</p>
     </div></footer>`;
 
-    renderGrid('Todos');
+    renderCats(); bindCats();
   }
 
-  function renderGrid(cat) {
-    const list = C.productos.filter((p) => cat === 'Todos' || p.categoria === cat);
-    $('#grid').innerHTML = list.map((p, i) => `<article class="card tilt" style="--i:${Math.min(i, 10)}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}" data-id="${esc(p.id)}">
-      <div class="card-art"><span class="tag">${esc(p.categoria)}</span>${p.destacado ? '<span class="tag star">★ Favorito</span>' : ''}${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : art(p)}</div>
+  let CATS = [];
+  const CAT_ICONS = {
+    leaf: '<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19c3-5 6-8 10-10"/>',
+    cup: '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2"/><path d="M8 3c-1 1.500 1 2 0 4M12 3c-1 1.500 1 2 0 4"/>',
+    drop: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.500 14.500a2.500 2.500 0 0 0 2.500 2.500"/>',
+    mush: '<path d="M3 12a9 8 0 0 1 18 0H3z"/><path d="M10 12v6a2 2 0 0 0 4 0v-6"/><circle cx="8" cy="9" r=".8"/><circle cx="14" cy="7.500" r=".8"/>',
+    hex: '<path d="M12 3l7 4v8l-7 4-7-4V7l7-4z"/><path d="M12 8v4l3 2"/>',
+    spark: '<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800L12 3z"/><path d="M18 16l.8 2.200L21 19l-2.200.8L18 22l-.8-2.200L15 19l2.200-.8L18 16z"/>',
+    star: '<path d="M12 3l2.600 5.600 6 .8-4.400 4.200 1.100 6-5.300-2.900-5.300 2.900 1.100-6L3.400 9.400l6-.8L12 3z"/>'
+  };
+  const catIcon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICONS[k] || CAT_ICONS.star}</svg>`;
+
+  function cardHtml(p, i) {
+    return `<article class="card tilt" style="--i:${Math.min(i, 10)}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}" data-id="${esc(p.id)}">
+      <div class="card-art"><span class="tag">${esc(p.etiqueta || p.categoria)}</span>${p.destacado ? '<span class="tag star">★ Favorito</span>' : ''}${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : art(p)}</div>
       <div class="card-body"><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>
         <span class="price${p.precio ? '' : ' ask'}">${p.precio ? esc(p.precio) : 'Precio por WhatsApp'}</span>
         <div class="card-actions"><button class="btn btn-ghost btn-sm" data-open="${esc(p.id)}">Ver detalle</button>
         <a class="btn btn-wa btn-sm" href="${waLink(`Hola Maribel, me interesa ${p.nombre}. ¿Me das más información?`)}" target="_blank" rel="noopener">${I.wa}Pedir</a></div></div>
-    </article>`).join('');
+    </article>`;
+  }
+
+  function renderCats() {
+    $('#cats').innerHTML = CATS.map((c) => {
+      const list = C.productos.filter((p) => p.categoria === c.nombre); if (!list.length) return '';
+      const many = list.length > 3, solo = list.length === 1;
+      return `<section class="cat t-${esc(c.tema || 'esencial')}${solo ? ' solo' : ''}" id="cat-${esc(slug(c.nombre))}" data-cat="${esc(c.nombre)}">
+        <header class="cat-head">
+          <span class="cat-ico">${catIcon(c.emoji)}</span>
+          <div class="cat-tt"><h3>${esc(c.titulo || c.nombre)}</h3>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}</div>
+          <div class="cat-tools"><span class="cat-count">${list.length} ${list.length === 1 ? 'producto' : 'productos'}</span>
+            ${many ? `<button class="car-btn" data-dir="-1" aria-label="Anterior">${I.left}</button><button class="car-btn" data-dir="1" aria-label="Siguiente">${I.right}</button><button class="cat-all" data-all aria-expanded="false">Ver todos</button>` : ''}</div>
+        </header>
+        <div class="track" tabindex="-1">${list.map((p, i) => cardHtml(p, i)).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+  const slug = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function bindCats() {
+    $$('.cat').forEach((cat) => {
+      const tr = $('.track', cat), prev = $('[data-dir="-1"]', cat), next = $('[data-dir="1"]', cat);
+      if (!prev) return;
+      const upd = () => {
+        const open = cat.classList.contains('open');
+        prev.disabled = open || tr.scrollLeft < 8; next.disabled = open || tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 8;
+      };
+      const step = () => { const c = $('.card', tr); return c ? c.offsetWidth + parseFloat(getComputedStyle(tr).columnGap || 16) : tr.clientWidth; };
+      prev.onclick = () => tr.scrollBy({ left: -step() * (innerWidth > 960 ? 3 : 1), behavior: 'smooth' });
+      next.onclick = () => tr.scrollBy({ left: step() * (innerWidth > 960 ? 3 : 1), behavior: 'smooth' });
+      tr.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+      const all = $('[data-all]', cat);
+      all.onclick = () => {
+        const open = cat.classList.toggle('open'); all.textContent = open ? 'Ver menos' : 'Ver todos'; all.setAttribute('aria-expanded', open);
+        tr.scrollTo({ left: 0 }); upd(); if (!open) cat.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      };
+    });
+    bindTilt();
+  }
+
+  /* ---------- Navidad con TeDivina ---------- */
+  function wreathSvg() {
+    let leaves = '', berries = '';
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2, r = 150 + (i % 2 ? 6 : -6), x = 200 + Math.cos(a) * r, y = 200 + Math.sin(a) * r, deg = a * 180 / Math.PI + 90 + (i % 2 ? 28 : -28);
+      leaves += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="22" fill="${['#1f6b4a', '#2f8f5f', '#175239', '#4aa56f'][i % 4]}" transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + .3, x = 200 + Math.cos(a) * 152, y = 200 + Math.sin(a) * 152;
+      berries += [[0, 0], [9, 5], [-7, 8]].map(([dx, dy]) => `<circle cx="${(x + dx).toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="6.500" fill="#d62839"/><circle cx="${(x + dx - 2).toFixed(1)}" cy="${(y + dy - 2).toFixed(1)}" r="1.800" fill="#ff9aa5"/>`).join('');
+    }
+    const bow = '<g transform="translate(200 352)"><path d="M0 0C-40-34-70-12-52 12 -36 28-12 14 0 0z" fill="#c8102e"/><path d="M0 0C40-34 70-12 52 12 36 28 12 14 0 0z" fill="#e0243f"/><path d="M-4 6L-26 44 -10 40 -2 52 4 8z" fill="#a50d25"/><path d="M4 6L26 44 10 40 2 52-4 8z" fill="#b40f28"/><circle r="10" fill="#f0d08a"/></g>';
+    return `<svg class="wreath-svg" viewBox="0 0 400 400" aria-hidden="true">${leaves}${berries}${bow}</svg>`;
+  }
+  function brindisHtml() {
+    const b = C.brindis; if (!b) return '';
+    const p = C.productos.find((x) => x.id === b.productoId);
+    const lv = Array.from({ length: 14 }, (_, i) => `<i class="tealeaf" style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(12 + Math.random() * 14).toFixed(0)}px;--d:${(9 + Math.random() * 9).toFixed(1)}s;--dl:${(-Math.random() * 14).toFixed(1)}s;--x:${((Math.random() - .5) * 140).toFixed(0)}px;--c:${['#4aa56f', '#2f8f5f', '#7fc66b'][i % 3]}"></i>`).join('');
+    return `<section class="brindis xmas-only" id="brindis"><div class="leaves" aria-hidden="true">${lv}</div><div class="wrap brindis-in">
+      <div class="brindis-art rv">
+        <div class="wreath">${wreathSvg()}${p && p.imagen ? `<img class="wreath-img" src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}</div>
+        <svg class="cup" viewBox="0 0 120 110" aria-hidden="true"><path class="steam s1" d="M40 36c-8-8 8-12 0-22"/><path class="steam s2" d="M60 38c-8-8 8-12 0-24"/><path class="steam s3" d="M80 36c-8-8 8-12 0-22"/><path d="M18 48h74v14a30 30 0 0 1-30 30H48a30 30 0 0 1-30-30V48z" fill="#fff7ef"/><path d="M92 54h6a10 10 0 0 1 0 20h-9" fill="none" stroke="#fff7ef" stroke-width="7" stroke-linecap="round"/><path d="M18 52h74" stroke="#c8102e" stroke-width="5"/><ellipse cx="55" cy="100" rx="46" ry="6" fill="#00000030"/><path d="M45 68l10 10 10-10" stroke="#c8102e" stroke-width="0" fill="none"/><path d="M55 80c-12-8-14-16-7-20 4-2 7 1 7 4 0-3 3-6 7-4 7 4 5 12-7 20z" fill="#c8102e"/></svg>
+      </div>
+      <div class="brindis-txt rv"><span class="eyebrow">${esc(b.etiqueta)}</span><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p>
+        <svg class="ecg" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 22h70l8-8 8 22 10-34 10 28 8-8h186"/></svg>
+        <ul class="brindis-pts">${(b.puntos || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="brindis-cta"><a class="btn btn-wa btn-shine" href="${waLink(b.mensaje)}" target="_blank" rel="noopener">${I.wa}${esc(b.boton)}</a>${p ? `<button class="btn btn-light" data-open="${esc(p.id)}">Ver detalle</button>` : ''}</div>
+        <p class="brindis-wish">${esc(b.saludo)}</p></div></div></section>`;
   }
 
   /* ---------- Modal ---------- */
@@ -347,9 +428,9 @@
     // Scroll-spy
     const links = $$('[data-spy]');
     const spy = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) { const key = en.target.id === 'galeria' ? 'conoce' : en.target.id; links.forEach((l) => l.classList.toggle('active', l.dataset.spy === key)); }
+      if (en.isIntersecting) { const key = ({ galeria: 'conoce', brindis: 'productos' })[en.target.id] || en.target.id; links.forEach((l) => l.classList.toggle('active', l.dataset.spy === key)); }
     }), { rootMargin: '-45% 0px -50% 0px' });
-    ['inicio', 'conoce', 'galeria', 'productos', 'regalos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    ['inicio', 'conoce', 'galeria', 'brindis', 'productos', 'regalos', 'videos', 'testimonios', 'ayuda', 'contacto'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
     // Reveal
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
@@ -372,11 +453,12 @@
       setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 450);
     }, 2400);
 
-    // Filtros
+    // Saltar a una categoría
     $('#filters').addEventListener('click', (e) => {
-      const b = e.target.closest('.filter'); if (!b) return;
+      const b = e.target.closest('[data-jump]'); if (!b) return;
+      const t = document.getElementById('cat-' + slug(b.dataset.jump)); if (!t) return;
       $$('.filter').forEach((x) => x.classList.toggle('active', x === b));
-      renderGrid(b.dataset.cat); bindTilt();
+      t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
 
     // Productos / videos / modal (delegado)
