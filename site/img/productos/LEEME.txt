@@ -30,6 +30,18 @@ Ids de productos:
   reishi-caps
   sculpt-max
   brain
+  atom
+  cheat
+  eterno
+  ignite
+  life
+  mars
+  inflam-x
+  cordy-cs4
+  cx90
+  vida-fuel-chocolate
+  vida-fuel-galleta
+  vida-fuel-vainilla
   radien-mask
   lumina
   collagen-elixir

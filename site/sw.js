@@ -2,7 +2,7 @@
    traer la versión más nueva. Así tus cambios (textos, precios, diseño) se ven en cuanto
    publicas, sin que el visitante tenga que limpiar nada.
    Si cambias la lista SHELL o quieres limpiar copias viejas, sube el número de VERSION. */
-const VERSION = 'vd-v5';
+const VERSION = 'vd-v6';
 const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'js/navidad.js', 'img/testimonio-referencia.svg', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
