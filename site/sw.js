@@ -2,8 +2,8 @@
    traer la versión más nueva. Así tus cambios (textos, precios, diseño) se ven en cuanto
    publicas, sin que el visitante tenga que limpiar nada.
    Si cambias la lista SHELL o quieres limpiar copias viejas, sube el número de VERSION. */
-const VERSION = 'vd-v23';
-const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'js/navidad.js', 'js/musica.js', 'js/proteger.js', 'img/testimonio-referencia.svg', 'icons/icon.svg', 'icons/icon-192.png'];
+const VERSION = 'vd-v24';
+const SHELL = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'js/navidad.js', 'js/musica.js', 'img/logo.png', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -865,3 +865,7 @@ html:not(.xmas) .music-btn { display: none; }
 .qr-txt { display: grid; gap: .3rem; } .qr-txt b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; } .qr-txt small { opacity: .88; font-size: .85rem; }
 .qr-btns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
 @media (max-width: 480px) { .qr-card { flex-direction: column; text-align: center; } .qr-btns { justify-content: center; } }
+
+.logo-mark { overflow: visible; background: var(--grad); width: 50px; height: 50px; }
+@media (max-width: 760px) { .logo-mark { width: 42px; height: 42px; } }
+.logo-mark img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }

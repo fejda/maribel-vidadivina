@@ -99,7 +99,7 @@
     </div>`;
 
     $('#nav').innerHTML = `<div class="wrap">
-      <a class="logo" href="#inicio" aria-label="${esc(s.marca)}"><span class="logo-mark">${HAT}<span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}<small>${esc(s.marca)}</small></span></a>
+      <a class="logo" href="#inicio" aria-label="${esc(s.marca)}"><span class="logo-mark">${HAT}<img src="img/logo.png" alt="" width="42" height="42"></span><span>${esc(s.nombre)}<small>${esc(s.marca)}</small></span></a>
       <nav class="menu" aria-label="Principal">${sections.map(([id, t]) => `<a href="#${id}" data-spy="${id}">${t}</a>`).join('')}</nav>
       <div class="nav-actions">
         ${C.navidad && C.navidad.activo ? `<button class="icon-btn xmas-btn" id="xmasBtn" aria-pressed="true" aria-label="Activar o quitar efectos navideños" title="Efectos navideños">${I.tree}</button>` : ''}
@@ -257,7 +257,7 @@
 
     <footer class="footer"><div class="wrap">
       <p class="xmas-greet xmas-only">${I.tree}<span>${esc((C.navidad && C.navidad.mensajeFinal) || '')}</span></p>
-      <a class="logo" href="#inicio"><span class="logo-mark">${HAT}<span>${initial(s.marca)}</span></span><span>${esc(s.nombre)}</span></a>
+      <a class="logo" href="#inicio"><span class="logo-mark">${HAT}<img src="img/logo.png" alt="" width="42" height="42"></span><span>${esc(s.nombre)}</span></a>
       <p>${esc(s.aviso)}</p>
       <p class="copy">© ${new Date().getFullYear()} ${esc(s.nombre)} · Esta página no pide registro ni guarda datos personales.</p>
     </div></footer>`;
