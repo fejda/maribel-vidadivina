@@ -130,7 +130,7 @@
       "color1": "#5a2a1c",
       "color2": "#b9783f",
       "etiqueta": "Capuchino",
-      "destacado": true
+      "destacado": false
     },
     {
       "id": "cd-latte",
@@ -350,7 +350,7 @@
       "color1": "#1f1f1f",
       "color2": "#8a6a3a",
       "etiqueta": "Sculpt",
-      "destacado": false
+      "destacado": true
     },
     {
       "id": "cd-sculpt-latte",
