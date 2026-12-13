@@ -248,6 +248,11 @@
         <a class="btn btn-wa btn-shine magnetic" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escribir por WhatsApp</a>
         <span class="wa-number">${esc(s.whatsappMostrar)}</span>
         ${socials()}
+        <div class="qr-card">
+          <img src="img/qr/qr-maribel-vidadivina.png" alt="Código QR para abrir esta página" width="132" height="132" loading="lazy">
+          <div class="qr-txt"><b>Escanea y comparte</b><small>Abre el catálogo desde el celular apuntando la cámara al código.</small>
+            <div class="qr-btns"><a class="btn btn-sm btn-light" href="img/qr/qr-maribel-vidadivina.png" download="QR-Maribel-Vida-Divina.png">Descargar QR</a><button class="btn btn-sm btn-light" type="button" data-share>Compartir enlace</button></div></div>
+        </div>
       </div></div>
     </section>
 
@@ -488,6 +493,13 @@
     // Productos / videos / modal (delegado)
     document.addEventListener('click', (e) => {
       const v = e.target.closest('[data-video]'); if (v) { e.preventDefault(); openVideo(v.dataset.video); return; }
+      const sh = e.target.closest('[data-share]');
+      if (sh) {
+        const url = location.origin + location.pathname.replace(/index\.html$/, ''), txt = sh.textContent;
+        if (navigator.share) navigator.share({ title: document.title, url }).catch(() => {});
+        else (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { sh.textContent = '¡Enlace copiado!'; setTimeout(() => (sh.textContent = txt), 2000); }).catch(() => prompt('Copia el enlace:', url));
+        return;
+      }
       const ph = e.target.closest('[data-photo]'); if (ph) { openPhoto(+ph.dataset.photo); return; }
       const nav = e.target.closest('[data-lb]'); if (nav) { openPhoto(+nav.dataset.lb); return; }
       if (e.target.closest('a')) { /* enlaces normales (WhatsApp) siguen su curso */ } else {

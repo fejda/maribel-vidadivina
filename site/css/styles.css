@@ -858,3 +858,10 @@ html:not(.xmas) .music-btn { display: none; }
 .tphoto.vid .play svg { width: 30px; height: 30px; margin-left: 4px; }
 .tphoto.vid:hover .play { transform: scale(1.12); }
 .tphoto.vid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,10,16,.45), transparent 55%); pointer-events: none; }
+
+/* Código QR en contacto */
+.qr-card { display: flex; align-items: center; gap: 1.2rem; max-width: 460px; margin: 2rem auto 0; padding: 1rem 1.2rem; border-radius: 24px; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(8px); }
+.qr-card img { flex: none; width: 132px; height: 132px; border-radius: 14px; background: #fff; padding: 6px; box-shadow: 0 12px 26px -10px rgba(0,0,0,.5); }
+.qr-txt { display: grid; gap: .3rem; } .qr-txt b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; } .qr-txt small { opacity: .88; font-size: .85rem; }
+.qr-btns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+@media (max-width: 480px) { .qr-card { flex-direction: column; text-align: center; } .qr-btns { justify-content: center; } }
