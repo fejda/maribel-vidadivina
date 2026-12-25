@@ -1605,7 +1605,7 @@
       {
         "titulo": "Para empezar el día",
         "texto": "Una mañana especial para quien más quieres.",
-        "color": "#c8102e",
+        "color": "#7a1230",
         "items": [
           "TeDivina® Original",
           "Capuchino",
@@ -1616,7 +1616,7 @@
       {
         "titulo": "Cuidado y brillo",
         "texto": "Un detalle para consentir la piel.",
-        "color": "#1f6b4a",
+        "color": "#b8862b",
         "items": [
           "Radien Mascarilla Facial",
           "Lumina Barrier Glow",
@@ -1627,7 +1627,7 @@
       {
         "titulo": "Bienestar en familia",
         "texto": "Para compartir y cuidarse juntos.",
-        "color": "#b8862b",
+        "color": "#b02a58",
         "items": [
           "Factor Divina",
           "Divine Cereal",
@@ -1748,5 +1748,19 @@
     "boton": "Pedir TeDivina® por WhatsApp",
     "mensaje": "Hola Maribel, quiero TeDivina® para esta Navidad. ¿Me das información?",
     "saludo": "Que esta Navidad llegue llena de salud, amor y alegría."
+  },
+  "brindisAnioNuevo": {
+    "etiqueta": "Año nuevo con TeDivina®",
+    "titulo": "Despide el año viejo con un brindis de bienestar",
+    "texto": "Antes de las 12 uvas, una taza caliente reúne a la familia. Recibe el año nuevo (y ayuda a recibirlo a los tuyos) con un momento de calma con TeDivina®, el té de Vida Divina.",
+    "puntos": [
+      "Las 12 uvas en familia",
+      "Un té caliente para despedir el año viejo",
+      "Salud y calma para el año nuevo"
+    ],
+    "productoId": "tedivina",
+    "boton": "Pedir TeDivina® por WhatsApp",
+    "mensaje": "Hola Maribel, quiero TeDivina® para recibir el año nuevo. ¿Me das información?",
+    "saludo": "Que el 2027 llegue lleno de salud, amor y alegría."
   }
 }

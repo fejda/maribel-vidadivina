@@ -339,14 +339,32 @@
     const bow = '<g transform="translate(200 352)"><path d="M0 0C-40-34-70-12-52 12 -36 28-12 14 0 0z" fill="#c8102e"/><path d="M0 0C40-34 70-12 52 12 36 28 12 14 0 0z" fill="#e0243f"/><path d="M-4 6L-26 44 -10 40 -2 52 4 8z" fill="#a50d25"/><path d="M4 6L26 44 10 40 2 52-4 8z" fill="#b40f28"/><circle r="10" fill="#f0d08a"/></g>';
     return `<svg class="wreath-svg" viewBox="0 0 400 400" aria-hidden="true">${leaves}${berries}${bow}</svg>`;
   }
+  /* ---------- Año nuevo: reloj de las 12 con las 12 uvas ---------- */
+  const seasonOn = (c) => !!(c && c.activo && !(c.ocultarDespues && new Date() > new Date(c.ocultarDespues + 'T23:59:59')));
+  function clockSvg(year) {
+    let marks = '';
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2, x = 200 + Math.cos(a) * 140, y = 200 + Math.sin(a) * 140;
+      marks += [[0, 4], [-7, -5], [7, -5], [0, -12]].map(([dx, dy]) => `<circle cx="${(x + dx).toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="7" fill="${i % 2 ? '#7cbf4e' : '#7b3fa0'}"/><circle cx="${(x + dx - 2.2).toFixed(1)}" cy="${(y + dy - 2.2).toFixed(1)}" r="2" fill="#ffffff" opacity=".55"/>`).join('') +
+        `<path d="M${x.toFixed(1)} ${(y - 18).toFixed(1)}q4-7 10-6" stroke="#5a3a22" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    }
+    const ribbon = `<g transform="translate(200 374)"><path d="M-96-20H96L84 0 96 20H-96L-84 0Z" fill="#7a1230" stroke="#f0d08a" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="700" font-size="26" fill="#f0d08a">¡Feliz ${year}!</text></g>`;
+    return `<svg class="wreath-svg" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="gold-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8862b"/><stop offset=".5" stop-color="#f0d08a"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs>
+      <circle cx="200" cy="200" r="140" fill="none" stroke="url(#gold-ring)" stroke-width="12"/><circle cx="200" cy="200" r="118" fill="rgba(255,247,239,.06)" stroke="#f0d08a" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <text x="200" y="104" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="30" fill="#f0d08a">12</text>
+      <g stroke="#f0d08a" stroke-linecap="round"><line x1="200" y1="200" x2="200" y2="122" stroke-width="7"/><line x1="200" y1="200" x2="200" y2="146" stroke-width="11"/></g>
+      ${marks}${ribbon}</svg>`;
+  }
   function brindisHtml() {
-    const b = C.brindis; if (!b) return '';
+    const ny = !seasonOn(C.navidad) && seasonOn(C.anioNuevo) && C.brindisAnioNuevo;
+    const b = ny ? C.brindisAnioNuevo : C.brindis; if (!b) return '';
     const p = C.productos.find((x) => x.id === b.productoId);
-    const lv = Array.from({ length: 14 }, (_, i) => `<i class="tealeaf" style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(12 + Math.random() * 14).toFixed(0)}px;--d:${(9 + Math.random() * 9).toFixed(1)}s;--dl:${(-Math.random() * 14).toFixed(1)}s;--x:${((Math.random() - .5) * 140).toFixed(0)}px;--c:${['#4aa56f', '#2f8f5f', '#7fc66b'][i % 3]}"></i>`).join('');
-    return `<section class="brindis xmas-only" id="brindis"><div class="leaves" aria-hidden="true">${lv}</div><div class="wrap brindis-in">
+    const leafCols = ny ? ['#f4c542', '#e0708f', '#fffaf0'] : ['#4aa56f', '#2f8f5f', '#7fc66b'];
+    const lv = Array.from({ length: 14 }, (_, i) => `<i class="tealeaf" style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(12 + Math.random() * 14).toFixed(0)}px;--d:${(9 + Math.random() * 9).toFixed(1)}s;--dl:${(-Math.random() * 14).toFixed(1)}s;--x:${((Math.random() - .5) * 140).toFixed(0)}px;--c:${leafCols[i % 3]}"></i>`).join('');
+    return `<section class="brindis ${ny ? 'ny-only ny-b' : 'xmas-only'}" id="brindis"><div class="leaves" aria-hidden="true">${lv}</div><div class="wrap brindis-in">
       <div class="brindis-art rv">
-        <div class="wreath">${wreathSvg()}${p && p.imagen ? `<img class="wreath-img" src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}</div>
-        <svg class="cup" viewBox="0 0 120 110" aria-hidden="true"><path class="steam s1" d="M40 36c-8-8 8-12 0-22"/><path class="steam s2" d="M60 38c-8-8 8-12 0-24"/><path class="steam s3" d="M80 36c-8-8 8-12 0-22"/><path d="M18 48h74v14a30 30 0 0 1-30 30H48a30 30 0 0 1-30-30V48z" fill="#fff7ef"/><path d="M92 54h6a10 10 0 0 1 0 20h-9" fill="none" stroke="#fff7ef" stroke-width="7" stroke-linecap="round"/><path d="M18 52h74" stroke="#c8102e" stroke-width="5"/><ellipse cx="55" cy="100" rx="46" ry="6" fill="#00000030"/><path d="M45 68l10 10 10-10" stroke="#c8102e" stroke-width="0" fill="none"/><path d="M55 80c-12-8-14-16-7-20 4-2 7 1 7 4 0-3 3-6 7-4 7 4 5 12-7 20z" fill="#c8102e"/></svg>
+        <div class="wreath">${ny ? clockSvg(C.anioNuevo.anio || new Date().getFullYear() + 1) : wreathSvg()}${p && p.imagen ? `<img class="wreath-img" src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}</div>
+        <svg class="cup" viewBox="0 0 120 110" aria-hidden="true"><path class="steam s1" d="M40 36c-8-8 8-12 0-22"/><path class="steam s2" d="M60 38c-8-8 8-12 0-24"/><path class="steam s3" d="M80 36c-8-8 8-12 0-22"/><path d="M18 48h74v14a30 30 0 0 1-30 30H48a30 30 0 0 1-30-30V48z" fill="#fff7ef"/><path d="M92 54h6a10 10 0 0 1 0 20h-9" fill="none" stroke="#fff7ef" stroke-width="7" stroke-linecap="round"/><path d="M18 52h74" stroke="${ny ? '#b02a58' : '#c8102e'}" stroke-width="5"/><ellipse cx="55" cy="100" rx="46" ry="6" fill="#00000030"/><path d="M45 68l10 10 10-10" stroke="#c8102e" stroke-width="0" fill="none"/><path d="M55 80c-12-8-14-16-7-20 4-2 7 1 7 4 0-3 3-6 7-4 7 4 5 12-7 20z" fill="${ny ? '#b02a58' : '#c8102e'}"/></svg>
       </div>
       <div class="brindis-txt rv"><span class="eyebrow">${esc(b.etiqueta)}</span><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p>
         <svg class="ecg" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 22h70l8-8 8 22 10-34 10 28 8-8h186"/></svg>
