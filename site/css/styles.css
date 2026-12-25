@@ -931,6 +931,9 @@ html.ny .confetti { display: block; }
   .mu { width: 28%; }
   .mu.m1 { left: -4%; } .mu.m2 { right: -6%; }
   .nyhat { top: -18px; left: 8px; width: 19px; height: 24px; }
+  /* En celular las dos burbujas chocan arriba: queda solo la de WhatsApp, centrada */
+  html.ny .hero-art .chip.c1 { top: -3%; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  html.ny .hero-art .chip.c2 { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mu svg, .mu .mu-hat, .mu.jump { animation: none !important; }
