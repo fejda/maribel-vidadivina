@@ -12,11 +12,12 @@
     "facebook": "",
     "correo": "",
     "aviso": "Sitio independiente de Maribel Albarracín. No es el sitio oficial de Vida Divina Worldwide Inc. Vida Divina®, TeDivina® y Café Divina® son marcas de sus respectivos propietarios. Los productos no son medicamentos ni sustituyen una alimentación equilibrada o el consejo médico.",
-    "mensajeNavidad": "Hola Maribel, quiero ideas de regalos navideños con productos Vida Divina."
+    "mensajeNavidad": "Hola Maribel, quiero ideas de regalos navideños con productos Vida Divina.",
+    "mensajeAnioNuevo": "Hola Maribel, quiero empezar el año nuevo con productos Vida Divina. ¿Me das información?"
   },
   "hero": {
-    "etiqueta": "Navidad con bienestar",
-    "titulo": "Esta Navidad regala",
+    "etiqueta": "Año nuevo con bienestar",
+    "titulo": "Este año nuevo regala",
     "resaltado": "salud y alegría",
     "palabras": [
       "amor",
@@ -61,7 +62,7 @@
     "Radien",
     "Liquid Gold",
     "Reishi",
-    "Feliz Navidad"
+    "Feliz Año Nuevo"
   ],
   "sobre": {
     "etiqueta": "Conoce a Maribel",
@@ -1583,15 +1584,22 @@
     "texto": "Escríbeme y resuelvo tus dudas. También puedes seguirme en redes para ver novedades, videos y testimonios."
   },
   "navidad": {
-    "activo": true,
+    "activo": false,
     "fechaNavidad": "2026-12-25",
     "ocultarDespues": "2027-01-07",
     "saludo": "¡Feliz Navidad!",
     "mensajeFinal": "Que esta Navidad llegue llena de salud, amor y alegría para ti y tu familia."
   },
+  "anioNuevo": {
+    "activo": true,
+    "anio": 2027,
+    "ocultarDespues": "2027-01-15",
+    "saludo": "¡Feliz 2027!",
+    "mensajeFinal": "Que este 2027 llegue lleno de salud, amor y alegría para ti y tu familia."
+  },
   "regalos": {
     "etiqueta": "Regalos",
-    "titulo": "Ideas para regalar esta Navidad",
+    "titulo": "Ideas para regalar este año nuevo",
     "texto": "Toca un regalo para abrirlo y ver qué incluye. Escríbeme y lo armamos a tu medida.",
     "lista": [
       {

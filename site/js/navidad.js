@@ -135,12 +135,7 @@
       // Adornos: se balancean
       const o = e.target.closest('.orn');
       if (o) { o.classList.remove('swing'); void o.offsetWidth; o.classList.add('swing'); burstAt(o.querySelector('.ball'), 14); o.addEventListener('animationend', () => o.classList.remove('swing'), { once: true }); return; }
-      // Regalos: se abren
-      const gift = e.target.closest('.gift');
-      if (gift && !e.target.closest('a')) toggleGift(gift);
-    });
-    document.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.gift')) { e.preventDefault(); toggleGift(e.target); }
+      // (Los regalos se abren desde app.js, con o sin Navidad)
     });
     // Chispas en cualquier toque (sin molestar a los controles de texto)
     document.addEventListener('pointerdown', (e) => {
@@ -160,13 +155,6 @@
 
     const btn = $('#xmasBtn'); if (btn) btn.addEventListener('click', () => { set(!on); if (on) burstAt(btn, 12); });
     const s = saved(); set(s === null ? true : s === '1');
-  }
-
-  function toggleGift(g) {
-    const open = !g.classList.contains('open');
-    $$('.gift.open').forEach((x) => { if (x !== g) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
-    g.classList.toggle('open', open); g.setAttribute('aria-expanded', open);
-    if (open) { const r = g.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 20, 16); }
   }
 
   window.VDXmas = { init };

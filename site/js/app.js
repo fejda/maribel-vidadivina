@@ -403,6 +403,20 @@
 
   /* ---------- Interacciones ---------- */
   function bind() {
+    // Regalos: tocar uno lo abre y muestra qué incluye
+    const toggleGift = (g) => {
+      const open = !g.classList.contains('open');
+      $$('.gift.open').forEach((x) => { if (x !== g) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
+      g.classList.toggle('open', open); g.setAttribute('aria-expanded', open);
+    };
+    document.addEventListener('click', (e) => {
+      const gift = e.target.closest('.gift');
+      if (gift && !e.target.closest('a')) toggleGift(gift);
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.gift')) { e.preventDefault(); toggleGift(e.target); }
+    });
+
     // Splash
     const hide = () => $('#splash').classList.add('hide');
     setTimeout(hide, reduce ? 0 : 900);
@@ -579,7 +593,10 @@
       console.error('content.json:', err); return;
     }
     render(); bind();
-    if (window.VDXmas) window.VDXmas.init(C); if (window.VDMusic) window.VDMusic.init();
+    // Efectos de temporada: si alguno falla, el catálogo sigue funcionando igual.
+    try { if (window.VDXmas) window.VDXmas.init(C); } catch (e) { console.error('navidad:', e); }
+    try { if (window.VDMusic) window.VDMusic.init(); } catch (e) { console.error('música:', e); }
+    try { if (window.VDNy) window.VDNy.init(C); } catch (e) { console.error('año nuevo:', e); }
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }

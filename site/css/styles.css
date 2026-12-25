@@ -869,3 +869,70 @@ html:not(.xmas) .music-btn { display: none; }
 .logo-mark { overflow: visible; background: var(--grad); width: 50px; height: 50px; }
 @media (max-width: 760px) { .logo-mark { width: 42px; height: 42px; } }
 .logo-mark img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+/* =====================================================================
+   AÑO NUEVO  (se activa con la clase "ny" en <html>; ver data/content.json → "anioNuevo")
+   Muñecos de año viejo, banderines, confeti y cuenta regresiva. Solo se mueve
+   posición/giro/transparencia para que vaya suave en equipos sencillos.
+   ===================================================================== */
+html:not(.ny) .ny-only { display: none !important; }
+html:not(.ny) .nyhat { display: none; }
+
+.nyhat { position: absolute; top: -20px; left: 6px; width: 22px; height: 27px; transform: rotate(-14deg); z-index: 2; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+
+.ny-btn svg { width: 22px; height: 22px; }
+html.ny .ny-btn { background: linear-gradient(135deg, #7a1230, #b02a58); border-color: transparent; }
+
+/* Banderines */
+.ny-bunting { position: absolute; left: 0; right: 0; top: calc(var(--nav-h) - 6px); height: 62px; z-index: 30; overflow: hidden; pointer-events: none; }
+.ny-bunting svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ny-bunting path { fill: none; stroke: #b8862b; stroke-width: 1.6; }
+.ny-bunting polygon { stroke: rgba(0,0,0,.08); stroke-width: .6; }
+html.ny .hero { padding-top: calc(var(--nav-h) + 3.6rem); }
+
+/* Cuenta regresiva */
+.ny-pill { display: inline-flex; align-items: center; gap: .65rem; padding: .5rem .55rem .5rem .95rem; margin-bottom: 1.1rem; margin-right: .6rem; border-radius: 99px; background: linear-gradient(135deg, #7a1230, #b02a58); color: #fff; font-weight: 700; font-size: .84rem; box-shadow: 0 12px 26px -12px rgba(122,18,48,.85); opacity: 0; animation: fade 1s var(--ease) .3s forwards; transition: transform .35s var(--ease); }
+.ny-pill:hover { transform: translateY(-3px) scale(1.02); }
+.ny-pill .pop svg { width: 22px; height: 22px; display: block; }
+.ny-pill.done { padding-right: 1.1rem; }
+
+/* Muñecos de año viejo */
+.ny-dolls { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mu { position: absolute; bottom: -9%; width: 18%; padding: 0; background: none; border: 0; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.mu.m1 { left: 17%; }
+.mu.m2 { right: 15%; }
+.mu svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 96%; animation: mu-dance 1.6s ease-in-out infinite alternate; filter: drop-shadow(0 10px 8px rgba(0,0,0,.22)); }
+.mu.m2 svg { animation-delay: -.8s; animation-duration: 1.4s; }
+.mu .mu-hat { transform-box: fill-box; transform-origin: 50% 100%; animation: mu-hat 1.6s ease-in-out infinite alternate; }
+.mu.jump { animation: mu-jump .7s var(--ease); }
+@keyframes mu-dance { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(6deg) translateY(-4%); } }
+@keyframes mu-hat { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes mu-jump { 0% { transform: translateY(0); } 35% { transform: translateY(-34%) rotate(-8deg); } 60% { transform: translateY(0) scale(1.06, .94); } 80% { transform: translateY(-8%); } 100% { transform: none; } }
+/* La burbuja de WhatsApp sube para no tapar a los muñecos */
+html.ny .hero-art .chip.c1 { bottom: auto; top: 4%; left: -4%; }
+
+/* Confeti */
+.confetti { position: fixed; inset: 0; z-index: 95; pointer-events: none; display: none; }
+html.ny .confetti { display: block; }
+
+/* Pie de página */
+.ny-greet { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-bottom: 1.2rem; font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--ink); text-align: center; }
+.ny-greet .pop svg { width: 26px; height: 26px; display: block; flex: none; }
+
+@media (max-width: 960px) {
+  html.ny .hero { padding-top: calc(var(--nav-h) + 3rem); }
+  .ny-pill { font-size: .78rem; margin-right: 0; }
+  .mu { width: 24%; bottom: -10%; }
+  .mu.m1 { left: 6%; } .mu.m2 { right: 4%; }
+}
+@media (max-width: 560px) {
+  .ny-pill .cd-label { display: none; }
+  .ny-pill.done .cd-label { display: inline; }
+  .mu { width: 28%; }
+  .mu.m1 { left: -4%; } .mu.m2 { right: -6%; }
+  .nyhat { top: -18px; left: 8px; width: 19px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mu svg, .mu .mu-hat, .mu.jump { animation: none !important; }
+  .confetti { display: none !important; }
+}
