@@ -16,22 +16,22 @@
     "mensajeAnioNuevo": "Hola Maribel, quiero empezar el año nuevo con productos Vida Divina. ¿Me das información?"
   },
   "hero": {
-    "etiqueta": "Año nuevo con bienestar",
-    "titulo": "Este año nuevo regala",
-    "resaltado": "salud y alegría",
+    "etiqueta": "Enero: bienestar con propósito",
+    "titulo": "Tu mejor versión empieza",
+    "resaltado": "con un hábito divino",
     "palabras": [
-      "amor",
-      "salud",
-      "unión",
-      "alegría",
-      "paz"
+      "bienestar",
+      "energía",
+      "equilibrio",
+      "confianza",
+      "alegría"
     ],
-    "texto": "Descubre los productos Vida Divina, mira las historias de otras personas y escríbeme por WhatsApp: te ayudo a elegir el regalo perfecto con mucho",
+    "texto": "Empieza el 2027 con tus propósitos de bienestar: conoce los productos Vida Divina, mira las historias de otras personas y escríbeme por WhatsApp. Te acompaño a construir un año con más",
     "botonPrincipal": "Ver productos",
     "botonSecundario": "Pedir por WhatsApp",
     "chips": [
       "Atención directa por WhatsApp",
-      "Ideas para regalar"
+      "Asesoría personalizada"
     ],
     "stats": [
       {
@@ -62,7 +62,7 @@
     "Radien",
     "Liquid Gold",
     "Reishi",
-    "Feliz Año Nuevo"
+    "Propósitos 2027"
   ],
   "sobre": {
     "etiqueta": "Conoce a Maribel",
@@ -1591,7 +1591,7 @@
     "mensajeFinal": "Que esta Navidad llegue llena de salud, amor y alegría para ti y tu familia."
   },
   "anioNuevo": {
-    "activo": true,
+    "activo": false,
     "anio": 2027,
     "ocultarDespues": "2027-01-15",
     "saludo": "¡Feliz 2027!",
@@ -1599,7 +1599,7 @@
   },
   "regalos": {
     "etiqueta": "Regalos",
-    "titulo": "Ideas para regalar este año nuevo",
+    "titulo": "Ideas para regalar",
     "texto": "Toca un regalo para abrirlo y ver qué incluye. Escríbeme y lo armamos a tu medida.",
     "lista": [
       {
