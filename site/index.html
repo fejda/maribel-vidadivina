@@ -2,6 +2,9 @@
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <!-- Seguridad: solo se cargan archivos de esta página, las fuentes de Google y los videos de YouTube, TikTok e Instagram. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.tiktok.com https://www.instagram.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Maribel Albarracín · Vida Divina</title>
   <meta name="description" content="Catálogo de productos Vida Divina, testimonios y atención directa por WhatsApp con Maribel Albarracín.">
@@ -24,17 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script>
-    // Aplica el tema antes de pintar para evitar parpadeo
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('vd-theme'); } catch (e) {}
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.content = t === 'dark' ? '#1a0a10' : '#fbf6ee';
-    })();
-  </script>
+  <script src="js/tema.js"></script>
 </head>
 <body>
   <div class="splash" id="splash" aria-hidden="true">
