@@ -5,6 +5,14 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Enlaces seguros: solo http(s), rutas del mismo sitio o "//"; bloquea javascript:, data:, etc.
+  const safeUrl = (u) => {
+    const raw = String(u ?? '').trim(), s = raw.replace(/[\u0000-\u0020\u007f]+/g, '');
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s) || s.startsWith('//')) return raw;
+    return /^[a-z][a-z0-9+.-]*:/i.test(s) ? '' : raw;
+  };
+  const url = (u) => esc(safeUrl(u));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const root = document.documentElement;
@@ -35,7 +43,7 @@
   /* ---------- Ilustración de producto (se usa si no hay foto) ---------- */
   let uid = 0;
   function art(p) {
-    const id = 'g' + (++uid), c1 = p.color1 || '#7a1230', c2 = p.color2 || '#e0708f', t = esc(p.etiqueta || p.nombre);
+    const id = 'g' + (++uid), c1 = esc(p.color1 || '#7a1230'), c2 = esc(p.color2 || '#e0708f'), t = esc(p.etiqueta || p.nombre);
     const defs = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#b8862b"/><stop offset=".5" stop-color="#f0d08a"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs>`;
     const shadow = '<ellipse cx="100" cy="226" rx="64" ry="9" fill="rgba(0,0,0,.16)"/>';
     const label = (y, h = 84) => `<rect x="56" y="${y}" width="88" height="${h}" rx="10" fill="#fbf6ee"/><text x="100" y="${y + h / 2 - 2}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="700" font-size="19" fill="${c1}">${t}</text><text x="100" y="${y + h / 2 + 16}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="7" letter-spacing="2.500" fill="#b8862b">VIDA DIVINA</text>`;
@@ -66,7 +74,7 @@
 
   /* ---------- Utilidades de contenido ---------- */
   let C, WA;
-  const waLink = (text) => `https://wa.me/${C.sitio.whatsapp}?text=${encodeURIComponent(text)}`;
+  const waLink = (text) => `https://wa.me/${String(C.sitio.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(text || '')}`;
   const initial = (s) => (s || '?').trim().charAt(0).toUpperCase();
   const stars = (n) => '★'.repeat(Math.max(0, Math.min(5, n | 0))) + '☆'.repeat(5 - Math.max(0, Math.min(5, n | 0)));
 
@@ -78,8 +86,9 @@
     if (tk) return `<div class="m-video tall"><iframe src="https://www.tiktok.com/embed/v2/${tk[1]}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
     const ig = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/);
     if (ig) return `<div class="m-video tall ig"><iframe src="https://www.instagram.com/reel/${ig[1]}/embed" allow="autoplay; encrypted-media" allowfullscreen scrolling="no" title="Reel de Instagram"></iframe></div>`;
-    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return `<div class="m-video"><video src="${esc(url)}" controls controlsList="nodownload noremoteplayback" disablePictureInPicture autoplay playsinline></video></div>`;
-    return `<div class="m-video"><iframe src="${esc(url)}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
+    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return `<div class="m-video"><video src="${esc(safeUrl(url))}" controls controlsList="nodownload noremoteplayback" disablePictureInPicture autoplay playsinline></video></div>`;
+    if (!/^https:\/\//i.test(safeUrl(url))) return '';
+    return `<div class="m-video"><iframe src="${esc(safeUrl(url))}" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe></div>`;
   }
 
   /* ---------- Render ---------- */
@@ -95,9 +104,9 @@
       ['videos', 'Videos'], ['testimonios', 'Testimonios'], ['como', 'Ayuda'], ['contacto', 'Contacto']
     ];
     const socials = (cls = '') => `<div class="socials ${cls}">
-      ${s.instagram ? `<a href="${esc(s.instagram)}" target="_blank" rel="noopener">${I.ig} Instagram</a>` : ''}
-      ${s.tiktok ? `<a href="${esc(s.tiktok)}" target="_blank" rel="noopener">${I.tt} TikTok</a>` : ''}
-      ${s.facebook ? `<a href="${esc(s.facebook)}" target="_blank" rel="noopener">${I.fb} Facebook</a>` : ''}
+      ${s.instagram ? `<a href="${url(s.instagram)}" target="_blank" rel="noopener">${I.ig} Instagram</a>` : ''}
+      ${s.tiktok ? `<a href="${url(s.tiktok)}" target="_blank" rel="noopener">${I.tt} TikTok</a>` : ''}
+      ${s.facebook ? `<a href="${url(s.facebook)}" target="_blank" rel="noopener">${I.fb} Facebook</a>` : ''}
     </div>`;
 
     $('#nav').innerHTML = `<div class="wrap">
@@ -118,8 +127,8 @@
     document.getElementById('socialFab')?.remove();
     if (s.instagram || s.tiktok) {
       const fab = document.createElement('div'); fab.className = 'fab-social'; fab.id = 'socialFab';
-      fab.innerHTML = (s.tiktok ? `<a class="fab tt" href="${esc(s.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok de Maribel" data-tip="TikTok">${I.tt}</a>` : '') +
-        (s.instagram ? `<a class="fab ig" href="${esc(s.instagram)}" target="_blank" rel="noopener" aria-label="Instagram de Maribel" data-tip="Instagram">${I.ig}</a>` : '');
+      fab.innerHTML = (s.tiktok ? `<a class="fab tt" href="${url(s.tiktok)}" target="_blank" rel="noopener" aria-label="TikTok de Maribel" data-tip="TikTok">${I.tt}</a>` : '') +
+        (s.instagram ? `<a class="fab ig" href="${url(s.instagram)}" target="_blank" rel="noopener" aria-label="Instagram de Maribel" data-tip="Instagram">${I.ig}</a>` : '');
       document.body.appendChild(fab);
     }
 
@@ -132,7 +141,7 @@
     }).join('');
     const productos = C.productos;
     const statVal = (st) => (st.auto === 'productos' ? C.productos.length : st.auto === 'categorias' ? (C.categorias || []).length : st.valor);
-    const statsHtml = h.stats.map((st) => `<div class="stat"><strong><span data-count="${statVal(st)}">0</span>${esc(st.sufijo)}</strong><span>${esc(st.texto)}</span></div>`).join('');
+    const statsHtml = h.stats.map((st) => `<div class="stat"><strong><span data-count="${esc(statVal(st))}">0</span>${esc(st.sufijo)}</strong><span>${esc(st.texto)}</span></div>`).join('');
 
     CATS = (C.categorias && C.categorias.length ? C.categorias : [...new Set(productos.map((p) => p.categoria).filter(Boolean))].map((n) => ({ nombre: n, titulo: n, texto: '', tema: 'esencial', emoji: 'star' })));
     const sb = C.sobre, vd = C.videos, ts = C.testimonios, ps = C.pasos, fq = C.faq, ct = C.contacto;
@@ -156,7 +165,7 @@
         </div>
         <div class="hero-art" id="heroArt" aria-hidden="true">
           <div class="ring r2"></div><div class="ring"></div><div class="disc"></div><span class="xcap xmas-only"></span>
-          ${feat.map((p, i) => `<div class="prod p${i + 1}${p.id === 'factor' ? ' tall' : ''}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" decoding="async">` : art(p)}</div>`).join('')}
+          ${feat.map((p, i) => `<div class="prod p${i + 1}${p.id === 'factor' ? ' tall' : ''}">${p.imagen ? `<img src="${url(p.imagen)}" alt="" decoding="async">` : art(p)}</div>`).join('')}
           <span class="chip c1"><i></i>${esc(h.chips[0] || '')}</span>
           <span class="chip c2"><i></i>${esc(h.chips[1] || '')}</span>
         </div>
@@ -169,21 +178,21 @@
     <section class="about" id="conoce">
       <div class="wrap">
         <div class="about-visual rv l"><div class="outline"></div>
-          <div class="frame">${C.maribel && C.maribel.foto ? `<img src="${esc(C.maribel.foto)}" alt="${esc(C.maribel.alt || s.nombre)}" style="object-position:${esc(C.maribel.posicion || '50% 22%')}" loading="eager" decoding="async">` : `<span class="mono">${initial(s.nombre)}</span>`}</div>
+          <div class="frame">${C.maribel && C.maribel.foto ? `<img src="${url(C.maribel.foto)}" alt="${esc(C.maribel.alt || s.nombre)}" style="object-position:${esc(C.maribel.posicion || '50% 22%')}" loading="eager" decoding="async">` : `<span class="mono">${initial(s.nombre)}</span>`}</div>
           <div class="badge"><small>Vida Divina</small><b>Con amor</b></div>
         </div>
         <div class="rv r">
           <span class="eyebrow">${esc(sb.etiqueta)}</span>
           <h2>${esc(sb.titulo)}</h2>
           ${sb.textos.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}
-          <div class="points">${sb.puntos.map((pt, i) => `<div class="point rv" style="--d:${i}"><span class="ico">${I[pt.icono] || I.spark}</span><div><h3>${esc(pt.titulo)}</h3><p>${esc(pt.texto)}</p></div></div>`).join('')}</div>
+          <div class="points">${sb.puntos.map((pt, i) => `<div class="point rv" style="--d:${i}"><span class="ico">${(Object.prototype.hasOwnProperty.call(I, pt.icono) && I[pt.icono]) || I.spark}</span><div><h3>${esc(pt.titulo)}</h3><p>${esc(pt.texto)}</p></div></div>`).join('')}</div>
         </div>
       </div>
     </section>
 
     ${C.galeria && C.galeria.fotos && C.galeria.fotos.length ? `<section class="gallery" id="galeria"><div class="wrap">
       <div class="sec-head rv"><span class="eyebrow">${esc(C.galeria.etiqueta)}</span><h2>${esc(C.galeria.titulo)}</h2><p>${esc(C.galeria.texto)}</p></div>
-      <div class="bento">${C.galeria.fotos.slice(0, 5).map((f, i) => `<button class="shot s${i + 1} rv z" style="--d:${i};--pos:${esc(f.pos || '50% 30%')}" data-photo="${i}" aria-label="Ver foto: ${esc(f.titulo)}"><img src="${esc(f.src)}" alt="${esc(f.alt || f.titulo)}" loading="lazy" decoding="async"><span class="cap"><b>${esc(f.titulo)}</b><small>${esc(f.texto)}</small></span></button>`).join('')}</div>
+      <div class="bento">${C.galeria.fotos.slice(0, 5).map((f, i) => `<button class="shot s${i + 1} rv z" style="--d:${i};--pos:${esc(f.pos || '50% 30%')}" data-photo="${i}" aria-label="Ver foto: ${esc(f.titulo)}"><img src="${url(f.src)}" alt="${esc(f.alt || f.titulo)}" loading="lazy" decoding="async"><span class="cap"><b>${esc(f.titulo)}</b><small>${esc(f.texto)}</small></span></button>`).join('')}</div>
     </div></section>` : ''}
 
     ${brindisHtml()}
@@ -210,9 +219,9 @@
       <div class="wrap">
         <div class="sec-head rv"><span class="eyebrow">${esc(vd.etiqueta)}</span><h2>${esc(vd.titulo)}</h2>${vd.lista.length ? '' : `<p>Mira videos, novedades y resultados en mis redes sociales.</p>`}</div>
         <div class="video-grid">
-          ${vd.lista.map((v, i) => `<button class="vcard p-${platOf(v.url)} rv z" style="--d:${i}" data-video="${esc(v.url)}" aria-label="Ver video ${esc(v.titulo)}">${v.portada ? `<img src="${esc(v.portada)}" alt="" loading="lazy">` : ''}<span class="plat-logo">${platOf(v.url) === 'tt' ? I.tt : platOf(v.url) === 'ig' ? I.ig : ''}</span><span class="play">${I.play}</span><h3>${esc(v.titulo)}</h3><small>${platOf(v.url) === 'tt' ? 'TikTok' : platOf(v.url) === 'ig' ? 'Instagram' : 'Video'}</small></button>`).join('')}
-          ${s.tiktok ? `<a class="vcard social-card rv z" href="${esc(s.tiktok)}" target="_blank" rel="noopener"><span class="gold-text" style="width:42px;height:42px;display:block;color:var(--wine)">${I.tt}</span><h3>Más videos en TikTok</h3><p>Productos en acción, tips y novedades cada semana.</p></a>` : ''}
-          ${s.instagram ? `<a class="vcard social-card rv z" style="--d:1" href="${esc(s.instagram)}" target="_blank" rel="noopener"><span style="width:42px;height:42px;display:block;color:var(--wine)">${I.ig}</span><h3>Síguenos en Instagram</h3><p>Fotos, historias y testimonios de la comunidad.</p></a>` : ''}
+          ${vd.lista.map((v, i) => `<button class="vcard p-${platOf(v.url)} rv z" style="--d:${i}" data-video="${esc(v.url)}" aria-label="Ver video ${esc(v.titulo)}">${v.portada ? `<img src="${url(v.portada)}" alt="" loading="lazy">` : ''}<span class="plat-logo">${platOf(v.url) === 'tt' ? I.tt : platOf(v.url) === 'ig' ? I.ig : ''}</span><span class="play">${I.play}</span><h3>${esc(v.titulo)}</h3><small>${platOf(v.url) === 'tt' ? 'TikTok' : platOf(v.url) === 'ig' ? 'Instagram' : 'Video'}</small></button>`).join('')}
+          ${s.tiktok ? `<a class="vcard social-card rv z" href="${url(s.tiktok)}" target="_blank" rel="noopener"><span class="gold-text" style="width:42px;height:42px;display:block;color:var(--wine)">${I.tt}</span><h3>Más videos en TikTok</h3><p>Productos en acción, tips y novedades cada semana.</p></a>` : ''}
+          ${s.instagram ? `<a class="vcard social-card rv z" style="--d:1" href="${url(s.instagram)}" target="_blank" rel="noopener"><span style="width:42px;height:42px;display:block;color:var(--wine)">${I.ig}</span><h3>Síguenos en Instagram</h3><p>Fotos, historias y testimonios de la comunidad.</p></a>` : ''}
         </div>
       </div>
     </section>
@@ -222,7 +231,7 @@
       <div class="wrap">
         <div class="sec-head rv"><span class="eyebrow">${esc(ts.etiqueta)}</span><h2>${esc(ts.titulo)}</h2><p>${esc(ts.texto)}</p></div>
         <div class="carousel rv${ts.lista.length < 2 ? ' solo' : ''}">
-          <div class="track" id="track">${ts.lista.map((t) => `<article class="tcard">${t.ejemplo ? '<span class="demo-badge">Ejemplo</span>' : ''}${t.video ? `<button class="tphoto vid" data-video="${esc(t.video)}" aria-label="Ver el video del testimonio">${t.imagen ? `<img src="${esc(t.imagen)}" alt="" loading="lazy">` : ''}<span class="play">${I.play}</span></button>` : `<div class="tphoto">${t.imagen ? `<img src="${esc(t.imagen)}" alt="Foto de ${esc(t.nombre)}" loading="lazy">` : ''}</div>`}<div class="tbody">${t.estrellas ? `<div class="stars" aria-label="${t.estrellas} de 5 estrellas">${stars(t.estrellas)}</div>` : ''}<q>${esc(t.texto)}</q><div class="who"><span class="avatar">${t.foto ? `<img src="${esc(t.foto)}" alt="" loading="lazy">` : initial(t.nombre)}</span><div><b>${esc(t.nombre)}</b>${t.ciudad ? `<small>${esc(t.ciudad)}</small>` : ''}</div></div>${t.video ? `<button class="btn btn-ghost btn-sm" style="color:inherit;border-color:rgba(255,255,255,.4)" data-video="${esc(t.video)}">${I.play.replace('<svg', '<svg style="width:16px;height:16px"')}Ver video</button>` : ''}</div></article>`).join('')}</div>
+          <div class="track" id="track">${ts.lista.map((t) => `<article class="tcard">${t.ejemplo ? '<span class="demo-badge">Ejemplo</span>' : ''}${t.video ? `<button class="tphoto vid" data-video="${esc(t.video)}" aria-label="Ver el video del testimonio">${t.imagen ? `<img src="${url(t.imagen)}" alt="" loading="lazy">` : ''}<span class="play">${I.play}</span></button>` : `<div class="tphoto">${t.imagen ? `<img src="${url(t.imagen)}" alt="Foto de ${esc(t.nombre)}" loading="lazy">` : ''}</div>`}<div class="tbody">${t.estrellas ? `<div class="stars" aria-label="${Math.max(0, Math.min(5, t.estrellas | 0))} de 5 estrellas">${stars(t.estrellas)}</div>` : ''}<q>${esc(t.texto)}</q><div class="who"><span class="avatar">${t.foto ? `<img src="${url(t.foto)}" alt="" loading="lazy">` : initial(t.nombre)}</span><div><b>${esc(t.nombre)}</b>${t.ciudad ? `<small>${esc(t.ciudad)}</small>` : ''}</div></div>${t.video ? `<button class="btn btn-ghost btn-sm" style="color:inherit;border-color:rgba(255,255,255,.4)" data-video="${esc(t.video)}">${I.play.replace('<svg', '<svg style="width:16px;height:16px"')}Ver video</button>` : ''}</div></article>`).join('')}</div>
           <div class="car-ctrl"><div class="dots" id="dots"></div><div class="arrows"><button id="prev" aria-label="Anterior">${I.left}</button><button id="next" aria-label="Siguiente">${I.right}</button></div></div>
         </div>
       </div>
@@ -244,7 +253,7 @@
 
     <section class="contact" id="contacto">
       <div class="wrap"><div class="box rv z">
-        ${C.maribel && C.maribel.foto ? `<img class="avatar-xl" src="${esc(C.maribel.foto)}" alt="${esc(s.nombre)}" style="object-position:${esc(C.maribel.posicion || '50% 22%')}" loading="lazy">` : ''}
+        ${C.maribel && C.maribel.foto ? `<img class="avatar-xl" src="${url(C.maribel.foto)}" alt="${esc(s.nombre)}" style="object-position:${esc(C.maribel.posicion || '50% 22%')}" loading="lazy">` : ''}
         <span class="eyebrow">${esc(ct.etiqueta)}</span><h2>${esc(ct.titulo)}</h2><p>${esc(ct.texto)}</p>
         <a class="btn btn-wa btn-shine magnetic" href="${waLink(s.mensajeGeneral)}" target="_blank" rel="noopener">${I.wa}Escribir por WhatsApp</a>
         <span class="wa-number">${esc(s.whatsappMostrar)}</span>
@@ -281,7 +290,7 @@
 
   function cardHtml(p, i) {
     return `<article class="card tilt" style="--i:${Math.min(i, 10)}" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}" data-id="${esc(p.id)}">
-      <div class="card-art"><span class="tag">${esc(p.etiqueta || p.categoria)}</span>${p.destacado ? '<span class="tag star">★ Favorito</span>' : ''}${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : art(p)}</div>
+      <div class="card-art"><span class="tag">${esc(p.etiqueta || p.categoria)}</span>${p.destacado ? '<span class="tag star">★ Favorito</span>' : ''}${p.imagen ? `<img src="${url(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : art(p)}</div>
       <div class="card-body"><h3>${esc(p.nombre)}</h3><p>${esc(p.resumen)}</p>
         <span class="price${p.precio ? '' : ' ask'}">${p.precio ? esc(p.precio) : 'Precio por WhatsApp'}</span>
         <div class="card-actions"><button class="btn btn-ghost btn-sm" data-open="${esc(p.id)}">Ver detalle</button>
@@ -365,7 +374,7 @@
     const lv = Array.from({ length: 14 }, (_, i) => `<i class="tealeaf" style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(12 + Math.random() * 14).toFixed(0)}px;--d:${(9 + Math.random() * 9).toFixed(1)}s;--dl:${(-Math.random() * 14).toFixed(1)}s;--x:${((Math.random() - .5) * 140).toFixed(0)}px;--c:${leafCols[i % 3]}"></i>`).join('');
     return `<section class="brindis ${ny ? 'ny-only ny-b' : 'xmas-only'}" id="brindis"><div class="leaves" aria-hidden="true">${lv}</div><div class="wrap brindis-in">
       <div class="brindis-art rv">
-        <div class="wreath">${ny ? clockSvg(C.anioNuevo.anio || new Date().getFullYear() + 1) : wreathSvg()}${p && p.imagen ? `<img class="wreath-img" src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}</div>
+        <div class="wreath">${ny ? clockSvg(C.anioNuevo.anio || new Date().getFullYear() + 1) : wreathSvg()}${p && p.imagen ? `<img class="wreath-img" src="${url(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">` : ''}</div>
         <svg class="cup" viewBox="0 0 120 110" aria-hidden="true"><path class="steam s1" d="M40 36c-8-8 8-12 0-22"/><path class="steam s2" d="M60 38c-8-8 8-12 0-24"/><path class="steam s3" d="M80 36c-8-8 8-12 0-22"/><path d="M18 48h74v14a30 30 0 0 1-30 30H48a30 30 0 0 1-30-30V48z" fill="#fff7ef"/><path d="M92 54h6a10 10 0 0 1 0 20h-9" fill="none" stroke="#fff7ef" stroke-width="7" stroke-linecap="round"/><path d="M18 52h74" stroke="${ny ? '#b02a58' : '#c8102e'}" stroke-width="5"/><ellipse cx="55" cy="100" rx="46" ry="6" fill="#00000030"/><path d="M45 68l10 10 10-10" stroke="#c8102e" stroke-width="0" fill="none"/><path d="M55 80c-12-8-14-16-7-20 4-2 7 1 7 4 0-3 3-6 7-4 7 4 5 12-7 20z" fill="${ny ? '#b02a58' : '#c8102e'}"/></svg>
       </div>
       <div class="brindis-txt rv"><span class="eyebrow">${esc(b.etiqueta)}</span><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p>
@@ -386,7 +395,7 @@
   function closeModal() { const m = modal(); if (m.open) m.close(); }
   function openProduct(id) {
     const p = C.productos.find((x) => x.id === id); if (!p) return;
-    openModal(`<div class="m-body"><div class="m-art">${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}">` : art(p)}</div>
+    openModal(`<div class="m-body"><div class="m-art">${p.imagen ? `<img src="${url(p.imagen)}" alt="${esc(p.nombre)}">` : art(p)}</div>
       <div class="m-info"><span class="eyebrow">${esc(p.categoria)}</span><h2>${esc(p.nombre)}</h2>
       <p class="desc">${esc(p.descripcion)}</p>
       <ul>${(p.beneficios || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
@@ -397,13 +406,13 @@
   }
   function openVideo(url) {
     const plat = /tiktok\.com/.test(url) ? 'TikTok' : /instagram\.com/.test(url) ? 'Instagram' : '';
-    openModal(embed(url) + (plat ? `<a class="vid-out" href="${esc(url)}" target="_blank" rel="noopener">Abrir en ${plat}</a>` : ''), 'vid');
+    openModal(embed(url) + (plat ? `<a class="vid-out" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">Abrir en ${plat}</a>` : ''), 'vid');
   }
   const platOf = (u) => (/tiktok\.com/.test(u) ? 'tt' : /instagram\.com/.test(u) ? 'ig' : 'yt');
   function openPhoto(i) {
     const fs = (C.galeria && C.galeria.fotos ? C.galeria.fotos : []).slice(0, 5); if (!fs.length) return;
     const n = (i + fs.length) % fs.length, f = fs[n];
-    const html = `<figure class="lb"><img src="${esc(f.src)}" alt="${esc(f.alt || f.titulo)}"><figcaption><b>${esc(f.titulo)}</b><span>${esc(f.texto)}</span></figcaption>
+    const html = `<figure class="lb"><img src="${url(f.src)}" alt="${esc(f.alt || f.titulo)}"><figcaption><b>${esc(f.titulo)}</b><span>${esc(f.texto)}</span></figcaption>
       <button class="lb-nav prev" data-lb="${n - 1}" aria-label="Foto anterior">${I.left}</button><button class="lb-nav next" data-lb="${n + 1}" aria-label="Foto siguiente">${I.right}</button></figure>`;
     const m = modal();
     if (m.open && m.classList.contains('lightbox')) { m.querySelector('.lb').outerHTML = html; } else openModal(html, 'lightbox');

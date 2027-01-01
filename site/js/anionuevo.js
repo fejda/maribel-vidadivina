@@ -175,7 +175,7 @@
     const Y = year();
     const s = C.sitio || {};
     const msg = s.mensajeAnioNuevo || s.mensajeGeneral || '';
-    const wa = s.whatsapp ? `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(msg)}` : '#contacto';
+    const wa = s.whatsapp ? `https://wa.me/${String(s.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}` : '#contacto';
 
     // Botón para prender / apagar los efectos
     const actions = $('.nav-actions'), theme = $('#themeBtn');
