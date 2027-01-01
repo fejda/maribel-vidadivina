@@ -83,13 +83,15 @@
   }
 
   /* ---------- Render ---------- */
+  // Regalos: se muestran solo si "regalos.activo" no es false en content.json
+  const giftsOn = () => !!(C.regalos && C.regalos.activo !== false);
   function render() {
     const s = C.sitio, h = C.hero;
     document.title = s.titulo || document.title;
     const dm = $('meta[name="description"]'); if (dm && s.descripcion) dm.content = s.descripcion;
 
     const sections = [
-      ['inicio', 'Inicio'], ['conoce', 'Maribel'], ['productos', 'Productos'], ...(C.regalos ? [['regalos', 'Regalos']] : []),
+      ['inicio', 'Inicio'], ['conoce', 'Maribel'], ['productos', 'Productos'], ...(giftsOn() ? [['regalos', 'Regalos']] : []),
       ['videos', 'Videos'], ['testimonios', 'Testimonios'], ['como', 'Ayuda'], ['contacto', 'Contacto']
     ];
     const socials = (cls = '') => `<div class="socials ${cls}">
@@ -195,7 +197,7 @@
       </div>
     </section>
 
-    ${C.regalos ? `<section class="gifts" id="regalos"><div class="wrap">
+    ${giftsOn() ? `<section class="gifts" id="regalos"><div class="wrap">
       <div class="sec-head center rv"><span class="eyebrow">${esc(C.regalos.etiqueta)}</span><h2>${esc(C.regalos.titulo)}</h2><p>${esc(C.regalos.texto)}</p></div>
       <div class="gift-grid">${C.regalos.lista.map((g, i) => `<article class="gift rv" style="--d:${i};--gc:${esc(g.color || '#c8102e')}" tabindex="0" role="button" aria-expanded="false" aria-label="Abrir regalo ${esc(g.titulo)}">
         <div class="gift-lid"><span class="rib"></span>${BOW}</div>

@@ -1598,6 +1598,7 @@
     "mensajeFinal": "Que este 2027 llegue lleno de salud, amor y alegría para ti y tu familia."
   },
   "regalos": {
+    "activo": false,
     "etiqueta": "Regalos",
     "titulo": "Ideas para regalar",
     "texto": "Toca un regalo para abrirlo y ver qué incluye. Escríbeme y lo armamos a tu medida.",
