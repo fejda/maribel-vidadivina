@@ -1,4 +1,4 @@
-Pon aquí las fotos de producto con el nombre exacto del id (.webp, .png o .jpg).
+Pon las fotos de producto en site/img/productos/ con el nombre exacto del id (.webp, .png o .jpg).
 Luego ejecuta:  python herramientas/vincular_imagenes.py
 
 Ids de productos:

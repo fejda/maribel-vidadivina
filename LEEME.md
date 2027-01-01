@@ -52,10 +52,9 @@ Cada vez que publicas, el sitio nuevo se cambia por el anterior de golpe. **No h
 Mejor aún: súbela a un repositorio de GitHub y conéctalo a Netlify/Cloudflare. Cada vez que cambies un archivo en GitHub, se publica sola y puedes volver a una versión anterior con un clic.
 
 ## 4. Instalarla como app
-- **Android / computador (Chrome):** aparece el botón de descarga en la barra superior → "Instalar".
-- **iPhone:** Safari → Compartir → "Agregar a pantalla de inicio". (El botón de descarga de la página también muestra estos pasos.)
-
-Para publicarla en Google Play o App Store se necesita empaquetarla aparte (cuentas de desarrollador de pago). Con la versión instalable de arriba cualquiera puede usarla como app sin pasar por las tiendas.
+La opción de instalar la página se quitó a propósito (diciembre 2026), así que ya no tiene manifiesto ni botón de descarga.
+El service worker (`sw.js`) se mantiene para que la página abra aunque no haya internet.
+Si algún día quieres volver a permitir instalarla, el archivo `manifest.webmanifest` está en el historial de git.
 
 ## 5. Probar en tu computador
 ```
@@ -67,7 +66,7 @@ Abre http://localhost:8000 (no abras index.html con doble clic: el navegador blo
 ## 6. Pendientes de contenido
 - Fotos y videos reales de cada producto, descripciones, presentaciones y precios.
 - Testimonios reales (con foto o video y permiso).
-- Enlace de Facebook y tu logo (la página usa una "V" elegante como logo temporal; para cambiarla, reemplaza `icons/icon.svg` y los PNG de `icons/`).
+- Enlace de Facebook (el logo se cambia como dice la sección 12).
 - Política de tratamiento de datos (Ley 1581): como la página no recoge datos no hace falta formulario, pero si algún día agregas uno, necesitarás una.
 
 ## 7. Navidad (efectos y regalos)
@@ -81,7 +80,7 @@ Todo se controla en `data/content.json`, bloque `"navidad"`:
 
 ## 8. Productos y testimonios
 - Los 31 productos salen del catálogo de la página de referencia, con descripciones en español. Cada uno acepta `imagen` (ruta a tu foto), `video`, `precio`, `presentacion` y `uso`.
-- Testimonios: `imagen` es la foto de la tarjeta (ahora todas usan `img/testimonio-referencia.svg`, una imagen de referencia). Pon tu foto en `img/` y cambia la ruta. Pide permiso a cada persona.
+- Testimonios: `imagen` es la foto de la tarjeta. Pon tu foto en `img/` y cambia la ruta. Pide permiso a cada persona.
 - El service worker (`sw.js`) pide siempre primero la versión nueva, así que los cambios se ven al recargar. Solo sube el número de `VERSION` si cambias la lista `SHELL`.
 
 ## 9. Fotos de Maribel y galería
@@ -89,7 +88,7 @@ Todo se controla en `data/content.json`, bloque `"navidad"`:
 - `og.jpg` es la imagen que se ve al compartir el enlace por WhatsApp/redes.
 
 ## 10. Fotos de productos
-1. Guarda cada foto en `site/img/productos/` con el nombre del `id` del producto (lista en `site/img/productos/LEEME.txt`). Lo ideal: PNG/WebP con fondo transparente, de material oficial de Vida Divina.
+1. Guarda cada foto en `site/img/productos/` con el nombre del `id` del producto (lista en `herramientas/ids-productos.txt`). Lo ideal: PNG/WebP con fondo transparente, de material oficial de Vida Divina.
 2. Ejecuta `python herramientas/vincular_imagenes.py` y haz commit y push.
 Los productos sin foto siguen mostrando su ilustración.
 
