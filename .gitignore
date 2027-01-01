@@ -34,3 +34,15 @@ build/
 
 ### Carpeta sobrante generada por error
 ${project.build.directory}/
+
+### Secretos y archivos locales (nunca subirlos)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.log
+*.zip
+*.bak
+*.orig

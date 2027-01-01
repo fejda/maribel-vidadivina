@@ -1,3 +1,5 @@
+# Este archivo solo lo usan Netlify o Cloudflare Pages (GitHub Pages lo ignora).
+# Si algún día mueves la página allá, estas cabeceras de seguridad se aplican solas.
 /sw.js
   Cache-Control: no-cache
 /data/content.json
@@ -7,3 +9,6 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.tiktok.com https://www.instagram.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
